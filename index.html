@@ -1083,8 +1083,73 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.16</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.16 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+/* A11 · Yangın özeti ve kontrol listesi */
+.aCard .returnReview{float:right;padding:0;min-height:24px;font-size:13px}
+.aCard .returnReview~.line{clear:both}
+.reviewFire{margin:16px 0;background:#e1f2ed;border-radius:14px;padding:14px 18px;color:#164d47;overflow-wrap:anywhere}
+.reviewFireBar,.reviewFireStats,.reviewTotalLine,.reviewScope,.reviewFloors,.reviewFloors>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reviewFireBar>div:first-child{flex:1}
+.reviewFireBar>div:first-child>b{font-size:16px}
+.reviewFireBar small{display:block;margin-top:4px;color:#39665e}
+.reviewFireStats b,.reviewFire .btn{font-size:13px;padding:9px 12px;border-radius:10px;min-height:38px;line-height:1.45}
+.reviewFireStats b:not(.zBad,.zPending){background:white}
+.reviewFireBar .btn{color:#065e56;border-color:#bbd9d3;background:white}
+.reviewFireBar .btn:hover,.reviewFloors .btn:hover{border-color:#08786a;box-shadow:0 1px 4px #08443920}
+.reviewFire details{margin-top:8px}
+.reviewFire summary{font-size:13px;font-weight:700;color:#00675d;padding:4px 0}
+.reviewFire p{color:#864705;margin:8px 0;font-size:14px}
+.reviewFloors{border-top:1px solid #c5dfd8;padding:10px 0;font-size:14px}
+.reviewFloors>b{flex:0 0 155px}
+.reviewFloors>div{flex:1;gap:6px}
+.reviewFloors .btn{display:grid;gap:3px;justify-items:start;white-space:normal;text-align:left;min-width:100px}
+.reviewFloors .btn span{font-size:12px;font-weight:500}
+.reviewFloors .btn.zBad{color:#a02b20;background:#fff0ed;border-color:#efd7ce}
+.reviewFloors .btn.zPending{color:#825315;background:#fff6e8;border-color:#f0e0c4}
+.reviewTools.reviewCompact{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.85fr);align-items:stretch}
+.reviewCompact .reviewScope{gap:0;flex-wrap:nowrap}
+.reviewCompact button{font-size:14px;font-weight:650;min-width:0;border-radius:10px;white-space:normal;line-height:1.35}
+.reviewScope button{border:1px solid #ccdedb;color:#24514f;background:white;padding:9px 14px;align-self:stretch;flex:1 0 auto}
+.reviewScope button:first-child{border-radius:10px 0 0 10px}
+.reviewScope button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.reviewScope button[aria-pressed=true]{background:#09685e;border-color:#09685e;color:#fff}
+.reviewCompact #moreFilters{grid-column:4;grid-row:1;padding:8px;overflow-wrap:anywhere}
+#moreFilters[aria-expanded=true]{color:#075e53;border-color:#78b3a7;background:#e1f2ed}
+#moreFilters[aria-expanded=true] svg{transform:rotate(180deg)}
+.reviewCompact #filterOptions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;grid-row:2}
+.reviewCompact #reviewSearch{grid-column:3;grid-row:1}
+.reviewCounts,.reviewFire{scroll-margin-top:90px}
+.reviewTotalLine{justify-content:space-between;gap:2px 8px}
+#clearReview{font-size:13px}
+#clearReview[hidden],#filterOptions[hidden],#reuseSheet[hidden]{display:none}
+#reuseSheet{background:#e1f2ed;padding:10px;border-radius:10px}
+#reuseSheet select{min-width:0;width:100%}
+@media(max-width:930px){
+ .reviewTools.reviewCompact{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reviewCompact #reviewSearch{grid-area:2/1}
+ .reviewCompact #moreFilters{grid-area:2/2}
+ .reviewCompact #filterOptions:not([hidden]){grid-row:3}
+ .reviewScope button{flex:1 1 auto;padding:7px;font-size:13px}
+ .reviewFloors>b{flex:1 0 100%}
+ .reviewCounts,.reviewFire{scroll-margin-top:144px}
+}
+@media(max-width:640px){
+ .reviewFire{padding:12px;margin:12px 0}
+ .reviewFireBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .reviewFireBar>div:first-child>b{font-size:14px}
+ .reviewFireBar .btn{grid-area:1/2;max-width:128px;line-height:1.3;padding:7px 9px;white-space:normal}
+ .reviewFireStats{grid-column:1/-1;gap:6px}
+ .reviewFireStats b{padding:6px 10px;min-height:0}
+ .reviewFire details{margin-top:5px}
+ .reviewFloors>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reviewTools.reviewCompact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .reviewScope{grid-column:1/-1}
+ .reviewCompact #moreFilters{font-size:13px}
+ .reviewCompact #reviewSearch{grid-area:3/1/4/3}
+ .reviewCompact #filterOptions:not([hidden]){grid-row:4}
+ .reviewCounts,.reviewFire{scroll-margin-top:190px}
+}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.17</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.17 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -10867,7 +10932,9 @@ function firePage(){
   return '<label class="field">'+label+(opts?'<select'+attr+'>'+(key==='floor'?'':'<option value="">Seçin</option>')+(key==='floor'?opts:Object.entries(opts)).map(([v,s])=>'<option value="'+v+'" '+(obj[key]===v?'selected':'')+'>'+s+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[key])+'">')+'</label>'
  }
  const b=(k,l,o)=>f(k,l,o,fire)
- const card=(i,title,help,fields)=>'<section class="box aCard" id="escape'+i+'"><small>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</small>'+line('<h2>'+title+'</h2>','<b id="fireCount'+i+'"></b>')+'<p>'+help+'</p><div class="aGrid"><div class="aFields">'+fields+'</div><div class="aResults" id="fireOut'+i+'" aria-live="polite"></div></div></section>'
+ const card=(i,title,help,fields)=>'<section class="box aCard" id="escape'+i+'">'+
+  (fireReturn?.group===i?act('returnReview','A11’e dön','link returnReview','arrow-left'):'')+
+  '<small>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</small>'+line('<h2>'+title+'</h2>','<b id="fireCount'+i+'"></b>')+'<p>'+help+'</p><div class="aGrid"><div class="aFields">'+fields+'</div><div class="aResults" id="fireOut'+i+'" aria-live="polite"></div></div></section>'
  const common=data.source==='common'
  const floors=Object.keys(schedule).map(Number).sort((a,b)=>a-b)
  const selectFloor=floors.length>1?f('floor','İncelenen kat',floors.map(k=>[String(k),fireFloorName(k)]),{floor:String(floor)}):''
@@ -12122,7 +12189,7 @@ function collectReview(pairs,cross=crossMode){
      const result=evaluateFire({...ctx,floor:k,data:ctx.fire.floors[k]||{},stair:ctx.a.stairs[k]||{}})
      result.groups.forEach((group,g)=>group.forEach(it=>{
       const missing=it.state==='zPending'&&['Bilgi gerekli','A09 sistem bilgisi eksik'].includes(it.detail)
-      const section=['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü'][g]
+      const section=fireTopics[g]
       fire(missing?'wait':status(it.state),it.name==='İnceleme bekliyor'?section:it.name,fireRef(it.ref)+' · '+it.detail)
       fireSections.set(items[items.length-1],g)
      }))
@@ -12157,6 +12224,10 @@ function collectReview(pairs,cross=crossMode){
  }finally{reviewModel=null;d=original}
 }
 function openFinding(r){
+ const group=fireSections.get(r)
+ if(r.stage===10&&group!==undefined){
+  if($('filterFire'))fireReturn={owner:permitOwner(),group,filters:reviewSelection()}
+ }
  if(r.block&&r.stage>=6&&r.stage<=10){
   const {variant}=buildingModel()
   variant.activeLevel=r.block
@@ -12171,6 +12242,7 @@ function openFinding(r){
  if(r.article)permitArticle=r.article
  step=r.stage===11?(r.article?13:4):r.stage+2
  drawLand()
+ if(step===12&&group!==undefined&&$('escape'+group))$('escape'+group).scrollIntoView({block:'start'})
 }
 // A11.3 · Kaynak bilgisi puanlamadan sonra oluşturulur. Proje alanları URL olamaz.
 function reviewCatalog(){
@@ -12401,15 +12473,42 @@ function sheetDetails(g,full=true){
 }
 function editSheet(i){
  const g=reviewItems[i],old=g.record||{}
+ // Yalnız aynı alternatif ve blokta, güncel yangın paftasının kimliği tekrar kullanılabilir.
+ const sheets=new Map()
+ if(g.stage===10&&g.block&&!old.number&&!old.rev){
+  for(const r of reviewItems){
+   if(r.stage!==10||r.block!==g.block||r.key===g.key||!['ok','bad'].includes(r.state))continue
+   const {number,rev}=r.record
+   if(number&&rev)sheets.set(JSON.stringify([number,rev]),{number,rev})
+  }
+ }
+ const options=[...sheets.values()]
+ const reuse=options.length?'<label class="field" id="reuseSheet">Aynı bloktaki yangın paftasından al<select><option value="">Pafta no ve revizyon seçin</option>'+
+  options.map(({number,rev},j)=>'<option value="'+j+'">'+esc(number+' · '+rev)+'</option>').join('')+'</select><small>Sonuç ve notu bu kat için ayrıca girin.</small></label>':''
  modal('Pafta teyidi',`<form id="sheetForm">
  <b>${esc([g.block,g.floor===null?'':fireFloorName(g.floor),g.bb===null?'':'Bölüm #'+g.bb,g.title].filter(Boolean).join(' · '))}</b>
  ${sheetDetails(g)}
+ ${reuse}
  <label class="field">Sonuç<select name="state">
  ${['wait','ok','bad','skip'].map(k=>'<option value="'+k+'" '+(g.state===k?'selected':'')+'>'+sheetStates[k]+'</option>').join('')}</select></label>
  <label class="field">Pafta no<input name="number" maxlength="80" placeholder="M-01" value="${esc(old.number)}"></label>
  <label class="field">Revizyon veya tarih<input name="rev" maxlength="60" placeholder="R02" value="${esc(old.rev)}"></label>
  <label class="field">Not veya gerekçe<textarea name="note" maxlength="600" rows="3">${esc(old.note)}</textarea></label>
  <p role="alert" id="sheetError"></p><button class="primary" type="submit">Uygula</button></form>`)
+ if(options.length){
+  const {number,rev}=$('sheetForm').elements
+  const toggle=()=>$('reuseSheet').hidden=!!(number.value.trim()||rev.value.trim())
+  number.oninput=rev.oninput=toggle
+  $('reuseSheet').querySelector('select').onchange=e=>{
+   const item=options[e.target.value]
+   if(!item||number.value.trim()||rev.value.trim())return
+   number.value=item.number
+   rev.value=item.rev
+   e.target.value=''
+   toggle()
+   number.focus()
+  }
+ }
  $('sheetForm').onsubmit=e=>{
   e.preventDefault()
   if(!sheetMode||reviewItems[i]!==g||step!==14){dlg.close();return}
@@ -12510,6 +12609,7 @@ function fixPage(entries,heading){
 // A11.7 · Karşılaştırma bilgileri hesap satırlarına yazılmaz.
 let deltaMode=false
 const fireSections=new WeakMap()
+const fireTopics=['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü']
 const deltaLabels={fixed:'Giderilen',ongoing:'Devam eden',new:'Yeni oluşan',unknown:'Doğrulanamayan'}
 function deltaRows(sets){
  const seen=new Map()
@@ -12934,6 +13034,52 @@ function bindReportFilters(){
 function reviewTabs(){
  return '<div class="reviewTabs">'+act('reviewBase','Aşama sonuçları',sheetMode||crossMode||reportMode?'btn':'primary')+act('reviewCross','Çapraz tutarlılık',crossMode?'primary':'btn')+act('reviewSheet','Pafta teyidi',sheetMode?'primary':'btn')+act('reviewReport','Rapor',reportMode&&!fixMode&&!deltaMode?'primary':'btn')+act('reviewFix','Düzeltmeler',fixMode?'primary':'btn')+act('reviewDelta','Karşılaştır',deltaMode===true?'primary':'btn')+act('reviewHistory','Revizyonlar',deltaMode==='history'?'primary':'btn')+'</div>'
 }
+// Bir kontrol birden çok satır üretebilir. Katları blok ve kat anahtarıyla bir kez say.
+function reviewFireSummary(){
+ const blocks=new Map()
+ for(const [index,r] of reviewItems.entries()){
+  if(r.stage!==10||!fireSections.has(r))continue
+  if(!blocks.has(r.block))blocks.set(r.block,new Map())
+  const floors=blocks.get(r.block)
+  if(r.floor===null)continue
+  if(!floors.has(r.floor))floors.set(r.floor,{bad:0,pending:0,target:index})
+  const item=floors.get(r.floor)
+  if(r.state==='bad'){
+   if(!item.bad)item.target=index
+   item.bad++
+  }else if(r.state==='review'||r.state==='wait'){
+   if(!item.bad&&!item.pending)item.target=index
+   item.pending++
+  }
+ }
+ if(!blocks.size)return ''
+ const owner=permitOwner(),linked=technicalLaws.some(r=>r.id==='fire'&&d.technical?.fire===r.version)
+ let count=0,bad=0,waiting=0,unknown=0
+ const rows=[...blocks].map(([id,floors])=>{
+  const index=owner.blocks.findIndex(b=>b.id===id)
+  const {n,z}=blockCounts({variant:owner,i:d.building.selected},index)
+  const missing=!n||z===null
+  if(missing)unknown++
+  count+=floors.size
+  const links=[...floors].sort(([a],[b])=>a-b).map(([k,item])=>{
+   bad+=item.bad
+   if(item.pending)waiting++
+   const state=item.bad?'zBad':item.pending?'zPending':''
+   const label=[item.bad?item.bad+' ihlal':'',item.pending?'İnceleme':''].filter(Boolean).join(' · ')||'İhlal yok'
+   return '<button type="button" class="btn '+state+'" data-fire-target="'+item.target+'" aria-label="'+esc(id)+' · '+fireFloorName(k)+' · '+label+' · A10’da aç"><b>'+fireFloorName(k)+'</b><span>'+label+'</span></button>'
+  }).join('')
+  const name=owner.blocks[index].name?.trim()||(index?'Ek blok':'Ana blok')
+  return '<div class="reviewFloors"><b>'+esc(id+' · '+name)+'</b><div>'+links+(missing?'<button type="button" class="btn zPending" data-missing-block="'+index+'">A06’da katları tamamla</button>':'')+'</div></div>'
+ }).join('')
+ return '<section class="reviewFire" aria-label="A10 yangın güvenliği özeti">'+
+  '<div class="reviewFireBar"><div><b>A10 · Yangın güvenliği</b><small>'+blocks.size+' blok · '+count+' kat</small></div>'+
+  '<div class="reviewFireStats"><b class="'+(bad?'zBad':'')+'">'+bad+' ihlal</b><b class="'+(waiting?'zPending':'')+'">'+waiting+' kat incelemede</b></div>'+
+  '<button type="button" id="filterFire" class="btn">'+(bad?'İhlalleri göster':'A10 sonuçlarını göster')+I('arrow-right')+'</button></div>'+
+  (!linked?'<p>Güncel yangın yönetmeliği bağlı değil. A10’da bağlantıyı kontrol edin.</p>':'')+
+  (unknown?'<p>'+unknown+' blokta kat bilgisi eksik. Tarama tamamlanmadı.</p>':'')+
+  '<details id="reviewFloors"><summary>Blok ve katları incele</summary>'+rows+'<small>Bir katı seçerek A10’daki ilgili kontrolü açın. Eksik veriler uygunluk sayılmaz.</small></details></section>'
+}
+let fireReturn=null
 function reviewPage(){
  reviewDocs=reviewCatalog()
  if(reportMode)return '<section class="preflight">'+reviewTabs()+reportPage()+'</section>'
@@ -12946,19 +13092,24 @@ function reviewPage(){
  const option=(v,t)=>'<option value="'+v+'">'+esc(t)+'</option>'
  const blocks=[...new Set(reviewItems.map(r=>r.block).filter(Boolean))]
  const alt=d.building?'Alternatif '+'ABC'[d.building.selected]+' · '+blocks.length+' blok':'Alternatif bekleniyor'
+ const base=!sheetMode&&!crossMode
  return '<section class="preflight"><div class="cap">A11 · '+esc(d.title)+' / '+alt+'</div>'+
  line('<h1>Ön Kontrol</h1>',sampleMode?'':act('reviewDemo','Örneği incele','btn'))+
- reviewTabs()+
+ reviewTabs()+(base?reviewFireSummary():'')+
  (sheetMode?'<p>Çizimi açıp proje değerleriyle karşılaştırın. Teyitler elle girilir. Hesap sonuçları ve ruhsat durumu değişmez.</p>'+
  '<small id="sheetInfo" role="status"></small>'+
  (!d.building?'<p>Pafta listesi için önce bir yerleşim seçin.</p>'+act('stage6','A04 · Alternatifler','btn'):''):crossMode?'<p>Seçili alternatifte iki aşamanın verilerini karşılaştırın. İnceleme gerektiren beyan farkları tek başına ihlal sayılmaz.</p>':'<p>Sayılar kontrol kayıtlarını gösterir. Plan teyidi bekleyen sonuçlar ön hesaptır. Resmî uygunluk kararı verilmez.</p>')+
  '<div class="reviewCounts'+(sheetMode?' sheetCounts':'')+'">'+counts.map(([s,n])=>'<button type="button" data-result="'+s+'"><b>'+n+'</b>'+states[s]+'</button>').join('')+'</div>'+
- '<div class="reviewTools"><select id="reviewMode" aria-label="Durum">'+(sheetMode?option('all','Tüm teyitler')+option('open','Açık işler'):option('open','Açık işler')+option('all','Tüm kayıtlar · tek tek'))+counts.map(([s])=>option(s,states[s])).join('')+'</select>'+
+ '<div class="reviewTools'+(base?' reviewCompact':'')+'">'+
+ (base?'<div class="reviewScope"><button type="button" data-result="open">Açık işler</button><button type="button" data-result="all">Tüm kayıtlar</button></div>':
+ '<select id="reviewMode" aria-label="Durum">'+(sheetMode?option('all','Tüm teyitler')+option('open','Açık işler'):option('open','Açık işler')+option('all','Tüm kayıtlar · tek tek'))+counts.map(([s])=>option(s,states[s])).join('')+'</select>')+
  '<select id="reviewStage" aria-label="Aşama">'+option('','Tüm aşamalar')+reviewStages.map((t,i)=>i?option(i,reviewCode(i)+' · '+t):'').join('')+'</select>'+
+ (base?'<button type="button" class="btn" id="moreFilters" aria-expanded="false" aria-controls="filterOptions">Blok ve kaynak '+I('chevron-down')+'</button><div id="filterOptions" hidden>':'')+
  '<select id="reviewBlock" aria-label="Blok">'+option('','Tüm bloklar')+blocks.map(b=>option(b,b)).join('')+'</select>'+
- '<select id="reviewSource" aria-label="Kaynak">'+option('','Tüm kaynaklar')+docs.map(id=>option(id,reviewDocs[id].name)).join('')+'</select><input type="search" id="reviewSearch"  aria-label="Kontrol ara" placeholder="Kontrol veya madde ara"></div>'+
+ '<select id="reviewSource" aria-label="Kaynak">'+option('','Tüm kaynaklar')+docs.map(id=>option(id,reviewDocs[id].name)).join('')+'</select>'+
+ (base?'</div>':'')+'<input type="search" id="reviewSearch" aria-label="Kontrol ara" placeholder="Kontrol veya madde ara"></div>'+
  '<details class="reviewLibrary"><summary>Mevzuat ve kaynaklar</summary><p>Madde bağlantıları kaynak metni yeni sekmede açar. Gerekirse belirtilen maddeyi metinde arayın. Proje verisi bağlantısı karşılaştırılan kaydı açar. Bağlı olmayan kaynaklar bilgi amaçlıdır.</p>'+docs.map(id=>'<p><b>'+esc(reviewDocs[id].name)+'</b> · '+esc(reviewDocs[id].title)+' · '+esc(reviewDocs[id].version)+'</p>').join('')+'</details>'+
- '<div id="reviewTotal" aria-live="polite"></div><div id="reviewList"></div><small id="notice"></small></section>'
+ '<div class="reviewTotalLine"><div id="reviewTotal" aria-live="polite"></div>'+(base?'<button type="button" id="clearReview" class="link" hidden>Filtreleri temizle</button>':'')+'</div><div id="reviewList"></div><small id="notice"></small></section>'
 }
 // S04 · Yalnız görünümde birleştir. Her konumun kaynak ve rapor indeksi korunur.
 function resultKey(i){
@@ -12972,6 +13123,11 @@ function resultPlace(r){
 }
 function resultPath(r,shared=false){
  return [(r.left?reviewCode(r.left)+' ↔ ':'')+reviewCode(r.stage),shared?'':resultPlace(r),r.article?'m. '+r.article:''].filter(Boolean).join(' · ')
+}
+function findingTitle(r){
+ // Aynı ad ve ölçü farklı kontrollerde geçebilir. Kaynak satırları aynen saklanır.
+ const topic=fireTopics[fireSections.get(r)]
+ return topic&&['Duvar','Kapı','Duman sızdırmazlık'].includes(r.title)?topic+' · '+r.title:r.title
 }
 function reviewCard(indices,states){
  const first=indices[0],r=reviewItems[first],shared=indices.length>1
@@ -12987,39 +13143,91 @@ function reviewCard(indices,states){
  }).join('')
  return '<article data-state="'+r.state+'" class="resultCard'+(sheetMode?' sheetCard':'')+(shared?' sharedResult':'')+'">'+
   '<div class="resultLabel"><b>'+esc(resultPath(r,shared))+'</b><small>'+states[r.state]+'</small></div>'+
-  '<div class="resultBody"><b>'+esc(r.title)+'</b>'+text+referenceLinks(reviewRefs[first],reviewDocs,first,shared)+'</div>'+
+  '<div class="resultBody"><b>'+esc(findingTitle(r))+'</b>'+text+referenceLinks(reviewRefs[first],reviewDocs,first,shared)+'</div>'+
   (shared?'<b class="resultSize">'+indices.length+' kayıt</b>':'')+
   '<div class="resultTargets">'+targets+'</div></article>'
 }
-function showReview(){
+// Filtreler yalnız bu A11 → A10 → A11 geçişi boyunca tutulur. Proje kaydına eklenmez.
+function reviewSelection(){
+ return {status:document.querySelector('[data-result][aria-pressed=true]').dataset.result,
+  phase:$('reviewStage').value,blockId:$('reviewBlock').value,source:$('reviewSource').value,
+  term:$('reviewSearch').value,more:!$('filterOptions').hidden,floors:$('reviewFloors').open}
+}
+function showReview(saved){
  const states=sheetMode?sheetStates:crossMode?crossStates:reviewStates
- const mode=$('reviewMode'),stage=$('reviewStage'),block=$('reviewBlock'),search=$('reviewSearch'),filter=$('reviewSource')
+ const base=!!$('moreFilters')
+ const mode=$('reviewMode')||{value:'open'},stage=$('reviewStage'),block=$('reviewBlock'),search=$('reviewSearch'),filter=$('reviewSource')
  const buttons=document.querySelectorAll('[data-result]')
+ function expand(on){
+  $('filterOptions').hidden=!on
+  $('moreFilters').setAttribute('aria-expanded',String(on))
+ }
+ function setFilters({status='open',phase='',blockId='',source='',term='',more=false,floors=false}={}){
+  mode.value=status
+  stage.value=phase
+  block.value=blockId
+  filter.value=source
+  search.value=term
+  expand(more)
+  if($('reviewFloors'))$('reviewFloors').open=floors
+  refresh()
+ }
  function refresh(){
+  if(base){
+   $('clearReview').hidden=!(stage.value||block.value||filter.value||search.value||mode.value!=='open')
+   const selected=[block.value,filter.value&&reviewDocs[filter.value].name].filter(Boolean)
+   $('moreFilters').innerHTML=esc(selected.join(' · ')||'Blok ve kaynak')+I('chevron-down')
+  }
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.result===mode.value))
   const groups=new Map(['bad','wait','review','none','ok','skip'].map(state=>[state,new Map()]))
   const term=search.value.trim().toLocaleLowerCase('tr')
+  const counts=Object.fromEntries(Object.keys(states).map(k=>[k,0]))
   let total=0
   reviewItems.forEach((r,i)=>{
    if(stage.value&&+stage.value!==r.stage&&+stage.value!==r.left||block.value&&block.value!==r.block)return
-   if(mode.value==='open'?['ok','skip'].includes(r.state):mode.value!=='all'&&mode.value!==r.state)return
    const refs=reviewRefs[i]
    if(filter.value&&!refs.some(x=>x.id===filter.value))return
-   if(term&&![resultPath(r),r.title,r.detail,...(sheetMode?[r.memo,...r.evidence]:[]),...refs.map(x=>referenceLabel(x,reviewDocs)+' '+reviewDocs[x.id].title)].join(' ').toLocaleLowerCase('tr').includes(term))return
+   if(term&&![resultPath(r),findingTitle(r),r.detail,...(sheetMode?[r.memo,...r.evidence]:[]),...refs.map(x=>referenceLabel(x,reviewDocs)+' '+reviewDocs[x.id].title)].join(' ').toLocaleLowerCase('tr').includes(term))return
+   counts[r.state]++
+   if(mode.value==='open'?['ok','skip'].includes(r.state):mode.value!=='all'&&mode.value!==r.state)return
    const group=groups.get(r.state)
    const key=mode.value==='all'&&!sheetMode?i:resultKey(i)
    if(!group.has(key))group.set(key,[])
    group.get(key).push(i)
    total++
   })
+  if(base)document.querySelectorAll('.reviewCounts button').forEach(b=>b.querySelector('b').textContent=counts[b.dataset.result])
   const list=[...groups.values()].flatMap(group=>[...group.values()])
   $('reviewTotal').textContent=total+' kayıt'+(list.length<total?' · '+list.length+' başlıkta toplandı':'')
   $('reviewList').innerHTML=list.map(indices=>reviewCard(indices,states)).join('')||
    '<p class="emptyResults">'+(mode.value==='open'&&!term&&!block.value&&!stage.value&&!filter.value?'Açık iş yok.':'Bu filtrelerde kayıt bulunamadı.')+'</p>'
  }
- buttons.forEach(b=>b.onclick=()=>{mode.value=b.dataset.result===mode.value?'open':b.dataset.result;refresh()})
- for(const el of [mode,stage,block,filter,search])el.oninput=refresh
- refresh()
+ buttons.forEach(b=>b.onclick=()=>{
+  const key=b.dataset.result
+  mode.value=key===mode.value&&key!=='all'?'open':key
+  refresh()
+ })
+ for(const el of [stage,block,filter,search])el.oninput=refresh
+ if(!base){mode.oninput=refresh;refresh();return}
+ $('moreFilters').onclick=()=>expand($('filterOptions').hidden)
+ $('clearReview').onclick=()=>setFilters()
+ if($('filterFire')){
+  $('filterFire').onclick=()=>{
+   const bad=reviewItems.some(r=>r.stage===10&&r.state==='bad')
+   setFilters({phase:'10',status:bad?'bad':'all'})
+   document.querySelector('.reviewCounts').scrollIntoView({block:'start'})
+  }
+  document.querySelector('.reviewFire').onclick=event=>{
+   const target=event.target.closest('[data-fire-target],[data-missing-block]')
+   if(!target)return
+   if(target.dataset.missingBlock!==undefined){
+    const owner=permitOwner()
+    owner.activeLevel=owner.blocks[+target.dataset.missingBlock].id
+    goToStep(8)
+   }else openFinding(reviewItems[+target.dataset.fireTarget])
+  }
+ }
+ setFilters(saved)
 }
 
 // S01 · Düzenleyicideki Kaydet her zaman proje arşivine yazar.
@@ -13130,13 +13338,14 @@ document.addEventListener('input',checkWork,true)
 document.addEventListener('change',checkWork,true)
 document.addEventListener('click',checkWork,true)
 
-function drawLand(scroll=true){
+function drawLand(scroll=true,reviewFilters){
+if(fireReturn&&(step!==12||fireReturn.owner!==permitOwner()))fireReturn=null
 workOpen=true
 $('mimBar').append($('mimOpen'))
 $('content').innerHTML=`<header>${act('home',ico('house')+'YGDS <em>Mimari</em><span class="homeText">Ana Sayfa</span>','brand')}<div class="grow"></div>${B('list','Projelerim','link projectButton','folders')}${B('library','Kütüphane','link libShortcut','folders')}<a class="ymds-return" href="https://rational-gray-cattle-57.hostingersite.com/ymds/">← YMDS Ana Sayfa</a></header>${workBar()}<main class="land${step===1&&!sampleMode&&!activeProject?' firstStep':''}">${step===1?pick():step===2?form():step===4?zoning():step===14?reviewPage():step===13?permitPage():step===12?firePage():step===11?needsPage():step===10?archPage():step===9?roomPage():step===8?levelPage():step===7?buildingPage():step===6?comparePage():step===5?capacityPage():`<div class="cap">A01 &nbsp; / &nbsp; ${esc(d.title)}</div><h1>Arsa özeti</h1><div class="landgrid parcelReview"><div>${parcelSummary()}<small id="notice"></small></div>${parcelStats()}</div>`}</main>`
 if(step===4){if(edges.length)selectEdge(0);bindPlanCard();zoneUpdate()}
 else if(step===5){orbitSetup();refreshCapacity()}
-else if(step===14)reportMode?showReport():showReview()
+else if(step===14)reportMode?showReport():showReview(reviewFilters)
 else if(step===13)renderPermit()
 else if(step===12)auditFire()
 else if(step===11)auditNeeds()
@@ -13943,6 +14152,13 @@ if(k.startsWith('scanBlock')){
  list.scrollTop+=section.getBoundingClientRect().top-list.getBoundingClientRect().top-1
  return
 }
+if(k==='returnReview'&&step===12&&fireReturn){
+ const {filters}=fireReturn
+ step=14
+ drawLand(true,filters)
+ if(!filters.floors)document.querySelector('.reviewCounts').scrollIntoView({block:'start'})
+ return
+}
 if(k==='scanBack'){$('fireOverview').open=true;$('fireOverview').scrollIntoView();return}
 if(k.startsWith('scan-')){
  fireFilter=k.slice(5)
@@ -14059,7 +14275,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.16'
+const mimVersion='1.9.17'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){

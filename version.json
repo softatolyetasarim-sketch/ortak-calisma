@@ -1,1 +1,1 @@
-{"version": "1.9.16", "sha256": "fba906de435b7b60b7cfbf8fbd8aed44ccf1ae7754a9e014c4cc73172c495bcf", "notes": "A10 · Yangın sistemi, su ihtiyacı ve uyarılar A09’dan gelir. Seçili kata göre kaçış ve hol girişleri sadeleştirildi."}
+{"version": "1.9.17", "sha256": "8c48c3137d04b865b56d2972713df9d3fa7ffcc5b4e7e48cf8496774589830b7", "notes": "A11 · A10 yangın sonuçları blok ve kat bazında özetlenir. Filtreler ve yangın paftası girişleri sadeleştirildi."}
