@@ -1,1 +1,1 @@
-{"version": "1.9.12", "sha256": "b6bc5eb6890641fb062cf5d7ffe3ed4d3b3bc7faedb12533316bd95a589a905e", "notes": "A06 · Blok bilgileri A05’ten gelir. Tip ölçüler tek yerde girilir. Farklı katlar ayrı düzenlenebilir."}
+{"version": "1.9.13", "sha256": "6b42c999a558dc7ddff6a7115a10e3a00ffe0e39c83df7b21989ece26e6ec448", "notes": "A07 · Kat ve kot bilgileri A06’dan gelir. Kayıtlı mahal ölçüleri ve ön kontrol sonuçları birlikte gösterilir."}

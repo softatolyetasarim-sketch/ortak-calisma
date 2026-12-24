@@ -141,22 +141,43 @@ button.lawTile:hover{box-shadow:inset 0 0 0 1px currentColor}
 .aLine.zPending{background:#fff6e7;color:#895715}
 .aResults p{border-radius:9px;padding:10px 12px;font-size:13px}
 @media(max-width:850px){.aCard{padding:14px}.aGrid{grid-template-columns:minmax(0,1fr);gap:6px}.aFields{grid-template-columns:repeat(2,minmax(0,1fr))}.aCard .field,.aLine{font-size:12px}.aNav button{padding:9px}.aLine{padding:10px 8px}.aNav{display:grid;grid-template-columns:1fr 1fr}}
-.rmBox{margin:16px 0;padding:20px}
-.rmBar,.rmHead,.rmTotals{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
-.rmBar{border-top:1px solid #dde6e4;padding-top:14px;margin-top:16px;align-items:end}
-.rmHead{justify-content:space-between}
-.rmHead b,.rmBox small{display:block}
-.rmBox .field,.rmRow>div{min-width:0;margin:0}
-.rmBox .field{flex:1 1 170px;max-width:340px}
-.rmBox input,.rmBox select{min-width:0;width:100%}
-.rmTotals{justify-content:space-between;background:#e5f3ef;color:#175f58;border-radius:9px;padding:11px 15px}
-#rmStats{margin:16px 0}
+.rmBox{margin:16px 0;padding:18px}
+.rmBar,.rmRecord,.rmTotals,.rmActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.rmBar,.rmTotals{justify-content:space-between}
+.rmBar{margin:16px 0 8px}
+.rmBar h2{margin:0}
+.rmRecord{overflow-wrap:anywhere}
+.rmRecord .rmTitle{flex:1 1 200px;min-width:0}
+.rmRecord h2{margin:0}
+.rmBox small,.rmRead b{display:block}
+.rmBox .field,.rmRow>div,.rmHead .field{min-width:0;margin:0}
+.rmRecord .field{flex:1 1 210px;max-width:360px}
+.rmBox input,.rmBox select,.rmHead select{min-width:0;width:100%}
+.rmHead .field select{margin-top:4px;background:white;padding:6px 9px;min-height:36px}
+.rmHead.zFacts{align-items:center}
+.rmTotals{background:#e5f3ef;color:#175f58;border-radius:9px;padding:11px 15px}
+#rmStats{margin:14px 0 10px}
 #rmStats small{color:#805314;margin-top:7px}
-.rmRow{display:grid;grid-template-columns:1.2fr 1fr 1fr .85fr auto;gap:15px;align-items:center;border-top:1px solid #deebe8;padding:15px 0}
-.rmRow>.field{align-self:start}
-.rmRow small{margin-top:6px;line-height:1.45}
+.rmRow{display:grid;grid-template-columns:1.12fr 1fr 1fr .85fr auto;gap:14px;align-items:center;border-top:1px solid #deebe8;padding:12px 0;overflow-wrap:anywhere}
+.rmRow small{margin-top:4px;line-height:1.4}
 .rmRow .rmRed{color:#a12f21;font-weight:700}
-@media(max-width:850px){.rmRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rmRow>.field{grid-column:1/-1}.rmBox{padding:14px}.rmBox .field{max-width:none}.rmBar .field{flex-basis:100%}.rmBar{gap:8px}.rmRow button{justify-self:end}.rmHead>div{flex-basis:45%}.rmHead .field{flex-basis:100%}}
+.rmRow .link,.rmRecord .link{min-height:40px}
+.rmRow .rmActions{flex-direction:column;gap:0}
+.rmRow:not(.editing) :is(.field,.rmDrop),.rmRow.editing .rmRead,.rmRecord [hidden]{display:none}
+.rmRow.editing{background:#f7fbfa}
+.rmRecord .rmTitle small{margin-bottom:2px}
+.rmBox>.btn{margin-top:6px}
+@media(max-width:850px){
+ .rmRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:14px 0}
+ .rmRow>div:first-child{grid-column:1/-1}
+ .rmBox{padding:14px}
+ .rmRecord .field,.rmRecord .rmTitle{max-width:none;flex-basis:100%}
+ .rmBar,.rmActions,.rmRecord{gap:6px 10px}
+ .rmBar .btn,.rmRecord .btn{padding:8px 10px}
+ .rmRow .rmActions{justify-self:end}
+ .rmRow .rmVerdict{grid-column:1}
+ .rmRow .rmRead{font-size:14px}
+}
 .zNav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0 20px}
 .zPage,.zFields,.zRow{display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .zPage .box,.zList{padding:20px;min-width:0}
@@ -985,8 +1006,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.12</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.12 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.13</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.13 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -10844,34 +10865,50 @@ document.addEventListener('input',ev=>{
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
 
+function roomSource(ctx,choices){
+ const {b,m,schedule,floor,store}=ctx
+ const floors=Object.keys(schedule).map(Number).sort((a,b)=>a-b)
+ const f=schedule[floor]
+ const fact=(title,value)=>'<div><small>'+title+'</small><b>'+value+'</b></div>'
+ const pick=floors.length>1?'<label class="field">A06 · Kat<select data-room="floor">'+choices(floors.map(i=>[i,fireFloorName(i)]),floor)+'</select></label>':fact('A06 · Kat',fireFloorName(floor))
+ const facts=f?'<div class="zFacts rmHead">'+pick+fact('Döşeme kotu',zFmt(f.low))+fact('Üst kot',zFmt(f.high))+
+  fact('Kat yüksekliği',zFmt(f.h))+fact('Net yükseklik',zFmt(f.clear))+(m.c.rural?'':fact('Emsale esas',unit(b.levels[floor]?.area)))+'</div>'+
+  (![f.low,f.high].every(Number.isFinite)||!(f.h>0&&f.clear>0)?'<small>Eksik kat ve kot bilgilerini A06’da tamamlayın.</small>':''):alert('A06’da kat adedini girin.')
+ const removed=Object.keys(store.byFloor).some(i=>!schedule[i]&&store.byFloor[i].units.length)
+ return '<section class="zSource" aria-label="A06 kat ve kot bilgileri">'+line(levelBlockNav(ctx),act('stage8','A06’da düzenle','link','pen'))+
+  facts+(removed?alert('A06’da kaldırılmış katların kayıtları saklıdır. Yeniden erişmek için kat sayısını kontrol edin.'):'')+'</section>'
+}
+const roomKind={home:'Konut',other:'Konut dışı',common:'Ortak alan'}
+const roomLabel=u=>'#'+u.id+' · '+roomKind[u.kind]+(u.name?.trim()?' · '+u.name:'')
 function roomPage(){
  const ctx=roomContext()
  if(!ctx)return '<h1>Bağımsız Bölümler ve Mahaller</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
- const {m,index,b,schedule,group,bb,floor,store}=ctx
- const label=i=>i<0?-i+'. bodrum':+i?i+'. kat':'Zemin'
+ const {m,group,bb}=ctx
  const choices=(entries,value)=>entries.map(([v,t])=>'<option value="'+v+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(t)+'</option>').join('')
- const options=Object.keys(schedule).sort((a,b)=>a-b).map(i=>[i,label(i)])
- const f=schedule[floor]
  const input=(key,title,v,mode='decimal')=>'<label class="field">'+title+'<input data-room="'+key+'" maxlength="'+(mode==='text'?48:12)+'" inputmode="'+mode+'" value="'+esc(v)+'" placeholder="—"></label>'
- const content=bb?'<div class="rmHead">'+input('name',bb.kind==='common'?'Ortak alan adı':'Bağımsız bölüm adı',bb.name,'text')+
- '<b>'+({home:'Konut',other:'Konut dışı',common:'Ortak alan'})[bb.kind]+'</b>'+(bb.items.length?act('rmCopy','Benzerini ekle','btn','copy'):'')+act('rmDelete','Kaydı kaldır','link')+'</div>'+
- '<div id="rmStats" aria-live="polite"></div>'+
- bb.items.map((item,i)=>'<article class="rmRow" data-rindex="'+i+'"><label class="field">Mahal<select data-room="type">'+choices(Object.entries(roomRules).map(([k,v])=>[k,v[0]]),item.type)+'</select></label>'+
- '<div>'+input('area','Net alan (m²)',item.area)+'<small class="rmArea"></small></div>'+
- '<div>'+input('width',item.type==='hall'?'Genişlik (m)':'Dar kenar (m)',item.width)+'<small class="rmWidth"></small></div>'+
- '<div class="rmVerdict"></div><button type="button" class="link" data-land="rmDrop'+i+'" aria-label="Mahali kaldır '+(i+1)+'">Kaldır</button></article>').join('')+
- act('rmAdd','+ Mahal ekle','btn'):'<p>Bu katta kayıt yok. Önce bağımsız bölüm veya ortak alan ekleyin.</p>'
+ const title=bb&&(group.units.length>1?'<label class="field">Seçili kayıt<select data-room="unit">'+choices(group.units.map(u=>[u.id,roomLabel(u)]),bb.id)+'</select></label>':
+  '<div class="rmTitle"><small>'+roomKind[bb.kind]+' · #'+bb.id+'</small><h2>'+esc(bb.name?.trim()||'Adsız kayıt')+'</h2></div>')
+ const content=bb?'<div class="rmRecord"><div class="rmTitle" id="rmIdentity">'+title+'</div>'+
+  '<div class="rmTitle" id="rmName" hidden>'+input('name',bb.kind==='common'?'Ortak alan adı':'Bağımsız bölüm adı',bb.name,'text')+'</div>'+
+  '<button type="button" class="link" data-land="rmRename" aria-expanded="false" aria-controls="rmName">'+I('pen')+'Adı düzenle</button>'+
+  (bb.items.length?act('rmCopy','Benzerini ekle','btn','copy'):'')+act('rmDelete','Kaydı kaldır','link')+'</div>'+
+  '<div id="rmStats" aria-live="polite"></div>'+
+  bb.items.map((item,i)=>{
+   const edit=!(gapNumber(item.area)>0&&gapNumber(item.width)>0)
+   const measure=(key,title,cls)=>'<div><span class="rmRead"><b></b></span>'+input(key,title,item[key])+'<small class="'+cls+'"></small></div>'
+   return '<article class="rmRow'+(edit?' editing':'')+'" data-rindex="'+i+'">'+
+    '<div><b class="rmRead">'+roomRules[item.type][0]+'</b><label class="field">Mahal<select data-room="type">'+choices(Object.entries(roomRules).map(([k,v])=>[k,v[0]]),item.type)+'</select></label></div>'+
+    measure('area','Net alan (m²)','rmArea')+measure('width',item.type==='hall'?'Genişlik (m)':'Dar kenar (m)','rmWidth')+
+    '<div class="rmVerdict"></div><div class="rmActions"><button type="button" class="link rmEdit" data-land="rmEdit'+i+'" aria-expanded="'+edit+'">'+(edit?'Kapat':I('pen')+'Düzenle')+'</button>'+
+    '<button type="button" class="link rmDrop" data-land="rmDrop'+i+'" aria-label="Mahali kaldır '+(i+1)+'">Kaldır</button></div></article>'
+  }).join('')+act('rmAdd','+ Mahal ekle','btn'):'<p>Bu katta kayıt yok. Önce bağımsız bölüm veya ortak alan ekleyin.</p>'
  return '<div class="cap">A07 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Bağımsız Bölümler ve Mahaller</h1>',tag('Ön kontrol','amber'))+
- '<div class="zNav">'+m.blocks.map((block,j)=>act('zBlock'+j,block.id+' · '+esc(block.name||block.use||'Blok'),index===j?'primary':'btn')).join('')+'</div>'+
- (Object.keys(store.byFloor).some(i=>!schedule[i]&&store.byFloor[i].units.length)?alert('A06’da kaldırılmış katların kayıtları saklıdır. Yeniden erişmek için kat sayısını kontrol edin.'):'')+
- (f?'<section class="box rmBox"><div class="rmHead"><label class="field">A06 · Kat<select data-room="floor">'+choices(options,floor)+'</select></label>'+
- [['Döşeme kotu',zFmt(f.low)],['Kat yüksekliği',zFmt(f.h)],['Net yükseklik',zFmt(f.clear)],['Emsale esas',unit(b.levels[floor]?.area)]].map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('')+'</div>'+
- '<div class="rmBar">'+(bb?'<label class="field">Kat kayıtları<select data-room="unit">'+choices(group.units.map(v=>[v.id,'#'+v.id+' · '+(v.name||({home:'Konut',other:'Konut dışı',common:'Ortak alan'})[v.kind])]),bb.id)+'</select></label>':'')+
- act('rmHome','+ Konut','btn')+act('rmOther','+ Konut dışı','btn')+act('rmCommon','+ Ortak alan','btn')+'</div></section>'+
- '<section class="box rmBox">'+content+'</section>':alert('A06’da kat adedini girin.'))+
- '<small>Net alan toplamı girilen mahallere aittir. Emsal hesabına eklenmez. Erişilebilirlik ve havalandırma ayrıca incelenir (m. 29/5–6).</small>'+
- '<p><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4" target="_blank" rel="noopener">Planlı Alanlar İmar Yönetmeliği · m. 5/25 ve 29 ↗</a></p>'+
- '<small id="notice"></small>'
+  roomSource(ctx,choices)+(group?'<div class="rmBar"><h2>Kat kayıtları</h2><div class="rmActions">'+
+  act('rmHome','+ Konut','btn')+act('rmOther','+ Konut dışı','btn')+act('rmCommon','+ Ortak alan','btn')+'</div></div>'+
+  '<section class="box rmBox">'+content+'</section>':'')+
+  '<small>Net alan toplamı girilen mahallere aittir. Emsal hesabına eklenmez. Erişilebilirlik ve havalandırma ayrıca incelenir (m. 29/5–6).</small>'+
+  '<p><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4" target="_blank" rel="noopener">Planlı Alanlar İmar Yönetmeliği · m. 5/25 ve 29 ↗</a></p>'+
+  '<small id="notice"></small>'
 }
 function auditRooms(collect){
  const ctx=roomContext()
@@ -10912,7 +10949,11 @@ function auditRooms(collect){
    const el=collect?null:row.querySelector(cls)
    const deficit=min-v
    const short=active&&min&&v>0&&deficit>1e-8
-   if(el)el.classList.toggle('rmRed',!!short)
+   if(el){
+    el.classList.toggle('rmRed',!!short)
+    const label=u==='m²'?'Net':r.type==='hall'?'Genişlik':'Dar kenar'
+    el.parentElement.querySelector('.rmRead b').textContent=label+' '+(Number.isFinite(v)?measure(v,u):'—')
+   }
    if(!(v>0)&&min)wait=true
    if(short)fail=true
    if(el)el.textContent=!active?'':!min?'m. 29/3 yalnız genişlik':((combined&&u==='m'?'Bileşen min. ':'Min. ')+measure(min,u)+' · '+(!(v>0)?'Ölçü girin':short?measure(deficit,u)+' eksik':Math.abs(deficit)<1e-8?'Tam sınırda':'+'+measure(-deficit,u)))
@@ -10975,15 +11016,31 @@ function copyUnitDialog(ctx){
   if(arch&&bb.kind!=='common')arch.countKnown='no'
   dialog.close()
   drawLand(false)
-  const name=document.querySelector('[data-room="name"]')
-  name.focus({preventScroll:true})
-  name.closest('.rmBox').scrollIntoView({block:'start'})
+  document.querySelector('.rmBox').scrollIntoView({block:'start'})
+  document.querySelector('[data-land="rmRename"]').focus({preventScroll:true})
   $('notice').textContent=sampleMode?'Örneğe eklendi.':'Yeni kayıt eklendi. Kaydetmeyi unutmayın.'
  }
 }
 
 function roomAction(k){
  const ctx=roomContext(),{store,group,bb}=ctx
+ if(k==='rmRename'){
+  const edit=$('rmName').hidden,button=document.querySelector('[data-land="rmRename"]')
+  $('rmIdentity').hidden=edit&&group.units.length===1
+  $('rmName').hidden=!edit
+  button.setAttribute('aria-expanded',String(edit))
+  button.innerHTML=edit?'Kapat':I('pen')+'Adı düzenle'
+  if(edit)$('rmName').querySelector('input').focus()
+  return
+ }
+ if(k.startsWith('rmEdit')){
+  const row=document.querySelector('[data-rindex="'+k.slice(6)+'"]'),button=row.querySelector('.rmEdit')
+  const edit=row.classList.toggle('editing')
+  button.setAttribute('aria-expanded',String(edit))
+  button.innerHTML=edit?'Kapat':I('pen')+'Düzenle'
+  if(edit)row.querySelector('select').focus()
+  return
+ }
  if(k==='rmCopy')return copyUnitDialog(ctx)
  if(k==='rmDelete'){
   if(!confirm('Seçili kayıt ve mahalleri kaldırılsın mı?'))return
@@ -10998,6 +11055,7 @@ function roomAction(k){
  drawLand(false)
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
  if(k==='rmAdd')document.querySelector('.rmRow:last-of-type select')?.focus()
+ if(['rmHome','rmOther','rmCommon'].includes(k))roomAction('rmRename')
 }
 document.addEventListener('input',event=>{
  const key=event.target.dataset.room
@@ -11007,9 +11065,18 @@ document.addEventListener('input',event=>{
  else if(key==='unit')group.selected=+value
  else if(key==='name'){
   bb.name=value
-  document.querySelector('[data-room="unit"]').selectedOptions[0].textContent='#'+bb.id+' · '+value
- }else bb.items[+event.target.closest('article').dataset.rindex][key]=value
- if(['floor','unit','type'].includes(key))drawLand(false)
+  const picker=document.querySelector('[data-room="unit"]')
+  if(picker)picker.selectedOptions[0].textContent=roomLabel(bb)
+  else $('rmIdentity').querySelector('h2').textContent=value.trim()||'Adsız kayıt'
+ }else{
+  const row=event.target.closest('.rmRow')
+  bb.items[+row.dataset.rindex][key]=value
+  if(key==='type'){
+   row.querySelector('.rmRead').textContent=roomRules[value][0]
+   row.querySelector('[data-room="width"]').parentElement.firstChild.textContent=value==='hall'?'Genişlik (m)':'Dar kenar (m)'
+  }
+ }
+ if(['floor','unit'].includes(key))drawLand(false)
  else auditRooms()
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
@@ -11044,12 +11111,15 @@ function levelData(){
 }
 const zVal=v=>gapNumber(String(v??'').trim().replace(/^\+/,''))
 const zFmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:4})+' m':'—'
-function levelSource({m,b,index,n}){
+function levelBlockNav({m,b,index}){
  const multi=m.blocks.length>1
  const label=(block,j)=>block.id+' · '+esc(block.name?.trim()||(j?'Ek blok':'Ana blok'))
- const nav=multi?'<div class="zNav" role="group" aria-label="Blok seçimi">'+m.blocks.map((block,j)=>
+ return multi?'<div class="zNav" role="group" aria-label="Blok seçimi">'+m.blocks.map((block,j)=>
   '<button type="button" class="btn" data-land="zBlock'+j+'" aria-pressed="'+(index===j)+'">'+label(block,j)+'</button>').join('')+'</div>':
   '<h2>'+label(b,index)+'</h2>'
+}
+function levelSource({m,b,index,n}){
+ const nav=levelBlockNav({m,b,index})
  const fact=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>'
  return '<section class="zSource" aria-label="A05 blok bilgileri">'+line(nav,act('stage7','A05’te düzenle','link','pen'))+
   '<div class="zFacts">'+fact('Blok kullanımı',esc(b.use?.trim()||'Belirtilmedi'))+
@@ -13680,7 +13750,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.12'
+const mimVersion='1.9.13'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
