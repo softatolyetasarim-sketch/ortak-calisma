@@ -23,6 +23,19 @@ header .ymds-return{display:inline-flex;align-items:center;white-space:nowrap;pa
 .blockGrid .field{margin:13px 0;min-width:0}
 .blockFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .blockGrid .field input{width:100%;min-width:0}
+.blockSource{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin:12px 0 16px}
+.blockSource .altVisual>div{height:auto;aspect-ratio:500/310;max-height:191px}
+.blockSource .line{font-size:14px;margin:7px 0;flex-wrap:wrap}
+.blockSource details{margin-top:10px}
+.blockGrid .blockOptions{margin-top:14px}
+.blockGrid .blockOptions:has(.sharedData[open]){grid-template-columns:1fr}
+.blockGrid .blockOptions .field{margin:0 0 10px}
+.blockGrid .gapGeo{margin-top:14px}
+.gapFields .field[hidden]{display:none}
+.gapFields:has([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.gapFields:has([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}.gapFields:has([hidden]) .field:first-child{grid-column:1/-1}}
+@media(max-width:1050px){.blockGrid .blockOptions{grid-template-columns:1fr}}
+@media(max-width:560px){.blockSource{grid-template-columns:1fr;gap:6px}}
 main.land .trail{flex-wrap:wrap;gap:10px;justify-content:space-between}
 @media(min-width:981px){main.land .trail{display:grid;grid-template-columns:repeat(6,1fr)}main.land .trail button{justify-content:flex-start}}
 main.land .trail button{font-size:13px}
@@ -953,8 +966,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.10</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.10 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.11</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.11 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -7568,6 +7581,10 @@ function updateShared(panel){
    title='A01 · Belge ve idare'
    value=fields.map((el,i)=>({admin:'İdare',ref:'Belge',date:'Tarih',note:'Plan notu'}[el.dataset.key])+' '+(values[i]||'—')).join(' · ')
    break
+  case 'block':
+   title='Blok adı ve görünen yükseklik'
+   value=(values[0]||fields[0].placeholder)+' · '+(values[1]?values[1]+' m':'Yükseklik girilmedi')
+   break
   case 'use':{
    const inherited=d.building.variants[d.building.selected].blocks[0].use==null
    title=inherited?'A02 · İzinli kullanım':'A05 · Blok kullanımı'
@@ -9844,14 +9861,14 @@ function upFootprint(source,site){
  // Bir varsayılan çizim, seçili projenin ölçüsü sayılmaz.
  return site?.active&&site.area>0?site.area:NaN
 }
-function buildingModel(){
+function buildingModel(withPlan=false){
  if(reviewModel)return reviewModel
  const i=d.building?.selected,variant=d.building?.variants[i]
  if(!variant)return null
  const c=capacity(),source=i?d.comparisons?.[i]:d
  const count=gapNumber(source?.floors)
  const valid=source&&Number.isInteger(count)&&count>0&&count<=250&&(!!c.rural||c.foot>0&&c.total>0)
- const {site,a,warn}=valid?altModel(c,source):{}
+ const {site,a,warn,plan}=valid?altModel(c,source):{}
  const ready=!!site&&!!a&&!a.error&&!a.bad
  const blocks=variant.blocks.map((b,j)=>{
   const area=k=>{
@@ -9866,7 +9883,7 @@ function buildingModel(){
    extras:j||!ready?[]:a.extras}
  })
  const sum=k=>blocks.reduce((s,b)=>s+b[k],0)
- return {i,c,site,warn,ready,blocks,variant,base:sum('footprint'),total:sum('assigned')}
+ return {i,c,site,warn,ready,plan:withPlan?plan:undefined,blocks,variant,base:sum('footprint'),total:sum('assigned')}
 }
 // A05 · All lengths are metres. The measurement belongs to the pair, not to a parcel edge.
 function gapNumber(v){
@@ -9925,7 +9942,7 @@ function gapRule({a,b,p},project){
 }
 function pairPanel(model){
  const pairs=gapPairs(model)
- if(!pairs.length)return '<p class="box">Bloklar arası mesafe kontrolü için ikinci bir blok ekleyin.</p>'
+ if(!pairs.length)return ''
  return '<section class="box gapPanel">'+line('<h2>Bloklar arası mesafe</h2>',tag(pairs.length+' çift'))+
  '<p>Hesap yüksekliğine ilgili cephede kısmen veya tamamen toprak altında kalan katları katmayın. Ana kitle üzerinde yalnız yükselen bölümlerin yükseklik ve aralığını girin.</p>'+
  pairs.map(({key,a,b,p})=>{
@@ -9943,6 +9960,7 @@ function auditPairs(model){
   const card=document.querySelector('[data-pair="'+key+'"]')
   const input=card.querySelector('[data-item=measure]')
   input.disabled=auto
+  input.closest('label').hidden=auto
   if(auto)delete pair.p.measure
   const display=auto?gapMetric(actual):pair.p.measure??''
   if(input.value!==display)input.value=display
@@ -11168,28 +11186,49 @@ document.addEventListener('input',event=>{
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
 
+// A04 kaynağını her açılışta oku. Blok kaydına ölçü veya kat kopyalama.
+function blockSource({site,ready,blocks,plan,c}){
+ const b=blocks[0]
+ if(!ready||!Number.isFinite(b.footprint))return ''
+ const metric=(label,value)=>line(label,'<b>'+value+'</b>')
+ const floors=b.levels.map(l=>metric(l.index?l.index+'. kat':'Zemin',unit(l.area))).join('')
+ return '<div class="blockSource"><div class="altVisual"><div>'+plan+'</div></div><div>'+
+  metric('Ölçüler',fmt(site.w)+' × '+fmt(site.h)+' m')+
+  metric('Konum (m)','X '+fmt(site.x)+' · Y '+fmt(site.y))+
+  metric('Oturum',unit(b.footprint))+
+  (c.rural?metric('Kat sayısı',b.levels.length+' · Şematik'):
+   metric('Kat sayısı / izinli',b.levels.length+' / '+fmt(pos('floors')))+
+   metric('Emsale esas',unit(b.assigned)))+
+  '<details><summary>Kat dağılımı</summary>'+floors+
+  (c.rural?'':metric('Bodrum payı',unit(b.extras[0]))+metric('Çatı payı',unit(b.extras[1])))+
+  '</details></div></div>'
+}
 function buildingPage(){
- const m=buildingModel()
+ const m=buildingModel(true)
  const back=act('stage6','A04 · Alternatifleri karşılaştır','link','arrow-left')
  if(!m)return '<div class="cap">A05 / Bina ve Bloklar</div><h1>Önce bir alternatif seçin</h1><p>A04’te incelemek istediğiniz seçeneği belirleyin. Ölçüler ve kat alanları otomatik gelir.</p>'+back
- const {i,blocks}=m
- const fields=blocks.map((b,j)=>{
-  const field=(key,label,value,hint='')=>'<label class="field">'+label+'<input data-block="'+j+'" data-prop="'+key+'" maxlength="64" value="'+esc(value||'')+'" placeholder="'+esc(hint)+'"></label>'
-  return '<section class="box">'+line('<h2>'+b.id+' · '+(j?'Ek blok':'Ana blok')+'</h2>',j?act('removeBlock'+j,'Kaldır'):tag('A04 · '+'ABC'[i]))+
-  '<div class="blockFields">'+field('name','Blok adı',b.name,b.id)+
-  (j||!d.use?.trim()?field('use','Ana kullanım',b.use,'Belirtin'):
-   sharedData('use',field('use','Ana kullanım',b.use,'Belirtin')+act('inheritUse','A02’ye bağla · '+esc(d.use)),m.variant.blocks[0].use!=null))+
-  (j?field('base','Taban alanı (m²)',b.base)+(m.c.rural?'':field('assigned','Emsale esas alan (m²)',b.assigned)):'')+
-  '</div>'+field('shared','Ortak tesis ve hizmet verdiği bloklar',b.shared,'Örn. B01 ve B02 ortak otoparkı')+
-  field('visible','En düşük kottaki görünen yükseklik (m)',b.visible,'Yüksek yapı kontrolü')+
-  (!j&&blocks.length===1&&pos('visibleH')>0?act('useHeight','A02 ile aynıysa '+esc(d.visibleH)+' m kullan','link useHeight'):'')+
-  (j?'<details class="gapGeo" open><summary>Blok konumu · isteğe bağlı</summary><small>A04 ile aynı eksenlerde dikdörtgenin sol alt köşesini kullanın. Ayrı binalarda konum tam ise ölçü otomatik hesaplanır.</small><div class="blockFields">'+siteKeys.map((k,n)=>field(k,['En (m)','Derinlik (m)','X (m)','Y (m)'][n],b[k])).join('')+'</div></details>':'')+
-  '<div id="checks'+j+'"></div></section>'
+ const multi=m.blocks.length>1
+ const fields=m.blocks.map((b,j)=>{
+  const raw=m.variant.blocks[j]
+  const field=(key,label,hint='')=>'<label class="field">'+label+'<input data-block="'+j+'" data-prop="'+key+'" '+(['name','use','shared'].includes(key)?'':'inputmode="decimal" ')+'maxlength="64" value="'+esc(key==='use'?b.use:raw[key])+'" placeholder="'+esc(hint)+'"></label>'
+  const name=field('name','Blok adı',b.id)
+  const height=field('visible','En düşük kottaki görünen yükseklik (m)','Yüksek yapı kontrolü')
+  const use=field('use','Ana kullanım','Belirtin')
+  const identity=multi?name:sharedData('block',name+height+
+   (pos('visibleH')>0?act('useHeight','A02 ile aynıysa '+esc(d.visibleH)+' m kullan','link useHeight'):''))
+  const usage=j||!d.use?.trim()?use:sharedData('use',use+act('inheritUse','A02’ye bağla · '+esc(d.use)),m.variant.blocks[0].use!=null)
+  const areas=j?'<div class="blockFields">'+field('base','Taban alanı (m²)')+(m.c.rural?'':field('assigned','Emsale esas alan (m²)'))+'</div>':''
+  const shared=multi||b.shared?.trim()?field('shared','Ortak tesis ve hizmet verdiği bloklar','Örn. B01 ve B02 ortak otoparkı'):''
+  const position=j?'<details class="gapGeo"'+(siteKeys.some(k=>b[k]?.trim())?' open':'')+'><summary>Blok konumu · isteğe bağlı</summary><small>A04 ile aynı eksenlerde dikdörtgenin sol alt köşesini kullanın. Ayrı binalarda konum tam ise ölçü otomatik hesaplanır.</small><div class="blockFields">'+
+   siteKeys.map((k,n)=>field(k,['En (m)','Derinlik (m)','X (m)','Y (m)'][n])).join('')+'</div></details>':''
+  return '<section class="box">'+line('<h2>'+b.id+' · '+(j?'Ek blok':'Ana blok')+'</h2>',j?act('removeBlock'+j,'Kaldır'):act('stage6','A04’te değiştir','link','pen'))+
+   (j?'':blockSource(m))+'<div class="blockFields blockOptions">'+identity+usage+'</div>'+
+   areas+(multi?height:'')+shared+position+'<div id="checks'+j+'"></div></section>'
  }).join('')
  return '<div class="cap">A05 &nbsp; / &nbsp; '+esc(d.title)+'</div>'+line('<h1>Bina ve Bloklar</h1>',tag('Ön kontrol','amber'))+
- '<div class="altTools"><b>Seçili alternatif · '+'ABC'[i]+'</b></div>'+
- pairPanel(m)+'<div class="blockGrid"><div>'+fields+act('addBlock','+ Blok ekle','btn')+'</div><section class="box" id="audit" aria-live="polite"></section></div>'+
- '<small id="notice" role="status"></small>'
+ '<div class="altTools"><b>Seçili alternatif · '+'ABC'[m.i]+'</b>'+act('addBlock','+ Blok ekle','btn')+'</div>'+
+ '<div class="blockGrid"><div>'+fields+'</div><section class="box" id="audit" aria-live="polite"></section></div>'+
+ pairPanel(m)+'<small id="notice" role="status"></small>'
 }
 function distanceChecks(site){
  return '<h3>Çekme mesafeleri</h3><small>Gerçek / A02 sınırı · Ayrıntı için cepheyi açın</small>'+
@@ -11234,10 +11273,7 @@ function auditBlocks(collect){
    notes.forEach(note=>collect('review',b.id,note,b.id))
    return
   }
-  $('checks'+j).innerHTML=(!j&&ready&&!c.rural?'<div class="auditRow">'+line('<b>'+fmt(site.w)+' × '+fmt(site.h)+' m</b>','X '+fmt(site.x)+' · Y '+fmt(site.y))+
-   line('Kat sayısı / izinli','<b>'+b.levels.length+' / '+fmt(pos('floors'))+'</b>')+
-   '<details><summary>Kat dağılımı · '+unit(b.assigned)+'</summary>'+b.levels.map(l=>line(l.index?l.index+'. kat':'Zemin',unit(l.area))).join('')+
-   line('Bodrum payı',unit(b.extras[0]))+line('Çatı payı',unit(b.extras[1]))+'</details></div>'+(!multi?distanceChecks(site):''):'')+[...new Set(notes)].map(issue).join('')
+  $('checks'+j).innerHTML=(!j&&ready&&!c.rural&&!multi?distanceChecks(site):'')+[...new Set(notes)].map(issue).join('')
  })
  if(c.rural){
   if(collect)return
@@ -13575,7 +13611,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.10'
+const mimVersion='1.9.11'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){

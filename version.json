@@ -1,1 +1,1 @@
-{"version": "1.9.10", "sha256": "bb4ca5ac7a5c0e199703fa99cbe75593f9417139eb89e870462c092ca7851a48", "notes": "A04 · A03 yerleşimi ve kat dağılımı otomatik aktarılır. B ve C önerileri ayrı ayrı düzenlenebilir."}
+{"version": "1.9.11", "sha256": "9b67498728b397ded4cb8f6b8ba11446d13dad12a8677c47686771f86a10a0af", "notes": "A05 · Seçilen A04 yerleşimi, kat dağılımı ve alanlar ana blokta gösterilir. Blok bilgileri gerektiğinde düzenlenir."}
