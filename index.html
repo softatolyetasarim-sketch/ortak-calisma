@@ -141,6 +141,33 @@ button.lawTile:hover{box-shadow:inset 0 0 0 1px currentColor}
 .aLine.zPending{background:#fff6e7;color:#895715}
 .aResults p{border-radius:9px;padding:10px 12px;font-size:13px}
 @media(max-width:850px){.aCard{padding:14px}.aGrid{grid-template-columns:minmax(0,1fr);gap:6px}.aFields{grid-template-columns:repeat(2,minmax(0,1fr))}.aCard .field,.aLine{font-size:12px}.aNav button{padding:9px}.aLine{padding:10px 8px}.aNav{display:grid;grid-template-columns:1fr 1fr}}
+.archSource .zFacts{grid-template-columns:minmax(120px,.8fr) minmax(190px,1.5fr) 1fr 1fr;align-items:center}
+.archSource .field{margin:0;min-width:0}
+.archSource select{width:100%;min-width:0;background:white;margin-top:4px;min-height:38px;padding:6px 9px}
+.archSetup .aFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.archSetup .aNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.archSetup .aNav button{display:grid;gap:4px;justify-content:start;text-align:left;white-space:normal}
+.archSetup .aNav small{font-weight:500}
+.archSetup .aNav .zBad{color:#9d3221;background:transparent;font-weight:650}
+#ac1 .aFields:empty{display:none}
+.archDoor{border-top:1px solid #d9e6e3;padding:12px 0;align-items:center}
+.archDoor h3{font-size:15px;margin:0;overflow-wrap:anywhere}
+.archDoor .archRoomInfo{display:block;overflow-wrap:anywhere;margin:3px 0 0}
+.land .archDoor details{margin-top:8px}
+.archDoor .aFields [hidden],.archDoor [hidden]{display:none}
+.archDoor .aLine{padding:8px 10px;grid-template-columns:1.1fr 1fr .85fr}
+.archDoor .aLine small{font-size:12px}
+.archDoor .archReuse{margin-top:6px;white-space:normal;text-align:left;line-height:1.4}
+.archDoor .archReuse svg{flex-shrink:0}
+.archDoor .aResults:empty{display:none}
+@media(max-width:850px){
+ .archSource .zFacts,.archSetup .aNav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archSource .archUnit{grid-column:1/-1;grid-row:1}
+ .archSource .zFacts>div:last-child{grid-column:1/-1}
+ .archSetup .aFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archSetup .field:first-child{grid-column:1/-1}
+ .archDoor .aLine{padding:8px;gap:6px}
+}
 .rmBox{margin:16px 0;padding:18px}
 .rmBar,.rmRecord,.rmTotals,.rmActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .rmBar,.rmTotals{justify-content:space-between}
@@ -1006,8 +1033,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.13</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.13 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.14</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.14 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -7617,6 +7644,7 @@ function updateShared(panel){
  const values=fields.map(el=>el.value.trim())
  let title,value
  switch(panel.dataset.shared){
+  case 'archDoor':return updateDoorPanel(panel)
   case 'documents':
    title='A01 · Belge ve idare'
    value=fields.map((el,i)=>({admin:'İdare',ref:'Belge',date:'Tarih',note:'Plan notu'}[el.dataset.key])+' '+(values[i]||'—')).join(' · ')
@@ -10084,6 +10112,17 @@ const roomRules={
  wet:['Banyo + tuvalet',4.2,1.5,'29/1, 2, 4'],niche:['Oturma içinde yatak nişi',9,2.5,'5/25'],
  other:['Diğer mahal']
 }
+// A07 ve A08 aynı net alanı gösterir. Oturma içindeki yatak nişi ikinci kez sayılmaz.
+function roomNetText(bb){
+ let total=0,partial=false
+ for(const r of bb.items){
+  if(r.type==='niche')continue
+  const a=gapNumber(r.area)
+  if(a>0)total+=a
+  else partial=true
+ }
+ return total.toLocaleString('tr-TR',{maximumFractionDigits:4})+' m²'+(partial?' (kısmi)':'')
+}
 function roomContext(){
  const ctx=levelData()
  if(!ctx)return null
@@ -10130,7 +10169,7 @@ function archContext(){
  const doors=[{name:'Bina girişi',kind:'entry',data:design.entry}]
  if(bb){
   if(bb.kind!=='common')doors.push({name:'Bağımsız bölüm girişi',kind:'unit',data:bb.door??={}})
-  bb.items.forEach((item,i)=>doors.push({name:(i+1)+'. '+roomRules[item.type][0],kind:'room',data:item.door??={}}))
+  bb.items.forEach((item,i)=>doors.push({name:(i+1)+'. '+roomRules[item.type][0],kind:'room',item,data:item.door??={}}))
  }
  return {...ctx,design,stair,units,above,doors,scope}
 }
@@ -10156,40 +10195,97 @@ function archFields(obj,prefix){
   return '<label class="field">'+label+(choices?'<select'+attr+'><option value="">Seçin</option>'+Object.entries(choices).map(([v,t])=>'<option value="'+v+'" '+(obj[k]===v?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[k])+'">')+'</label>'
  }
 }
+function archSource(ctx){
+ const {schedule,floor,group,bb}=ctx
+ const fact=(title,v,cls='')=>'<div class="'+cls+'"><small>'+title+'</small><b>'+v+'</b></div>'
+ const nav=(key,title,items,id,cls='')=>items.length===1?fact(title,esc(items[0][1]),cls):
+  '<label class="field '+cls+'">'+title+'<select data-archnav="'+key+'">'+items.map(([k,t])=>'<option value="'+k+'" '+(+id===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+ const floors=Object.keys(schedule).map(Number).sort((x,y)=>x-y)
+ return '<section class="zSource archSource" aria-label="A07 bağımsız bölüm ve mahal bilgileri">'+
+  line(levelBlockNav(ctx),floor===null?act('stage8','A06’da katları tanımla','link','pen'):act('stage9',bb?'A07’de düzenle':'A07’de kayıt ekle','link','pen'))+
+  (floor===null?alert('Kat bilgisi bekleniyor.'):'<div class="zFacts">'+
+   nav('floor','A06 · Kat',floors.map(k=>[k,fireFloorName(k)]),floor)+
+   (bb?nav('unit','A07 · Seçili kayıt',group.units.map(u=>[u.id,roomLabel(u)]),bb.id,'archUnit'):fact('A07 · Seçili kayıt','Bu katta kayıt yok','archUnit'))+
+   fact('Kat yüksekliği',zFmt(schedule[floor].h))+fact('Mahaller · Net alan',bb?bb.items.length+' mahal · '+roomNetText(bb):'—')+'</div>')+'</section>'
+}
+function updateDoorPanel(panel){
+ const field=k=>panel.querySelector('[data-arch$=".'+k+'"]')
+ const value=k=>field(k)?.value.trim()
+ const absent=value('present')==='no'
+ for(const k of ['width','height','sill'])field(k).parentElement.hidden=absent
+ if(field('wide'))field('wide').parentElement.hidden=value('leaf')!=='double'
+ const size=k=>value(k)||'—'
+ const info=[size('width')+' × '+size('height')+' cm',value('sill')==='yes'?'Eşik var':value('sill')==='no'?'Eşik yok':'Eşik belirsiz']
+ if(field('corridor')){
+  info.push('Koridor '+size('corridor')+' cm',value('leaf')==='double'?'Çift kanat · geniş kanat '+size('wide')+' cm':value('leaf')==='single'?'Tek kanat':'Kanat belirsiz')
+ }
+ if(field('balcony'))info.push('Balkon '+size('balcony')+' cm')
+ panel.querySelector('summary small').textContent=absent?'Mahal kapısı':field('present')&&!value('present')?'Kapı varlığını belirtin':'Net geçiş · en × yükseklik'
+ panel.querySelector('summary b').textContent=absent?'Kapı yok':info.join(' · ')
+}
+function archDoors(ctx,fields){
+ const {doors,bb}=ctx
+ const rows=doors.map(({name,kind,item,data:v},i)=>{
+  const g=archFields(v,'door'+i),room=kind==='room',entry=kind==='entry',absent=room&&v.present==='no'
+  const dim=(n,u)=>gapNumber(n)>0?gapNumber(n).toLocaleString('tr-TR',{maximumFractionDigits:4})+' '+u:'—'
+  const info=item?'A07 · Net '+dim(item.area,'m²')+' · '+(item.type==='hall'?'Genişlik ':'Dar kenar ')+dim(item.width,'m'):entry?'Blok geneli':roomLabel(bb)
+  const inputs=(room?g('present','Kapı',{yes:'Var',no:'Yok'}):'')+
+   g('width','Net genişlik')+g('height','Yükseklik')+g('sill','Eşik',{yes:'Var',no:'Yok'})+
+   (entry?g('corridor','Giriş koridoru')+g('leaf','Kanat',{single:'Tek kanat',double:'Çift kanat'})+g('wide','Geniş kanat'):'')+
+   (kind==='unit'?g('balcony','En geniş balkon kapısı'):'')
+  const incomplete=!absent&&((room&&!v.present)||!(gapNumber(v.width)>0&&gapNumber(v.height)>0)||!v.sill||
+   (entry&&(!(gapNumber(v.corridor)>0)||!v.leaf||v.leaf==='double'&&!(gapNumber(v.wide)>0)))||
+   (kind==='unit'&&ctx.n>3&&ctx.n<10&&!(gapNumber(v.balcony)>0)))
+  return '<article class="aGrid archDoor" data-door="'+i+'"><div><h3>'+esc(name)+'</h3><small class="archRoomInfo">'+esc(info)+'</small>'+
+   sharedData('archDoor',fields(inputs)+(room?'<button type="button" hidden class="link archReuse" data-land="reuseDoor'+i+'"></button>':''),incomplete)+
+   '</div><div class="aResults" id="doorStatus'+i+'" aria-live="polite"></div></article>'
+ }).join('')
+ return '<section class="box aCard" id="ac3">'+line('<h2>Kapılar</h2>','<b id="sum3"></b>')+
+  '<p>Net kapı ölçüleri cm cinsindedir. A07’deki mahal ölçüleri bilgi amaçlıdır.</p>'+
+  '<div id="out3"><div id="doorNotes" class="aResults" aria-live="polite"></div>'+rows+'</div></section>'
+}
+// Yalnız seçili kayıttaki boş mahal kapılarına, kullanıcı seçerse bağımsız bir kopya ver.
+function emptyRoomDoor({kind,data:v}){
+ return kind==='room'&&v.present!=='no'&&['width','height','sill'].every(k=>!String(v[k]??'').trim())
+}
+function doorSource(doors){
+ return doors.find(({kind,data:v})=>kind==='room'&&v.present==='yes'&&gapNumber(v.width)>0&&gapNumber(v.height)>0&&['yes','no'].includes(v.sill))
+}
+function offerDoorCopy(doors){
+ const source=doorSource(doors)
+ for(const button of document.querySelectorAll('.archReuse')){
+  button.hidden=!source||!emptyRoomDoor(doors[+button.closest('.archDoor').dataset.door])
+  if(button.hidden)continue
+  const {name,data:v}=source
+  button.textContent=name+' ile aynı kapıyı kullan · '+v.width+' × '+v.height+' cm · '+(v.sill==='yes'?'Eşik var':'Eşik yok')
+ }
+}
 function archPage(){
  const ctx=archContext()
  if(!ctx)return '<h1>Mimari Tasarım</h1><p>Önce alternatif ve blokları tanımlayın.</p>'+act('stage6','A04’e git','primary')
- const {m,b,index,n,z,schedule,floor,group,bb,design:a,stair,doors,units}=ctx
+ const {m,n,z,floor,design:a,stair,units}=ctx
  const input=archFields({...a,scope:ctx.scope},'block'),st=archFields(stair,'stair'),r=archFields(a.ramp,'ramp')
  const yn={yes:'Evet',no:'Hayır'}
- const nav=(key,label,items,value)=>'<label class="field">'+label+'<select data-archnav="'+key+'">'+items.map(([k,t])=>'<option value="'+k+'" '+(String(value)===String(k)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
  const fields=v=>'<div class="aFields">'+v+'</div>'
  const card=(id,title,sub,body)=>'<section class="box aCard" id="ac'+id+'">'+line('<h2>'+title+'</h2>','<b id="sum'+id+'"></b>')+'<p>'+sub+'</p><div class="aGrid"><div>'+body+'</div><div class="aResults" id="out'+id+'" aria-live="polite"></div></div></section>'
  const liftCards=a.lifts.map((v,i)=>{
   const l=archFields(v,'lift'+i)
   return '<div class="aSub">'+line('<b>Asansör '+(i+1)+'</b>',act('delLift'+i,'Kaldır'))+fields(l('x','Kabin eni')+l('y','Derinlik')+l('gate','Net kapı')+l('door','Kapı tipi',{slide:'Sürgülü',out:'Dışa açılır'})+l('hall','Sahanlık')+l('stretcher','Sedye tipi',yn))+'</div>'
  }).join('')
- const doorsHtml=doors.map(({name,kind,data},i)=>{
-  const g=archFields(data,'door'+i)
-  return '<div class="aSub"><b>'+esc(name)+'</b>'+fields((kind==='room'?g('present','Kapı',{yes:'Var',no:'Yok'}):'')+(kind==='room'&&data.present==='no'?'':g('width','Net genişlik')+g('height','Yükseklik')+g('sill','Eşik', {yes:'Var',no:'Yok'})+(kind==='entry'?g('corridor','Giriş koridoru')+g('leaf','Kanat',{single:'Tek kanat',double:'Çift kanat'})+(data.leaf==='double'?g('wide','Geniş kanat'):''):'')))
-  +'<div id="doorStatus'+i+'"></div></div>'
- }).join('')
  return '<div class="cap">A08 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Mimari Tasarım</h1>',tag('Ölçü kontrolü','amber'))+
  statuteNote('Ek Madde 1','Erişilebilirlik için ilgili TSE standardına uyumu ayrıca inceleyin.')+
- '<div class="zNav">'+m.blocks.map((block,j)=>act('zBlock'+j,block.id+' · '+esc(block.name||block.use||'Blok'),index===j?'primary':'btn')).join('')+'</div>'+
- '<section class="box aCard"><div class="aFields">'+
- (floor!==null?nav('floor','A06 · Kat',Object.keys(schedule).sort((x,y)=>x-y).map(k=>[k,k<0?-k+'. bodrum':+k?k+'. kat':'Zemin']),floor):'<b>A06 kat bilgisi eksik</b>')+
- (bb?nav('unit','A07 · Kat kaydı',group.units.map(u=>[u.id,'#'+u.id+' · '+(u.name||'Kayıt')]),bb.id):'<small>A07 kat kaydı yok</small>')+
+ archSource(ctx)+
+ '<section class="box aCard archSetup"><div class="aFields">'+
  input('scope','Yapı türü · teyit edin',{res:'Konut',single:'Tek BB konut',public:'Umumi',other:'Diğer',review:'Karma / özel / tadilat'})+
- input('liftKnown','Asansör var mı?',yn)+'</div>'+
- '<p>'+b.id+' · '+(n||'—')+' kat + '+(z??'—')+' bodrum · '+units.length+' kayıtlı bağımsız bölüm · Kat yüksekliği '+zFmt(schedule[floor]?.h)+' · Tüm ölçüler <b>cm</b></p>'+
- '<div class="aNav">'+['Merdiven','Asansör','Rampa','Kapılar'].map((v,i)=>act('jumpArch'+i,v,'btn')).join('')+'</div><div id="aBasis"></div></section>'+
+ input('liftKnown','Asansör var mı?',yn)+input('countKnown','A07 listesi tam mı?',yn)+'</div>'+
+ '<p>Blokta '+(n||'—')+' kat + '+(z??'—')+' bodrum · '+units.length+' kayıtlı bağımsız bölüm · Zemin üstünde '+ctx.above+' konut · Ölçüler <b>cm</b></p>'+
+ '<div class="aNav">'+['Merdiven','Asansör','Rampa','Kapılar'].map((v,i)=>act('jumpArch'+i,v+'<small id="archCount'+i+'"></small>','btn')).join('')+'</div><div id="aBasis"></div></section>'+
  card(0,'Merdiven','Seçili kattan üst kata · Rıht yüksekliği A06 kat yüksekliğinden hesaplanır.',floor===null?'Kat bekleniyor':fields(st('kind','Merdiven türü',{common:'Ortak',inside:'Konut içi',attic:'Son kat çatı içi'})+st('shape','Basamak',{straight:'Düz',turn:'Balansmanlı'})+st('width','Kol genişliği')+st('landing','Sahanlık')+st('risers','Rıht sayısı')+st('tread','Basamak ortası')+(stair.shape==='turn'?st('narrow','En dar kenar'):'')+(stair.kind==='common'?st('escape','Hesaplanan kaçış eni'):'') ))+
  card(1,'Asansör','Blok genelinde · Her kabini ayrı ekleyin. Teknik hacimlerden ibaret bodrumları saymayın.',
- fields((z!==0?input('counted','Sayılan bodrum adedi'):'')+input('countKnown','A07 listesi tam mı?',yn)+(ctx.scope==='public'?input('large','Kat alanı 800 m² üstü?',yn):'')+(a.liftKnown==='no'?input('reserved','Asansör yeri ayrıldı mı?',yn):''))+
+ fields((z!==0?input('counted','Sayılan bodrum adedi'):'')+(ctx.scope==='public'?input('large','Kat alanı 800 m² üstü?',yn):'')+(a.liftKnown==='no'?input('reserved','Asansör yeri ayrıldı mı?',yn):''))+
  (a.liftKnown==='yes'?liftCards+act('addLift','+ Asansör ekle','btn'):''))+
  card(2,'Giriş rampası','Blok girişi · Yatay uzunluğa düz sahanlıkları dahil etmeyin.',fields(r('origin','Kot farkı',{datum:'Zemin − ±0,00',manual:'Yerinde ölçüm'})+(a.ramp.origin==='manual'?r('rise','Yükseklik farkı'):'')+r('run','Yatay uzunluk')+r('width','Net genişlik')+r('rail1','Üst küpeşte')+r('rail2','Alt küpeşte')+r('diameter','Küpeşte çapı (mm)'))) +
- card(3,'Kapılar','Bina girişi ve seçili A07 kaydı · Net geçiş ölçülerini girin.',doorsHtml+(bb&&bb.kind!=='common'?fields(archFields(bb.door,'door1')('balcony','En geniş balkon kapısı')):''))+
+ archDoors(ctx,fields)+
  '<p><a target="_blank" rel="noopener" href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4">Planlı Alanlar İmar Yönetmeliği · m. 30, 31, 34, 39 ↗</a></p>'+
  '<small id="notice"></small>'
 }
@@ -10226,8 +10322,10 @@ function auditArch(collect){
    rows=[];fail=0;wait=0
    return
   }
-  $('out'+i).innerHTML=supported?rows.join(''):'İnceleme bekliyor'
+  $(i===3?'doorNotes':'out'+i).innerHTML=supported?rows.join(''):'İnceleme bekliyor'
   $('sum'+i).textContent=supported?fail+' ihlal · '+wait+' inceleme':'—'
+  $('archCount'+i).textContent=supported?$('sum'+i).textContent:'İnceleme bekliyor'
+  $('archCount'+i).classList.toggle('zBad',supported&&fail>0)
   rows=[];fail=0;wait=0
  }
  const residential=['res','single'].includes(a.scope)
@@ -10302,15 +10400,18 @@ function auditArch(collect){
  note('30/9–10','Net genişlik '+format(num(r.width))+' cm · Genişlik, sahanlık ve koruma için TS 9111 doğrulaması gerekli.')
  flush(2)
  const thresholds=new Map()
+ if(!collect)offerDoorCopy(doors)
  doors.forEach(({name,kind,data:v},i)=>{
   const entry=kind==='entry'
-  const local=collect?{}:$('doorStatus'+i)
-  local.textContent=''
-  const previous=fail
-  if(kind==='room'&&v.present==='no')return
-  if(kind==='room'&&!v.present){note('39/1-c',esc(name)+' · Kapı varlığı bekleniyor.');return}
-  test(entry?'39/1-b':'39/1-c',name,num(v.width),entry?150:kind==='unit'?100:90)
-  test('39/1-a',name+' · yükseklik',num(v.height),210)
+  function showDoor(){
+   if(collect)return
+   $('doorStatus'+i).innerHTML=supported?rows.join(''):''
+   rows=[]
+  }
+  if(kind==='room'&&v.present==='no')return showDoor()
+  if(kind==='room'&&!v.present){note('39/1-c',esc(name)+' · Kapı varlığı bekleniyor.');return showDoor()}
+  test(entry?'39/1-b':'39/1-c',collect?name:'Net genişlik',num(v.width),entry?150:kind==='unit'?100:90)
+  test('39/1-a',collect?name+' · yükseklik':'Yükseklik',num(v.height),210)
   if(entry){
    if(e.method==='terrain')note('30/5','Tabii zeminden kotlandırma için m. 30/1 genel koridor sınırı uygulanmadı.')
    else if(!e.method||e.method==='other')note('30/1, 5','Giriş koridoru için A06 kot yöntemini teyit edin.')
@@ -10319,7 +10420,7 @@ function auditArch(collect){
   if(entry&&v.leaf==='double')test('39/1-b','Bir kanat',num(v.wide),100)
   if(entry&&v.leaf==='double'&&num(v.wide)>=num(v.width))note('39/1-b','Tek kanat genişliği toplamdan küçük olmalı.',true)
   if(entry&&!v.leaf)note('39/1-b','Kanat sayısı bekleniyor.')
-  if(supported&&fail>previous)local.innerHTML=tag((fail-previous)+' ölçü ihlali','amber')
+  showDoor()
   if(v.sill!=='no'){
    const text=v.sill==='yes'?'Eşik zorunluluğunu ve tedbirleri doğrulayın.':'Eşik bilgisi bekleniyor.'
    if(collect)note('39/2',text)
@@ -10332,7 +10433,10 @@ function auditArch(collect){
   if(collect&&entry)flush(4)
  })
  if(!ctx.bb)note('39/1-c','Bölüm ve mahal kapıları için A07 kaydı seçin.')
- if(n>3&&n<10&&ctx.bb&&ctx.bb.kind!=='common')test('39/5','Balkon kapısı',num(ctx.bb.door.balcony),90)
+ if(n>3&&n<10&&ctx.bb&&ctx.bb.kind!=='common'){
+  test('39/5','Balkon kapısı',num(ctx.bb.door.balcony),90)
+  if(!collect&&supported)$('doorStatus1').insertAdjacentHTML('beforeend',rows.pop())
+ }
  if(z!==0&&ctx.bb)note('39/5','Bodrumlu yapılarda balkon kapısı için esas kat adedini teyit edin.')
  for(const [text,names] of thresholds)rows.push('<p class="zPending">m. 39/2 · '+text+'<small>'+names.join(' · ')+'</small></p>')
  flush(3)
@@ -10351,7 +10455,7 @@ document.addEventListener('input',event=>{
  const [prefix,key]=arch.split('.')
  const target=prefix==='block'?design:prefix==='stair'?stair:prefix==='ramp'?design.ramp:prefix.startsWith('lift')?design.lifts[+prefix.slice(4)]:doors[+prefix.slice(4)].data
  target[key]=value
- if(['scope','kind','shape','origin','leaf','liftKnown','present'].includes(key))drawLand(false)
+ if(['scope','kind','shape','origin','liftKnown'].includes(key))drawLand(false)
  else auditArch()
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
@@ -10937,7 +11041,7 @@ function auditRooms(collect){
    if(hasRoom('wet'))messages.push('Banyo ve tuvalet en fazla üç odalı konutlarda birleşebilir. Oturma ve yatak odası sayısı '+count+' · Diğer odaları da teyit edin (m. 29/2).')
   }else messages.push('Konut asgarileri uygulanmaz. Hol ve koridor dışındaki mahaller için kullanım özelinde inceleme gerekli.')
  }
- let errors=0,waiting=missingCount,total=0,partial=false
+ let errors=0,waiting=missingCount
  const measure=(v,u)=>v.toLocaleString('tr-TR',{maximumFractionDigits:4})+' '+u
  bb.items.forEach((r,i)=>{
   const row=collect?null:document.querySelector('[data-rindex="'+i+'"]')
@@ -10959,7 +11063,6 @@ function auditRooms(collect){
    if(el)el.textContent=!active?'':!min?'m. 29/3 yalnız genişlik':((combined&&u==='m'?'Bileşen min. ':'Min. ')+measure(min,u)+' · '+(!(v>0)?'Ölçü girin':short?measure(deficit,u)+' eksik':Math.abs(deficit)<1e-8?'Tam sınırda':'+'+measure(-deficit,u)))
   }
   const a=gapNumber(r.area)
-  if(r.type!=='niche'){if(a>0)total+=a;else partial=true}
   render('.rmArea',a,area,'m²')
   render('.rmWidth',gapNumber(r.width),width,'m')
   const wetFail=active&&r.type==='wet'&&count>3
@@ -10973,7 +11076,7 @@ function auditRooms(collect){
    '<small>'+(active?'PAİY m. '+ref:'Dayanak bekleniyor')+'</small>'+(active&&combined?'<small>Her bileşenin ölçüsünü teyit edin.</small>':'')
  })
  if(collect)return messages
- $('rmStats').innerHTML='<div class="rmTotals"><b>'+bb.items.length+' mahal · '+measure(total,'m²')+(partial?' (kısmi)':'')+'</b><b>'+errors+' ihlal · '+waiting+' inceleme</b></div>'+[...new Set(messages)].map(x=>'<small>'+x+'</small>').join('')
+ $('rmStats').innerHTML='<div class="rmTotals"><b>'+bb.items.length+' mahal · '+roomNetText(bb)+'</b><b>'+errors+' ihlal · '+waiting+' inceleme</b></div>'+[...new Set(messages)].map(x=>'<small>'+x+'</small>').join('')
 }
 function copyDialog(id,title,fields,action,caption=''){
  const dialog=document.createElement('dialog')
@@ -13619,6 +13722,20 @@ if(k==='equalize'){
  $('levels').innerHTML='';refreshCapacity();$('notice').textContent='Katlar eşit dağıtıldı. Bodrum ve çatı girdileri korundu.';return
 }
 if(k.startsWith('choose'))selectDesign(j)
+if(step===10&&k.startsWith('reuseDoor')){
+ const {doors}=archContext(),i=+k.slice(9),source=doorSource(doors)
+ if(!source||!emptyRoomDoor(doors[i]))return
+ const {width,height,sill}=source.data,copy={present:'yes',width,height,sill}
+ const panel=el.closest('details')
+ Object.assign(doors[i].data,copy)
+ for(const [key,v] of Object.entries(copy))panel.querySelector('[data-arch$=".'+key+'"]').value=v
+ updateDoorPanel(panel)
+ auditArch()
+ panel.open=false
+ panel.querySelector('summary').focus()
+ if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+ return
+}
 if(k.startsWith('jumpArch')){$('ac'+j).scrollIntoView({block:'start'});return}
 if(k==='addLift'||k.startsWith('delLift')){
  const {design}=archContext()
@@ -13750,7 +13867,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.13'
+const mimVersion='1.9.14'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
