@@ -1,1 +1,1 @@
-{"version": "1.9.17", "sha256": "8c48c3137d04b865b56d2972713df9d3fa7ffcc5b4e7e48cf8496774589830b7", "notes": "A11 · A10 yangın sonuçları blok ve kat bazında özetlenir. Filtreler ve yangın paftası girişleri sadeleştirildi."}
+{"version": "1.9.18", "sha256": "38bbff7ba992817b04d822e138ba0bfba6e0ca202068c0fbc81e7268e09bc91d", "notes": "A12 · Proje ve blok özeti otomatik hazırlanır. A11’de seçilen sonuçlar doğrudan raporlanabilir."}
