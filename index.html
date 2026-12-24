@@ -759,6 +759,93 @@ body:has(#stageMenu[open]){overflow:hidden}
  #reviewReport .reportRow :is(b,strong,p,small){overflow-wrap:anywhere}
 }
 /* A02 · İmar planındaki konumları koruyan iki düzenlenebilir daire */
+/* A01 */
+.land .parcelPick .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.land .parcelPick .choices button{min-height:56px;padding:10px;gap:9px;border-radius:10px}
+.parcelPick .choices .grow,.parcelForm .group .grow{min-width:0;text-align:left}
+.parcelPick .icon,.parcelForm .group .icon{width:32px;height:32px;flex:none}
+.parcelPick .icon svg,.parcelForm .group .icon svg{width:18px;height:18px}
+.parcelPick .field input{margin-bottom:14px}
+.parcelPick .line{margin:0 0 10px}
+.parcelPick .line h2,.parcelPick .line .link{margin:0}
+.parcelPick .box .primary{margin:2px 0 0}
+.parcelPick .tryParcel{margin:14px auto 0;display:flex}
+.parcelForm .group.box{margin:0;padding:0 14px;border:0;border-radius:0}
+.parcelForm .group+.group{border-top:1px solid var(--line)}
+.parcelForm .group button.full{padding:8px 0;gap:10px;min-height:50px}
+.parcelForm .group .fields{padding:10px 0 15px;gap:12px}
+.parcelForm .group .fields+.link{margin:0 0 12px}
+.parcelGroups{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.land .parcelForm .parcelRecap{display:inline;margin-left:12px}
+.land .parcelForm,.land .parcelReview{gap:20px;margin-top:14px}
+.land .reviewDetails{gap:12px}
+.reviewDetails .box,.land .parcelStats{padding:16px 18px}
+.reviewDetails .row{padding:6px 0;gap:12px}
+.reviewDetails .row .grow{display:grid;grid-template-columns:145px 1fr;align-items:baseline;gap:8px}
+.reviewDetails .row p{margin:0}
+.reviewDetails .row .link{min-height:32px}
+.reviewDetails .row:last-child{border:0}
+.reviewDetails .row b,.reviewDetails .row p{font-size:13px}
+.parcelExtra,.parcelOptions{grid-column:1/-1}
+.parcelExtra{margin-top:10px}
+.parcelExtra>summary,.parcelOptions>summary{color:var(--sea);font-weight:650;font-size:13px;cursor:pointer;padding:9px 0}
+.parcelExtra>summary{padding:12px 15px}
+.parcelExtra[open]>summary{border-bottom:1px solid var(--line)}
+.parcelForm .group .parcelOptions .fields{padding:10px 0 0}
+.reviewDetails .parcelKey{display:grid;gap:6px;margin:8px 0 0}
+.reviewDetails .parcelKey strong{font-size:20px}
+.reviewDetails .parcelKey span{color:#476465;font-size:14px}
+@media(min-width:981px){.land .parcelReview{grid-template-columns:1fr 1fr;max-width:970px}}
+.reviewDetails .line h2,.parcelStats .line h2{margin:0}
+.parcelStats .pairval{padding:7px 0;gap:8px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.parcelStats .pairval>span{overflow-wrap:anywhere}
+.parcelStats .pairval b{text-align:right;align-self:start;max-width:155px;overflow-wrap:anywhere}
+.parcelStats .pairval small{display:block;margin:2px 0 0;font-size:12px;font-weight:500}
+.parcelStats .areaDiff{color:#955000}
+.parcelStats .artbox{margin:12px 0 6px}
+@media(max-width:980px){
+ .parcelPick .box.sticky{padding:12px}
+ .parcelPick .box .line,.parcelPick .box small{display:none}
+ .land .parcelPick{gap:12px}
+ .land .parcelPick .box .primary.full{margin-top:0}
+}
+@media(max-width:640px){
+ .land .parcelPick .choices button{padding:8px;gap:6px;min-height:50px;font-size:13px}
+ .parcelPick .choices .icon{display:none}
+ .parcelPick .choices .tick{width:18px;height:18px;flex:none}
+ .parcelPick .line h2{font-size:16px}
+ .parcelPick .field input{margin-bottom:10px}
+ .land .parcelForm .parcelRecap{display:block;margin:2px 0 0}
+ .reviewDetails .row .grow{display:block}
+ .reviewDetails .row p{margin:2px 0 0}
+ .reviewDetails .box,.land .parcelStats{padding:12px}
+ .reviewDetails .row .link{min-height:40px}
+}
+.zoneRecap{display:flex;align-items:center;gap:14px 24px;margin:14px 0 0;padding:13px 18px;background:#fff;border:1px solid #d6e4e1;border-radius:12px;overflow-wrap:anywhere}
+.zoneRecap dl{display:flex;flex:1;gap:12px 24px;align-items:flex-start;margin:0;min-width:0}
+.zoneRecap dl>div{min-width:0}
+.zoneRecap dt{color:#506971;font-size:12px;font-weight:600}
+.zoneRecap dd{font-size:15px;font-weight:700;margin:3px 0 0}
+.zoneRecap .gaps{flex:1;border-left:1px solid #d6e4e1;padding-left:20px}
+.zoneRecap .gaps dd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:500}
+.zoneRecap .gaps b{white-space:nowrap}
+.zoneRecap .btn{color:#00685e;background:#f2faf7;border-color:#bcdcd3;font-size:13px;flex-shrink:0}
+.zoneRecap .btn:hover{background:#e2f4ee}
+.zoneRecap em{color:#985416;font-style:normal}
+.zoneRecap+.site{margin-top:14px}
+@media(max-width:1040px){
+ .zoneRecap dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .zoneRecap .gaps{grid-column:1/-1;padding:8px 0 0;border:0;border-top:1px solid #d6e4e1}
+}
+@media(max-width:650px){
+ .zoneRecap{display:block;padding:12px}
+ .zoneRecap dl{grid-template-columns:repeat(4,auto);gap:8px}
+ .zoneRecap dt{font-size:11px}
+ .zoneRecap dd{font-size:14px}
+ .zoneRecap .gaps dd{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .zoneRecap .btn{margin-top:10px;width:100%}
+}
+@media(max-width:365px){.zoneRecap dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #planCard{margin:12px 0 16px;padding:12px 20px}
 #planCard [hidden],#planReader [hidden],#planCard.noSymbols :is(i,[data-slot^=plan]){display:none}
 #planCard>.line{margin-bottom:8px;align-items:center;gap:8px;flex-wrap:wrap}
@@ -862,8 +949,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.6</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.6 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.9</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.9 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -7362,23 +7449,35 @@ let sampleMode=false,real=null;let d={title:'Yeni konut projesi'},sel=new Set(),
 const $=s=>document.getElementById(s),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),has=i=>sel.has(i),seq=()=>opts.map((_,i)=>i).filter(has),fmt=n=>Number.isFinite(n)?n.toLocaleString('tr-TR',{maximumFractionDigits:2}):'—',unit=(n,u='m²')=>Number.isFinite(n)?fmt(n)+' '+u:'—',val=k=>{let t=(d[k]||'').trim().replace(',','.');return /^-?(\d+(\.\d*)?|\.\d+)$/.test(t)&&Number.isFinite(+t)?+t:NaN},pos=k=>val(k)>0?val(k):NaN
 const act=(id,t,c='link',i='',end='')=>`<button type="button" data-land="${id}" class="${c}">${I(i)}${t}${I(end)}</button>`,input=(k,t,p='',type='text')=>`<label class="field">${t}<input data-key="${k}" value="${esc(d[k])}" placeholder="${p}" maxlength="90" ${type=='n'?'inputmode="decimal"':''}></label>`,num=(k,t,p)=>input(k,t,p,'n'),choose=(k,t,a)=>`<label class="field">${t}<select data-key="${k}">${a.map(v=>`<option ${v===d[k]?'selected':''}>${v}</option>`).join('')}</select></label>`
 const demo={area:'600',il:'Ankara',ilce:'Çankaya',mahalle:'Örnek Mahallesi',ada:'124',parsel:'8',admin:'Çankaya Belediyesi',en:'30',boy:'20',road:'12',deed:'650',loss:'40',other:'10',gain:'0',net:'600',ref:'P-01',date:'12.05.2026',coords:'0 0\n30 0\n30 20\n0 20',crs:'Yerel metrik sistem',origin:'Röper A',z1:'100',z2:'102',dist:'20'}
-function groups(i){
+function groups(i,audit=false){
+ // Belge kontrolünde alanların önceki sırasını koru.
+ const extra=(label,fields,main='')=>audit?fields+main:main+'<details class="parcelOptions"><summary>'+label+'</summary><div class="fields">'+fields+'</div></details>'
 return [
 ()=>num('area','Arsa alanı (m²)','600')+choose('source','Bilginin kaynağı',['Tahmini','Ölçüm','Malik beyanı']),
-()=>input('il','İl','Ankara')+input('ilce','İlçe','Çankaya')+input('mahalle','Mahalle / Köy')+input('admin','Yetkili idare')+input('ada','Ada')+input('parsel','Parsel')+input('pafta','Pafta')+input('address','Adres'),
+()=>input('il','İl','Ankara')+input('ilce','İlçe','Çankaya')+input('mahalle','Mahalle / Köy')+input('admin','Yetkili idare')+input('ada','Ada')+input('parsel','Parsel')+extra('Pafta ve adres',input('pafta','Pafta')+input('address','Adres')),
 ()=>choose('shape','Parsel şekli',['Dikdörtgen','Kare','Üçgen','Yamuk','Düzensiz','Bilinmiyor'])+(['Düzensiz','Bilinmiyor'].includes(d.shape)?`<div>${act('poly','Koordinat bölümünü aç','link','plus')}</div>`:num('en',d.shape==='Yamuk'?'Alt taban (m)':d.shape==='Üçgen'?'1. kenar (m)':'En (m)','30')+(d.shape==='Kare'?'':num('boy',d.shape==='Yamuk'?'Üst taban (m)':d.shape==='Üçgen'?'2. kenar (m)':'Derinlik (m)','20'))+(d.shape==='Üçgen'?num('c','3. kenar (m)','25'):d.shape==='Yamuk'?num('h','Dik yükseklik (m)','15')+num('shift','Üst sol köşe yatay farkı (m)','3'):'')),
-()=>choose('roads','Yol sayısı',['1','2','3','4'])+input('north','Kuzey yönü','Örn. çizimde yukarı')+rep(+(d.roads||1),j=>input('side'+j,`${j+1}. yol · kenar / cephe`,'A–B / Ön')+num(j?'road'+j:'road','Yol genişliği (m)','12')),
+()=>choose('roads','Yol sayısı',['1','2','3','4'])+extra('Yön bilgisi',input('north','Kuzey yönü','Örn. çizimde yukarı'),rep(+(d.roads||1),j=>input('side'+j,`${j+1}. yol · kenar / cephe`,'A–B / Ön')+num(j?'road'+j:'road','Yol genişliği (m)','12'))),
 ()=>num('deed','Tapu alanı (m²)','650')+input('tapuref','Belge referansı')+num('loss','Yola terk (m²)','40')+num('other','Diğer terk (m²)','10')+num('gain','Katılan alan (m²)','0')+'<small>Basit alan hesabı için işlem olmayan kalemlere 0 girin.</small>',
-()=>num('net','Net imar parseli (m²)','600')+input('ref','Belge no. / plan sürümü','P-01')+input('date','Belge tarihi','GG.AA.YYYY')+input('note','Plan notu referansı'),
-()=>input('crs','Metrik koordinat sistemi','Örn. yerel metrik')+input('version','Sınır sürümü','Örn. ifraz sonrası')+`<label class="field wide">Sıralı köşeler · Her satıra X Y (metre)<textarea rows="5" data-key="coords" placeholder="0 0&#10;30 0&#10;30 20&#10;0 20">${esc(d.coords)}</textarea>Derece cinsinden koordinat girmeyin. Basit, kesişmeyen sınır kullanın.</label>`,
+()=>num('net','Net imar parseli (m²)','600')+extra('İmar belgesi ve plan notu',input('ref','Belge no. / plan sürümü','P-01')+input('date','Belge tarihi','GG.AA.YYYY')+input('note','Plan notu referansı')),
+()=>input('crs','Metrik koordinat sistemi','Örn. yerel metrik')+extra('Sürüm bilgisi',input('version','Sınır sürümü','Örn. ifraz sonrası'),`<label class="field wide">Sıralı köşeler · Her satıra X Y (metre)<textarea rows="5" data-key="coords" placeholder="0 0&#10;30 0&#10;30 20&#10;0 20">${esc(d.coords)}</textarea>Derece cinsinden koordinat girmeyin. Basit, kesişmeyen sınır kullanın.</label>`),
 ()=>input('origin','Referans noktası','Röper A')+choose('surface','Kot türü',['Doğal zemin','Tesviye','Yol'])+num('z1','Başlangıç kotu (m)','100')+num('z2','Bitiş kotu (m)','102')+num('dist','Yatay mesafe (m)','20')
 ][i]()}
 function decorate(){
 return art(`<g transform="translate(250 148) scale(1.15 .62) rotate(32) translate(-250 -148)">`+rep(3,i=>g(0,0,P(`M${105-i*21} ${47-i*31}h${290+42*i}v${202+62*i}h-${290+42*i}Z`,'none','#57928a')))+R(105,47,290,202,'#1e766c',mint)+R(131,75,238,145,'#2d8c7b','#8bd9be')+rep(10,i=>L(`M${131+i*24} 75v145`,'#67ac99'))+rep(4,i=>`<circle cx="${i%2?395:105}" cy="${i<2?47:249}" r="6" fill="${mint}"/>`)+'</g>'+T(250,153,'A01',w,26)+T(411,54,'K',mint)+L('M411 95V64l-6 12 6 -4 6 4 -6 -12',mint,2),true)}
 function pick(){
-return `<div class="landgrid"><div><div class="cap">A01 &nbsp; / &nbsp; Arsa ve parsel</div><h1>${sampleMode?'Örnek proje':'Proje bilgileri'}</h1>${input('title','Proje adı *','Örn. Bahçe Evi')}<h2>Elinizde hangi bilgiler var?</h2><p>Eksikleri daha sonra tamamlayabilirsiniz.</p>`+[0,4].map(n=>`<h3>${n?'Belgeler':'Bildiğim bilgiler'}</h3><div class="choices">`+opts.slice(n,n+4).map(([i,t,p],j)=>`<button aria-pressed="${has(n+j)}" data-land="pick${n+j}">${ico(i)}<span class="grow"><b>${t}</b><small>${p}</small></span><span class="tick">${has(n+j)?I('check'):''}</span></button>`).join('')+'</div>').join('')+`<div class="section">${act('all',sel.size===8?'Seçimleri kaldır':'Tümünü seç')}${sampleMode?'':' · '+act('sample','Örnek verilerle dene','','play')}</div></div><div class="box sticky"><div class="cover">${decorate()}</div><div class="section">${line('<h2>Arsa formunuz</h2>',tag(sel.size+' seçim'))}</div><div class="chips">${seq().map(i=>tag(opts[i][1])).join('')||'<p>Başlamak için tek bir bilgi yeterli. Dilerseniz yalnızca proje adıyla taslak açın.</p>'}</div>${act('continue',sel.size?'Arsa bilgilerini gir':'Boş taslak aç','primary full','','arrow-right')}<small>Belge bilgilerini elle gireceksiniz. Dosya yüklenmez.</small></div></div>`
+ const options=opts.map(([icon,title,hint],i)=>
+  `<button aria-pressed="${has(i)}" title="${hint}" data-land="pick${i}">${ico(icon)}<b class="grow">${title}</b><span class="tick">${has(i)?I('check'):''}</span></button>`).join('')
+ return `<div class="landgrid parcelPick"><div>
+ <div class="cap">A01 &nbsp; / &nbsp; Arsa ve parsel</div><h1>${sampleMode?'Örnek proje':'Proje bilgileri'}</h1>
+ ${input('title','Proje adı *','Örn. Bahçe Evi')}
+ ${line('<h2>Bilgi ve belgeler</h2>',act('all',sel.size===opts.length?'Seçimleri kaldır':'Tümünü seç'))}
+ <div class="choices">${options}</div>
+ ${sampleMode?'':act('sample','Örnek verilerle dene','link tryParcel','play')}
+ </div><div class="box sticky"><div class="cover">${decorate()}</div>
+ ${line('<h2>Arsa formu</h2>',tag(sel.size+' seçim'))}
+ ${act('continue',sel.size?'Arsa bilgilerini gir':'Boş taslak aç','primary full','','arrow-right')}
+ <small>Bilgileri elle girin. Eksikleri daha sonra tamamlayabilirsiniz.</small></div></div>`
 }
-
 
 function geometry(){
 let a=pos('en'),b=pos('boy'),c=pos('c'),p=[],h=pos('h'),x=val('shift')
@@ -7417,14 +7516,38 @@ if(has(0))pairs.push(['Beyan edilen alan',initial])
 if(has(4)){pairs.push(['Tapu alanı',raw],['Tahmini net alan',est>0?est:NaN]);if(est<=0)warn.push('Terk ve katılım değerlerini kontrol edin.')}
 if(has(5))pairs.push(['Net imar alanı',net])
 if(has(2)||has(6))pairs.push([z.poly?'Koordinat alanı':'Geometrik alan',z.area])
-let html=pairs.map(([t,v])=>r(t,unit(v))).join('')+(z.svg?r('Çevre',unit(z.len,'m')):'')
-if(net>0)for(let [t,v] of pairs)if(t!=='Net imar alanı'&&t!=='Tapu alanı'&&v>0){let diff=Math.abs(v-net);html+=r(t+' / net farkı',unit(diff));if(diff>=.005)warn.push('Alanlar farklı. Net imar alanını ve kaynak belgeleri karşılaştırın.')}
-if(has(3))html+=r('Yol sayısı',d.roads||1)
-if(has(7)){let dz=val('z2')-val('z1'),s=dz/pos('dist')*100;html+=r('Kot farkı',unit(dz,'m'))+r('Doğrultu eğimi',Number.isFinite(s)?'%'+fmt(s):'—')}
-if(has(6)&&has(2)&&z.poly)warn.push('Çizim ve çevre için kroki koordinatları kullanıldı.')
-if(!net)warn.push('Kapasite hesabı için net imar alanı bekleniyor.')
-if(collect)return [...new Set(warn)]
-$('live').innerHTML=(z.svg?figure(z.svg,true):`<div class="empty">${ico('drafting-compass')}<p>${z.msg}</p></div>`)+html+(warn.length?alertList(warn):alert('Belge ve ölçüleri ön kontrolden önce doğrulayın.',true))
+// Yalnız aynı alanları birleştir. Net farkları ve kaynak bilgisi görünür kalsın.
+const areas=[],editing=i=>!collect&&step===2&&openId===i
+for(const [label,v] of pairs){
+ const compare=net>0&&label!=='Net imar alanı'&&label!=='Tapu alanı'&&v>0
+ const diff=compare?Math.abs(v-net):0
+ if(compare&&diff<.005&&unit(v)===unit(net))continue
+ if(!Number.isFinite(v))continue
+ if(label==='Tapu alanı'&&!editing(4)&&net>0)continue
+ let value=unit(v)
+ if(diff>=.005){
+  warn.push('Alanlar farklı. Net imar alanını ve kaynak belgeleri karşılaştırın.')
+  value+='<small class="areaDiff">Net farkı '+unit(diff)+'</small>'
+ }
+ if(label!=='Net imar alanı')areas.push(r(label,value))
+}
+let html=(has(5)&&net?r('Net imar alanı',unit(net)):'')+areas.join('')
+if(z.svg)html+=r('Çevre',unit(z.len,'m'))
+if(editing(7)&&has(7)){
+ const dz=val('z2')-val('z1'),s=dz/pos('dist')*100
+ if(Number.isFinite(dz))html+=r('Kot farkı',unit(dz,'m'))
+ if(Number.isFinite(s))html+=r('Doğrultu eğimi','%'+fmt(s))
+}
+if(collect){
+ if(has(6)&&has(2)&&z.poly)warn.push('Çizim ve çevre için kroki koordinatları kullanıldı.')
+ if(!net)warn.push('Kapasite hesabı için net imar alanı bekleniyor.')
+ return [...new Set(warn)]
+}
+if(step===2&&!net)warn.push('Kapasite hesabı için net imar alanı bekleniyor.')
+const plot=z.svg?figure(z.svg,true):step===2?'<p>'+z.msg+'</p>':''
+const panel=$('live')
+panel.innerHTML=plot+html+alertList(warn)
+panel.closest('.parcelStats').hidden=!panel.innerHTML
 }
 // S03 · Özetleri mevcut alanlardan oku. Düzenleyiciler aynı proje değerini kullanır.
 function sharedData(kind,fields,open=false){
@@ -7441,12 +7564,6 @@ function updateShared(panel){
    title='A01 · Belge ve idare'
    value=fields.map((el,i)=>({admin:'İdare',ref:'Belge',date:'Tarih',note:'Plan notu'}[el.dataset.key])+' '+(values[i]||'—')).join(' · ')
    break
-  case 'rates':{
-   title='A02 · Yapılaşma koşulları'
-   const taks=d.baseType==='Planda TAKS verilmemiş'?'TAKS verilmemiş':(d.baseType==='Belgeli alternatif oran'?'Alternatif oran ':'TAKS ')+(d.taks?.trim()||'—')
-   value=taks+' · '+(d.farType==='Emsal yokluğu teyit edildi'?'Emsal yok':'Emsal '+(d.far?.trim()||'—'))
-   break
-  }
   case 'use':{
    const inherited=d.building.variants[d.building.selected].blocks[0].use==null
    title=inherited?'A02 · İzinli kullanım':'A05 · Blok kullanımı'
@@ -7477,12 +7594,6 @@ function planFields(fields){
  return (shared.length?sharedData('documents','<div class="fields">'+shared.map(zoneField).join('')+'</div><small>Değişiklikler A01’e de yansır.</small>'):'')+
   '<div class="fields">'+fields.filter(f=>!shared.includes(f)).map(zoneField).join('')+'</div>'
 }
-function rateFields(){
- const missing=d.baseType!=='Planda TAKS verilmemiş'&&d.baseType!=='Belgeli alternatif oran'&&!(pos('taks')>0&&pos('taks')<=1)||
-  d.farType!=='Emsal yokluğu teyit edildi'&&!(pos('far')>0)
- return sharedData('rates','<div class="fields">'+num('taks','TAKS','0,30')+num('far','KAKS / Emsal','1,20')+'</div>'+
-  '<small>Değişiklikler A02’ye de yansır. Oran türünü A02’den seçebilirsiniz.</small>',missing)
-}
 // Bir karttaki aynı iletileri tek listede göster. Ham bulgular A11'e aynen gider.
 function alertList(values){
  const notes=[...new Set(values.filter(Boolean))]
@@ -7496,45 +7607,77 @@ function parcelRecap(i){
  const items=[
   [area('area'),d.source],[d.il,d.ilce,d.mahalle,d.ada&&d.ada+' ada',d.parsel&&d.parsel+' parsel'],
   [d.shape,...(sides[d.shape||'Dikdörtgen']||[]).map(k=>d[k]&&d[k]+' m')],[d.roads&&d.roads+' yol',d.side0],
-  [area('deed'),d.tapuref],[area('net'),d.ref,d.date],[d.crs,d.version],[d.origin,d.surface]
+  [area('deed'),d.tapuref],[area('net')],[d.crs],[d.origin,d.surface]
  ][i].filter(Boolean)
  return items.length?'<small class="parcelRecap">'+esc(items.join(' · '))+'</small>':''
 }
 
-function form(){
-return `<div class="cap">A01 &nbsp; / &nbsp; ${esc(d.title)}</div><h1>Arsa bilgileri</h1><p>Bildiklerinizi girin. İdare ve belge bilgileri A02’de de kullanılır.</p><div class="landgrid section"><div>${seq().map((i,j)=>`<section class="box group">${act('open'+i,ico(opts[i][0])+`<b class="grow">${opts[i][1]}${i===openId?'':parcelRecap(i)}</b><small>0${j+1}</small>`,'full','',i===openId?'chevron-down':'chevron-right')}${i===openId?`<div class="fields">${groups(i)}</div>`+(sampleMode?act('fill'+i,'Boş alanlara örnek gir'):'<small>Girişler isteğe bağlı</small>'):''}</section>`).join('')||box('Henüz bilgi seçmediniz','<p>Geri ile bilgi ve belge ekleyebilir veya arsa özetine geçebilirsiniz.</p>')}<small id="notice" role="status"></small></div><div class="box sticky">${line('<h2>Parsel özeti</h2>',tag('Ön çalışma','amber'))}<div id="live" aria-live="polite"></div></div></div>`
+function parcelStats(){
+ return '<div class="box sticky parcelStats">'+line('<h2>Parsel</h2>',tag('Ön çalışma','amber'))+'<div id="live" aria-live="polite"></div></div>'
 }
-function reviewDetails(collect){
- const missing=[], assumptions=[], selected=[]
- for(const i of seq()){
-  const fields=new DOMParser().parseFromString(groups(i),'text/html').querySelectorAll('[data-key]')
-  const values=[], blanks=[]
-  for(const field of fields){
-   const key=field.dataset.key, label=esc(field.parentNode.firstChild.textContent)
-   const value=field.value.trim()
-   if(!value || (key==='shape' && value==='Bilinmiyor')){
-    blanks.push(label)
-    continue
-   }
-   values.push(label+' · '+esc(value))
-   if(key==='source' && value==='Tahmini'){
-    if(pos('area')) assumptions.push('Arsa alanı tahmini olarak girildi ('+unit(pos('area'))+').')
-   }else if(field.tagName==='SELECT' && !d[key]){
-    assumptions.push(label+' için varsayılan değer kullanıldı ('+esc(value)+').')
-   }
-  }
-  if(collect&&blanks.length)collect('wait',opts[i][1],blanks.join(' · '))
-  if(blanks.length)missing.push(row(opts[i][1],blanks.join(' · '),act('open'+i,'Tamamla')))
-  selected.push(row(opts[i][1],values.join('<br>')||'Bekliyor',act('open'+i,'Düzenle')))
+// Aplikasyon koordinatları varsa geometriyi onlar belirler.
+function mainParcelGroups(){
+ const coords=has(6)&&d.coords?.trim()
+ const ids=seq().filter(i=>i===1||i===5||
+  (i===0&&!has(5))||(i===2&&!coords)||
+  (i===6&&(coords||!has(2)||['Düzensiz','Bilinmiyor'].includes(d.shape))))
+ return ids.length?ids:seq()
+}
+function form(){
+ const main=mainParcelGroups(),other=seq().filter(i=>!main.includes(i))
+ function panel(i){
+  const open=i===openId
+  const title=ico(opts[i][0])+'<b class="grow">'+opts[i][1]+(open?'':parcelRecap(i))+'</b>'
+  const fields=open?'<div class="fields">'+groups(i)+'</div>'+(sampleMode?act('fill'+i,'Boş alanlara örnek gir'):''):''
+  return '<section class="box group">'+act('open'+i,title,'full','',open?'chevron-down':'chevron-right')+fields+'</section>'
  }
- if(!has(5))missing.unshift(row('Net imar alanı','Kapasite hesabı için imar durumu bilgisi gerekiyor.',act('back','Bilgi ekle')))
- if(collect)return assumptions.forEach(t=>collect('review','Varsayım',t))
- const gaps=missing.join('')||'<p>Seçilen bölümlerde boş alan yok.</p>'
- const notes=assumptions.length?'<ul>'+assumptions.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p>Tahmini alan veya varsayılan seçim yok.</p>'
+ const extra=other.length?'<details class="parcelGroups parcelExtra"'+(other.includes(openId)?' open':'')+'><summary>Ek bilgiler ('+other.length+')</summary>'+other.map(panel).join('')+'</details>':''
+ return `<div class="cap">A01 &nbsp; / &nbsp; ${esc(d.title)}</div><h1>Arsa bilgileri</h1>
+ <div class="landgrid parcelForm"><div>
+ ${main.length?'<div class="parcelGroups">'+main.map(panel).join('')+'</div>'+extra:box('Henüz bilgi seçmediniz',act('back','Bilgi ve belge ekle'))}
+ <small id="notice" role="status"></small></div>${parcelStats()}</div>`
+}
+function parcelSummary(){
+ const z=geometry(),missing=[],assumptions=[]
+ const need=(i,label,reason)=>missing.push(row(label,reason,has(i)?act('open'+i,'Tamamla'):act('back','Bilgi ekle')))
+ if(!has(5)||!pos('net'))need(5,'Net imar alanı','Kapasite hesabı için gerekli.')
+ if(!z.p){
+  const sketch=has(6)&&(d.coords?.trim()||!has(2)||['Düzensiz','Bilinmiyor'].includes(d.shape))
+  need(sketch?6:2,'Parsel sınırı',z.msg)
+ }
+ if(has(1)){
+  const blanks=['il','ilce','ada','parsel'].map((k,i)=>!d[k]?.trim()&&['İl','İlçe','Ada','Parsel'][i]).filter(Boolean)
+  if(blanks.length)need(1,'Konum ve parsel',blanks.join(' · '))
+ }
+ if(has(0)&&pos('area')&&(!d.source||d.source==='Tahmini')&&(!has(5)||!pos('net')||Math.abs(pos('area')-pos('net'))>=.005))assumptions.push('Arsa alanı tahmini.')
+ if(!z.poly&&has(2)&&!d.shape)assumptions.push('Parsel şekli Dikdörtgen kabul edildi.')
+ const location=has(1)?[d.il,d.ilce,d.mahalle].filter(Boolean).join(' / '):''
+ const parcel=has(1)?[d.ada&&d.ada+' ada',d.parsel&&d.parsel+' parsel'].filter(Boolean).join(' · '):''
+ const source=z.p?(z.poly?'Aplikasyon krokisi':'Kenar ölçüleri'):''
+ const key=(parcel?'<strong>'+esc(parcel)+'</strong>':'')+(location?'<span>'+esc(location)+'</span>':'')+
+  (source?'<span>Sınır kaynağı · '+source+'</span>':'')
  return '<div class="reviewDetails">'+
-  box('Eksik bilgiler',gaps+'<small>Eksik bilgilerle taslağı kaydedebilirsiniz.</small>',tag(String(missing.length)+' bölüm',missing.length?'amber':''))+
-  box('Varsayımlar',notes,tag(String(assumptions.length)))+
-  box('Seçilen bilgiler',selected.join('')||'Henüz seçim yapılmadı.')+'</div>'
+  (key?'<section class="box">'+line('<h2>Arsa bilgileri</h2>',act('stage2','Düzenle','link','pen'))+'<div class="parcelKey">'+key+'</div></section>':'')+
+  (missing.length?box('Eksik bilgiler',missing.join(''),tag(String(missing.length),'amber')):'')+
+  (assumptions.length?box('Varsayımlar','<ul>'+assumptions.map(t=>'<li>'+t+'</li>').join('')+'</ul>'):'')+'</div>'
+}
+// A11 belge ayrıntılarını ve varsayımları özetin görünürlüğünden bağımsız denetler.
+function reviewDetails(collect){
+ const assumptions=[]
+ for(const i of seq()){
+  const fields=new DOMParser().parseFromString(groups(i,true),'text/html').querySelectorAll('[data-key]')
+  const blanks=[]
+  for(const field of fields){
+   const key=field.dataset.key,label=esc(field.parentNode.firstChild.textContent)
+   const value=field.value.trim()
+   if(!value||(key==='shape'&&value==='Bilinmiyor'))blanks.push(label)
+   else if(key==='source'&&value==='Tahmini'){
+    if(pos('area'))assumptions.push('Arsa alanı tahmini olarak girildi ('+unit(pos('area'))+').')
+   }else if(field.tagName==='SELECT'&&!d[key])assumptions.push(label+' için varsayılan değer kullanıldı ('+esc(value)+').')
+  }
+  if(blanks.length)collect('wait',opts[i][1],blanks.join(' · '))
+ }
+ assumptions.forEach(t=>collect('review','Varsayım',t))
 }
 const zoningGroups=[
  ['Plan ve belge',[
@@ -9611,28 +9754,45 @@ function orbitSetup(){
  $('yaw').oninput=e=>{azimuth=+e.target.value;showMass(massData)}
 }
 
+function zoningRecap(c){
+ const item=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+ const missing='<em>Eksik</em>',invalid='<em>Kontrol edin</em>'
+ const number=(key,valid)=>!d[key]?.trim()?missing:valid?esc(d[key].trim().replace('.',',')):invalid
+ const alternative=d.baseType==='Belgeli alternatif oran'
+ const ratios=outsidePlan()?'':item(alternative?'Alternatif oran':'TAKS',
+  d.baseType==='Planda TAKS verilmemiş'?'Verilmemiş':number('taks',pos('taks')>0&&(alternative||pos('taks')<=1)))+
+  item('KAKS / Emsal',d.farType==='Emsal yokluğu teyit edildi'?'Yok (teyitli)':number('far',pos('far')>0))
+ const gaps=c.geo.p?parcelEdges(c.geo).list.map(({key,name},i)=>{
+  const gap=c.siteGaps[i]
+  return '<span>'+name+' '+esc(d[key+'Side'])+' <b>'+(gap>=0&&Number.isFinite(gap)?unit(gap,'m'):d[key+'Gap']?.trim()?invalid:missing)+'</b></span>'
+ }).join(''):'A01 krokisi bekleniyor'
+ return '<dl>'+item('Nizam',esc(d.order)||missing)+ratios+
+  item('Azami kat',number('floors',Number.isSafeInteger(pos('floors'))))+
+  '<div class="gaps"><dt>Hesaba giren çekmeler</dt><dd>'+gaps+'</dd></div></dl>'+
+  act('editZoning','A02’de düzenle','btn','pen')
+}
 function capacityPage(){
+ const recap='<section id="zoneRecap" class="zoneRecap" aria-label="A02’den gelen imar koşulları"></section>'
  if(upActive())return '<div class="cap">A03 · Plansız alan</div>'+'<h1>Yapılaşma kapasitesi</h1>'+
-  '<div class="box" id="capResult" aria-live="polite"></div>'+sitePanel()+
+  recap+'<div class="box" id="capResult" aria-live="polite"></div>'+sitePanel()+
   '<div class="box">'+'<h2>Hesap dayanağı</h2>'+
   '<p>'+unplannedLink+' · '+amendmentLink+'</p><p>Parsel üst sınırı fiilî oturumu garanti etmez. İdarenin belirlediği çekmeleri A02’de girin. Planlı alan emsali uygulanmaz.</p></div>'+
-  '<footer>'+act('editEdges','Çekmeleri düzenle','btn')+'</footer><small id="notice"></small>'
+  '<small id="notice"></small>'
  return `<div class="cap">A03 &nbsp; / &nbsp; ${esc(d.title)}</div>
  ${line('<h1>Yapılaşma kapasitesi</h1>',tag('Ön hesap','amber'))}
  ${tag('A03 · Tamamlanmış taslak')}
- ${sitePanel()}<div class="landgrid section capacity"><div>
+ ${recap}${sitePanel()}<div class="landgrid section capacity"><div>
  <div id="capResult" aria-live="polite"></div>${floorPanel()}<div id="capBasis"></div>
  ${box('Hesap dayanağı','<p><a target="_blank" rel="noopener" href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4">Planlı Alanlar İmar Yönetmeliği ↗</a> · 01.07.2026</p><p>Madde 4 ve 5/5–6 · Net parsel ve katsayılar<br>Madde 20/2–5 ve 23 · Taban alanı ve yaklaşma sınırları<br>Madde 21–22 · Katlar alanı ve emsal dışı kullanımlar</p><small>Toplam brüt inşaat alanı, emsal dışı alanlar ve ruhsat uygunluğu bu hesapta değerlendirilmez.</small>')}
  </div><div class="box">
- <h2>Hesap girdileri</h2>
- ${rateFields()}
+ <h2>Parsel ve çekme sınırları</h2>
  <div id="capPlot"></div>
- ${act('editEdges','Çekme mesafelerini düzenle','btn full')}
  ${sampleMode?'':act('sample','Örnek verilerle dene','btn full')}
  <small id="notice" role="status"></small></div></div>`
 }
 function refreshCapacity(reuse=false){
  const c=reuse&&siteCache?siteCache:capacity()
+ if(!$('zoneRecap').hasChildNodes())$('zoneRecap').innerHTML=zoningRecap(c)
  siteUpdate(c)
  if(c.rural){
   const n=pos('floors')
@@ -9651,11 +9811,6 @@ function refreshCapacity(reuse=false){
  floorUpdate(siteState?.active&&Number.isFinite(c.foot)?{...c,foot:siteState.area}:c)
  $('capBasis').innerHTML=box('Oturumu hangi sınır belirliyor?',bar('TAKS sınırı',c.limit,c.footFormula)+bar('Çekmeler sonrası alan',c.envelope,'A01 krokisi ve A02 kenar mesafeleri')+
  '<p>İki sınırın küçüğü oturum üst sınırıdır. Bina biçimi ve kat düzeni kullanılabilir alanı azaltabilir.</p>')
- const disabled=[d.baseType==='Planda TAKS verilmemiş'||d.baseType==='Belgeli alternatif oran',d.farType==='Emsal yokluğu teyit edildi']
- ;['taks','far'].forEach((key,i)=>{
-  const input=document.querySelector('[data-key="'+key+'"]')
-  input.disabled=disabled[i];if(input.disabled){input.value='';input.placeholder='A02’yi kontrol edin'}
- })
  $('capPlot').innerHTML='<div class="compactCap" aria-live="polite">'+line('Oturum','<b>'+show(c.foot)+'</b>')+line('Emsale esas alan','<b>'+show(c.total)+'</b>')+'</div>'+line('<b>Net imar alanı</b>','<b>'+show(c.net)+'</b>')+
  (c.geo.pts?'<div class="edgeMap"><svg viewBox="0 0 510 300" aria-label="Çekme sınırları"><polygon points="'+c.geo.pts.join(' ')+'" fill="#196e64" stroke="#81d9c7" stroke-width="3"/><path fill-rule="evenodd" d="'+c.outline+'" fill="#cef69d"/></svg></div><small>'+(c.outline?'Açık yeşil bölge çekmelerden sonra kalan alanı gösterir.':'Kroki sınırı')+'</small>':'')
 }
@@ -12432,7 +12587,10 @@ function workBar(){
 }
 function goToStep(id){
  if(!designSteps().includes(id))return
- if(id===2&&(step!==3||!sel.has(openId)))openId=seq()[0]
+ if(id===2){
+  const main=mainParcelGroups()
+  if(step!==3||!main.includes(openId))openId=main[0]
+ }
  if(id===13)permitArticle=20
  step=id
  drawLand()
@@ -12488,7 +12646,7 @@ document.addEventListener('click',checkWork,true)
 function drawLand(scroll=true){
 workOpen=true
 $('mimBar').append($('mimOpen'))
-$('content').innerHTML=`<header>${act('home',ico('house')+'YGDS <em>Mimari</em><span class="homeText">Ana Sayfa</span>','brand')}<div class="grow"></div>${B('list','Projelerim','link projectButton','folders')}${B('library','Kütüphane','link libShortcut','folders')}<a class="ymds-return" href="https://rational-gray-cattle-57.hostingersite.com/ymds/">← YMDS Ana Sayfa</a></header>${workBar()}<main class="land${step===1&&!sampleMode&&!activeProject?' firstStep':''}">${step===1?pick():step===2?form():step===4?zoning():step===14?reviewPage():step===13?permitPage():step===12?firePage():step===11?needsPage():step===10?archPage():step===9?roomPage():step===8?levelPage():step===7?buildingPage():step===6?comparePage():step===5?capacityPage():`<div class="cap">A01 / Ön çalışma</div><h1>${esc(d.title)}</h1><div class="landgrid section"><div>${reviewDetails()}<small id="notice"></small></div><div class="box">${line('<h2>Parsel özeti</h2>',tag('Ön çalışma'))}<div id="live"></div></div></div>`}</main>`
+$('content').innerHTML=`<header>${act('home',ico('house')+'YGDS <em>Mimari</em><span class="homeText">Ana Sayfa</span>','brand')}<div class="grow"></div>${B('list','Projelerim','link projectButton','folders')}${B('library','Kütüphane','link libShortcut','folders')}<a class="ymds-return" href="https://rational-gray-cattle-57.hostingersite.com/ymds/">← YMDS Ana Sayfa</a></header>${workBar()}<main class="land${step===1&&!sampleMode&&!activeProject?' firstStep':''}">${step===1?pick():step===2?form():step===4?zoning():step===14?reviewPage():step===13?permitPage():step===12?firePage():step===11?needsPage():step===10?archPage():step===9?roomPage():step===8?levelPage():step===7?buildingPage():step===6?comparePage():step===5?capacityPage():`<div class="cap">A01 &nbsp; / &nbsp; ${esc(d.title)}</div><h1>Arsa özeti</h1><div class="landgrid parcelReview"><div>${parcelSummary()}<small id="notice"></small></div>${parcelStats()}</div>`}</main>`
 if(step===4){if(edges.length)selectEdge(0);bindPlanCard();zoneUpdate()}
 else if(step===5){orbitSetup();refreshCapacity()}
 else if(step===14)reportMode?showReport():showReview()
@@ -12652,7 +12810,7 @@ async function loadProject(id){
   const {meta,body}=await projectStore('open',{id})
   let model
   try{model=readProject(body);if(!projectLink(meta))throw Error()}catch{throw Error('invalid')}
-  d=model.d;sel=new Set(model.sel);openId=seq()[0]||0
+  d=model.d;sel=new Set(model.sel);openId=mainParcelGroups()[0]||0
   activeProject={id,stamp:meta.stamp}
   savedBody=body
   step=d.building?14:1
@@ -13039,12 +13197,13 @@ async function openProjects(message='',example=false,bulk=false,files=false){
 function startParcelExample(){
  real={d,sel};sel=new Set(opts.keys());d={...demo,scope:'Planlı alan',plan:'Örnek uygulama imar planı',use:'Konut',order:'Ayrık',baseType:'TAKS',taks:'0,30',farType:'Emsal belirtilmiş',far:'1,20',floors:'4',height:'12,50',edgeShapes:[JSON.stringify([demo.crs,[[0,0],[30,0],[30,20],[0,20]]])],law:national,planState:'Henüz verilmedi',buildingCase:standard,visibleH:'12,50',commonH:'12,50',edge0_0Side:'Ön',edge0_1Side:'Yan',edge0_2Side:'Arka',edge0_3Side:'Yan',check:'İncelenecek',title:'Örnek konut projesi',side0:'A–B / Ön'};sampleMode=true
 }
-function openPlanExample(){
+function openPlanExample(target=4){
  const project=sampleMode?real:null
  startParcelExample()
  if(project)real=project
  Object.assign(d,{planFront:'5',planSide:'3',gapsInPlan:'Evet'})
- step=4;drawLand()
+ openId=mainParcelGroups()[0]
+ step=target;drawLand()
 }
 async function startLand(){
  const route=location.hash
@@ -13120,6 +13279,8 @@ if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}
 if(location.hash==='#kutuphane'){openLibrary();return}
+if(route==='#arsa-ornek')return openPlanExample(2)
+if(route==='#a01-ornek')return openPlanExample(3)
 if(route==='#a02-ornek')return openPlanExample()
 const focusEdges=location.hash==='#cekme',focusLaw=location.hash==='#mevzuat'
 step=focusEdges||focusLaw||location.hash==='#a02'?4:1;drawLand()
@@ -13196,13 +13357,14 @@ if(k.startsWith('unlink')){
  if(key==='linkedPlan'){d.planState=d.previousPlanState==='Özel hüküm var / incelenecek'?d.previousPlanState:'Henüz verilmedi';delete d.previousPlanState}
  delete d[key];drawLand(false);$('notice').textContent='Kaydedilmemiş değişiklikler';return
 }
-if(k==='home'){if(['#a02','#a03','#a04','#a05','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);page=0;render();return}
+if(k==='home'){if(['#arsa-ornek','#a01-ornek','#a02','#a03','#a04','#a05','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);page=0;render();return}
 if(k.startsWith('pick')){has(j)?sel.delete(j):sel.add(j);drawLand(false);document.querySelector(`[data-land="${k}"]`).focus({preventScroll:true});return}
 if(k==='all'){sel=sel.size===8?new Set():new Set(opts.keys());drawLand(false);return}
 if(sampleMode&&(k==='permitExit'||k==='sample')){
  deltaMode=fixMode=reportMode=sheetMode=crossMode=false
  d=real.d;sel=real.sel;real=null;sampleMode=false
- if(k==='permitExit'){step=1;if(location.hash==='#a02-ornek')history.replaceState(null,'',location.pathname+location.search)}
+ if(k==='permitExit')step=1
+ if(['#arsa-ornek','#a01-ornek','#a02-ornek'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
  drawLand();return
 }
 if(k==='sample'){startParcelExample();drawLand(false);return}
@@ -13227,6 +13389,7 @@ if(k==='continue')return goToStep(2)
 if(k==='poly'){sel.add(6);k='open6';j=6}
 if(k.startsWith('open')){step=2;openId=j;drawLand(false);document.querySelector(`[data-land="${k}"]`).scrollIntoView({block:'start'});return}
 if(k.startsWith('fill')){document.querySelectorAll('[data-key]').forEach(e=>{let key=e.dataset.key;if(!d[key])d[key]=({...demo,c:'25',h:'15',shift:'3',side0:'A–B / Ön'})[key]||''});drawLand(false);$('notice').textContent='Örnek değerler eklendi.';return}
+if(k==='editZoning')return goToStep(4)
 if(k==='editEdges'){step=4;drawLand();document.querySelector('.zone section:nth-child(5)').scrollIntoView();return}
 if(k==='resetSite'){
  for(const key of siteKeys)delete d[key]
@@ -13343,7 +13506,7 @@ function focusSetbacks(law=false){
  if(!sel.size&&!sampleMode&&Object.keys(d).length===1)document.querySelector('[data-land="sample"]')?.click()
  requestAnimationFrame(()=>document.querySelector(law?'.zone section:first-child':'.zone section:nth-child(5)')?.scrollIntoView())
 }
-window.addEventListener('hashchange',()=>{if(location.hash==='#yeni'){location.reload();return}if(location.hash==='#a02-ornek'){openPlanExample();return}if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek'].includes(location.hash)){
+window.addEventListener('hashchange',()=>{if(location.hash==='#yeni'){location.reload();return}if(location.hash==='#arsa-ornek'){openPlanExample(2);return}if(location.hash==='#a01-ornek'){openPlanExample(3);return}if(location.hash==='#a02-ornek'){openPlanExample();return}if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek'].includes(location.hash)){
  deltaMode=location.hash.startsWith('#revizyon')?'history':location.hash.startsWith('#karsilastir')
  fixMode=location.hash.startsWith('#duzeltme')
  reportMode=deltaMode||fixMode||location.hash.startsWith('#rapor')
@@ -13373,7 +13536,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.6'
+const mimVersion='1.9.9'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
@@ -13425,7 +13588,7 @@ function resumeDesign(){
  if(!state||!state.d||!Array.isArray(state.sel)||!Number.isInteger(state.step))return startLand()
  activeProject=projectLink(state.project);d=state.d;sel=new Set(state.sel);step=state.step;sampleMode=state.sampleMode;crossMode=step===14&&location.hash.startsWith("#capraz");sheetMode=step===14&&location.hash.startsWith("#pafta");deltaMode=step===14&&(location.hash.startsWith("#revizyon")?"history":location.hash.startsWith("#karsilastir"));fixMode=step===14&&location.hash.startsWith("#duzeltme");reportMode=deltaMode||fixMode||step===14&&location.hash.startsWith("#rapor")
  real=state.real?{d:state.real.d,sel:new Set(state.real.sel)}:null
- openId=seq()[0]||0
+ openId=mainParcelGroups()[0]||0
  if(state.home){workOpen=!!state.workOpen;page=0;render()}
  else drawLand()
  sessionStorage.removeItem('mimari-resume-v1')
