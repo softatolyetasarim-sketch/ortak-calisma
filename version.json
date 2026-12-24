@@ -1,1 +1,1 @@
-{"version": "1.9.9", "sha256": "854e2b6c5c376622ca98bda20cec02a93a094f37f92853e198dd7058f03fbba2", "notes": "A01 · Arsa bilgileri ve özette temel veriler öne alındı. A03 · İmar koşulları A02’den alınır."}
+{"version": "1.9.10", "sha256": "bb4ca5ac7a5c0e199703fa99cbe75593f9417139eb89e870462c092ca7851a48", "notes": "A04 · A03 yerleşimi ve kat dağılımı otomatik aktarılır. B ve C önerileri ayrı ayrı düzenlenebilir."}
