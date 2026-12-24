@@ -675,6 +675,41 @@ body:has(#stageMenu[open]){overflow:hidden}
 #zCommon:not(:empty){color:#335f5a;background:#edf6f3;border-radius:9px;padding:9px 12px;margin:12px 0}
 #fireTiles strong{font-size:18px;margin-bottom:0}
 #fireTiles span{display:block}
+.fireSource .zFacts{grid-template-columns:1fr 1.3fr .85fr 1fr 1fr;margin-bottom:8px}
+.fireSource .fireSupply{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:9px 14px;border-radius:10px;font-size:14px}
+.fireSupply:not(.zBad):not(.zPending){background:#eaf6f1;color:#145749}
+.fireSupply details{flex:1 1 220px;min-width:0}
+.fireSupply details[open]{flex-basis:100%}
+.fireSupply summary{font-size:13px;font-weight:650;text-align:right}
+.fireSupply details[open] summary{text-align:left}
+.fireSupply details .zFacts{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:#fff}
+.fireSupply p{margin:5px 0;line-height:1.5}
+.land .fireOverview{padding:0;scroll-margin-top:74px}
+.fireOverview>summary{padding:14px 18px;color:#145749;cursor:pointer}
+.fireOverview>summary b{margin-right:18px}
+#fireTotal{font-size:14px;font-weight:650;color:#344e55}
+.land .fireOverview[open]{padding:0 18px 12px}
+#fireReuse .link{white-space:normal;text-align:left;margin:6px 0 12px;line-height:1.4}
+.fireSetup>small{display:block;margin-top:5px;line-height:1.5}
+.fireOverview[open]>summary{padding:14px 0 0}
+.fireSetup .fireHead h2{margin:0}
+.fireSetupFields{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;margin:12px 0}
+.fireSetupFields:has([data-escape=floor]){grid-template-columns:minmax(140px,1fr) minmax(0,3fr)}
+.fireSetupFields>[data-shared]:first-child,.fireSetupFields>.field:has([data-escape=basement]){grid-column:1/-1}
+.fireSetupFields .aFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fireLaw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:#46646d}
+.fireLaw .link{font-size:13px}
+.fireReadOnly{grid-template-columns:1fr}
+[id^=escape] .aFields[hidden],[id^=escape] .sharedData[hidden]{display:none}
+[id^=escape] .sharedData,[id^=escape] .sharedEditor label:last-child{grid-column:1/-1}
+[id^=escape] .sharedEditor .aFields{margin:0}
+@media(max-width:850px){
+ .fireSource .zFacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fireSource>.zFacts>div:nth-child(2){grid-area:2/1/3/3}
+ .fireSetupFields:has([data-escape=floor]){grid-template-columns:1fr}
+ .fireSupply summary{text-align:left}
+ #fireTotal{display:block;margin-top:5px;font-size:13px}
+}
 .preflight .reviewTabs{margin:12px 0;gap:6px}
 .preflight .reviewTabs button{padding:9px 12px;min-height:40px}
 .reviewCounts,.reviewTools{margin:14px 0;gap:8px}
@@ -1048,8 +1083,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.15</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.15 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.16</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.16 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -7709,6 +7744,15 @@ function updateShared(panel){
    value=values[0]?values[0]+' m² brüt':'Brüt alan bekleniyor'
    break
   }
+  case 'fireScope':
+   title='Kullanım ve kot · m. 48/7–8'
+   value=(values[0]?fields[0].selectedOptions[0].textContent:'Kullanım bekleniyor')+' · '+(values[1]==='yes'?'Esas yükseklik '+zFmt(gapNumber(values[2])):values[1]==='no'?'Kot istisnası yok':'İstisna teyidi bekleniyor')
+   break
+  case 'fireStair':
+  case 'fireHall':
+   title=panel.dataset.shared==='fireStair'?'Merdiven · Yangına dayanım':'Hol · Yangına dayanım'
+   value='Duvar '+(values[0]||'—')+' dk · Kapı '+(values[1]||'—')+' dk · '+(values[2]==='yes'?'Duman sızdırmaz':values[2]==='no'?'Sızdırmazlık yok':'Sızdırmazlık bekleniyor')
+   break
   case 'needHeight':
    title='Yapı yüksekliği'
    value=values[0]?values[0]+' m':'Proje ölçüsü bekleniyor'
@@ -10593,8 +10637,8 @@ function needsPage(){
  panel('shelter','Serpinti sığınağı','Sığınak Yönetmeliği m. 7/a ve 8/a',sharedData('needShelter',f('shelter','Projede net alan (m²)'),!ctx.ready||units.length>=10||!d.technical?.shelter),'Her bina ayrı incelenir. 1, 2 ve 3+ odalı konutta sırasıyla 2, 3 ve 4 kişi sayılır. Tuvalet, duş ve mutfak nişi net alana girmez.')+
  panel('water','Su deposu','Planlı Alanlar İmar Yönetmeliği m. 4 ve 36',f('water','Projede depo (m³)')+f('gravity','Cazibeli akım var mı?',yn),'Günlük tüketim, yangın sistemi ve standartlar ayrıca değerlendirilir. Yangın rezervi kullanım suyuna eklenerek otomatik toplam alınmaz.')+
  panel('fire','Yangın suyu','Binaların Yangından Korunması Hakkında Yönetmelik · m. 19, 92, 94, 96',
- f('system','Sulu söndürme',{hose:'Yalnız dolap · 671-1',flat:'Yalnız dolap · 671-2',hydrant:'Yalnız çevre hidrantı',forest:'Yalnız hidrant · m. 7/12',mixed:'Yağmurlama · Ek-8/B–C',none:'Sistem yok'})+
- (!['hydrant','forest','none'].includes(t.system)?f('hazard','Tehlike sınıfı',{'30':'Düşük','60':'Orta','90':'Yüksek'}):'')+
+ f('system','Sulu söndürme',fireSystems)+
+ (!['hydrant','forest','none'].includes(t.system)?f('hazard','Tehlike sınıfı',fireHazards):'')+
  (t.system==='mixed'?f('flow','Toplam debi (L/dk)'):'')+f('reserve','Projede yangın suyu (m³)')+
  sharedData('needGarage','<div class="aFields">'+f('garage','Kapalı otopark (m²)')+f('cars','Asansörle alınan araç')+'</div>',
   !(gapNumber(t.garage)>=0&&Number.isInteger(gapNumber(t.cars))&&gapNumber(t.cars)>=0)),
@@ -10651,6 +10695,42 @@ function grossReuse(units,knownNet){
  }
 }
 
+const fireSystems={hose:'Yalnız dolap · 671-1',flat:'Yalnız dolap · 671-2',hydrant:'Yalnız çevre hidrantı',forest:'Yalnız hidrant · m. 7/12',mixed:'Yağmurlama · Ek-8/B–C',none:'Sistem yok'}
+const fireHazards={'30':'Düşük','60':'Orta','90':'Yüksek'}
+// A09 ve A10 aynı hesap ve proje karşılaştırmasını gösterir.
+function fireSupply({t,h,home}){
+ const height=gapNumber(t.height),high=h>21.5||height>30.5
+ const sys=t.system,hydrant=['hydrant','forest'].includes(sys)
+ const flow=({hose:100,flat:400,hydrant:1900,forest:5700,mixed:gapNumber(t.flow)})[sys]
+ const minutes=hydrant?(sys==='forest'?60:90):gapNumber(t.hazard)
+ const valid=flow>0&&[30,60,90].includes(minutes)
+ const garage=gapNumber(t.garage),cars=gapNumber(t.cars)
+ const reasons=[]
+ if(home&&height>51.5)reasons.push('konut yapı yüksekliği > 51,50 m')
+ if(garage>600)reasons.push('kapalı otopark > 600 m²')
+ if(Number.isInteger(cars)&&cars>10)reasons.push('asansörle alınan araç > 10')
+ const sprinkler=reasons.length?'Yağmurlama zorunlu · m. 96/2 · '+reasons.join(', ')+'. ':''
+ const check=!home||!(height>0)||!(garage>=0)||!(cars>=0&&Number.isInteger(cars))
+ const ref=hydrant?'92/7':sys==='mixed'?'92/5':'92/6 ve 94'
+ const cabinet=(garage>600?'Kapalı otopark için yangın dolabı zorunlu · m. 94/1-b. ':'')+
+ (high?'Yüksek bina tanımını kontrol edin (BYKHY m. 4). Yüksek binalarda yangın dolabı ve itfaiye su alma hattı zorunlu (m. 94). ':'')
+ const msg=valid?'m. '+ref+' · '+flow+' L/dk × '+minutes+' dk ÷ 1.000. '+(hydrant?'Hidrolik hesap için alt sınır. ':sys!=='mixed'&&minutes!==90?'Yalnız dolapta düşük ve orta tehlikede kullanım suyuna bağlantı mümkün. ':''):'Sistemi ve gerekli tasarım verilerini doğrulayın. '
+ return {need:valid?flow*minutes/1000:NaN,detail:cabinet+msg+(check?'Yükseklik, kullanım ve otopark verilerini teyit edin. ':'')+(sys==='mixed'?sprinkler:'')+'Yangın rezervi başka amaçla kullanılamaz (m. 92/2).',warning:sprinkler&&sys!=='mixed'?sprinkler+'Seçili sistem yetersiz. Su hesabını yağmurlama ile yenileyin.':''}
+}
+function needReading(key,enabled,need,symbol,actual,detail,warning){
+ if(!enabled){
+  need=NaN
+  detail=key==='water'?'A02 · PAİY kapsamını ve özel hükümleri inceleyin.':'Kütüphanedeki güncel yönetmeliği projeye bağlayın.'
+  warning=''
+ }
+ const v=gapNumber(actual),known=Number.isFinite(need),provided=v>=0&&(key!=='parking'||Number.isInteger(v))
+ const delta=v-need
+ const measure=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:10})+' '+symbol
+ const label=known?(need===0?'Muaf':measure(need)):'Bekliyor'
+ const verdict=warning?'Sistemi düzeltin':!known?'İnceleme gerekli':!need?'m. 7/a':!provided?'Proje değeri girin':delta<0?measure(-delta)+' eksik':delta===0?'Tam sınırda':measure(delta)+' fazla'
+ const status=warning||known&&provided&&delta<0?'zBad':!known||need&&!provided?'zPending':''
+ return {need,detail,warning,known,provided,measure,v,label,verdict,status}
+}
 function auditNeeds(collect){
  const ctx=needsContext()
  if(!ctx)return
@@ -10659,19 +10739,9 @@ function auditNeeds(collect){
  const paiy=d.law===national&&d.scope==='Planlı alan'&&!d.localLaw?.trim()&&!d.special?.trim()&&d.planState!=='Özel hüküm var / incelenecek'&&(!d.linkedPlan||verified)
  const enabled=k=>k==='water'?paiy:technicalLaws.some(r=>r.id===k&&d.technical?.[k]===r.version)
  const tiles=[],needs={}
- function result(key,name,need,symbol,actual,detail,warning=''){
-  if(!enabled(key)){
-   need=NaN
-   detail=key==='water'?'A02 · PAİY kapsamını ve özel hükümleri inceleyin.':'Kütüphanedeki güncel yönetmeliği projeye bağlayın.'
-   warning=''
-  }
+ function result(key,name,amount,symbol,actual,info,issue=''){
+  const {need,detail,warning,known,provided,measure,v,label,verdict,status}=needReading(key,enabled(key),amount,symbol,actual,info,issue)
   needs[key]=need
-  const v=gapNumber(actual),known=Number.isFinite(need),provided=v>=0&&(key!=='parking'||Number.isInteger(v))
-  const delta=v-need
-  const measure=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:10})+' '+symbol
-  const label=known?(need===0?'Muaf':measure(need)):'Bekliyor'
-  const verdict=warning?'Sistemi düzeltin':!known?'İnceleme gerekli':!need?'m. 7/a':!provided?'Proje değeri girin':delta<0?measure(-delta)+' eksik':delta===0?'Tam sınırda':measure(delta)+' fazla'
-  const status=warning||known&&provided&&delta<0?'zBad':!known||need&&!provided?'zPending':''
   if(collect)return collect(key,status,name,'Gereken '+label+' · Projede '+(provided?measure(v):'—')+' · '+verdict+' · '+detail+' '+warning)
   tiles.push('<button class="box '+status+'" data-land="needJump'+tiles.length+'">'+name+' · '+(key==='parking'?'Parsel':id)+'<strong>'+label+'</strong><span>'+(warning?'Sistemi kontrol edin':!known||!need?'':provided?'Projede '+measure(v):'Proje değeri eksik')+'</span></button>')
   $('check-'+key).innerHTML='<div class="aLine '+status+'"><b>Gereken<small>'+label+'</small></b><span>Projede<small>'+(provided?measure(v):'—')+'</small></span><strong>'+verdict+'</strong></div><p>'+detail+'</p>'+(warning?'<div class="needWarn">'+warning+'</div>':'')
@@ -10714,22 +10784,8 @@ function auditNeeds(collect){
  const base=very?30:high?15:3,extra=Math.max(0,count-10)*0.5
  const waterOK=ready&&height>0&&h>0
  result('water','Su deposu',waterOK?base+extra:NaN,'m³',t.water,(!ready?note:!waterOK?'A06 kotlarını ve yapı yüksekliğini girin.':(very?'Çok yüksek yapı':high?'Yüksek yapı':'Konut')+' · '+base+' m³ + '+Math.max(0,count-10)+' × 0,50 m³. ')+(t.gravity==='no'?' Hidrofor zorunlu · m. 36/3.':!t.gravity?' Cazibeli akımı teyit edin.':''))
- const sys=t.system,hydrant=['hydrant','forest'].includes(sys)
- const flow=({hose:100,flat:400,hydrant:1900,forest:5700,mixed:gapNumber(t.flow)})[sys]
- const minutes=hydrant?(sys==='forest'?60:90):gapNumber(t.hazard)
- const valid=flow>0&&[30,60,90].includes(minutes)
- const garage=gapNumber(t.garage),cars=gapNumber(t.cars)
- const reasons=[]
- if(home&&height>51.5)reasons.push('konut yapı yüksekliği > 51,50 m')
- if(garage>600)reasons.push('kapalı otopark > 600 m²')
- if(Number.isInteger(cars)&&cars>10)reasons.push('asansörle alınan araç > 10')
- const sprinkler=reasons.length?'Yağmurlama zorunlu · m. 96/2 · '+reasons.join(', ')+'. ':''
- const check=!home||!(height>0)||!(garage>=0)||!(cars>=0&&Number.isInteger(cars))
- const ref=hydrant?'92/7':sys==='mixed'?'92/5':'92/6 ve 94'
- const cabinet=(garage>600?'Kapalı otopark için yangın dolabı zorunlu · m. 94/1-b. ':'')+
- (high?'Yüksek bina tanımını kontrol edin (BYKHY m. 4). Yüksek binalarda yangın dolabı ve itfaiye su alma hattı zorunlu (m. 94). ':'')
- const msg=valid?'m. '+ref+' · '+flow+' L/dk × '+minutes+' dk ÷ 1.000. '+(hydrant?'Hidrolik hesap için alt sınır. ':sys!=='mixed'&&minutes!==90?'Yalnız dolapta düşük ve orta tehlikede kullanım suyuna bağlantı mümkün. ':''):'Sistemi ve gerekli tasarım verilerini doğrulayın. '
- result('fire','Yangın suyu',valid?flow*minutes/1000:NaN,'m³',t.reserve,cabinet+msg+(check?'Yükseklik, kullanım ve otopark verilerini teyit edin. ':'')+(sys==='mixed'?sprinkler:'')+'Yangın rezervi başka amaçla kullanılamaz (m. 92/2).',sprinkler&&sys!=='mixed'?sprinkler+'Seçili sistem yetersiz. Su hesabını yağmurlama ile yenileyin.':'')
+ const supply=fireSupply(ctx)
+ result('fire','Yangın suyu',supply.need,'m³',t.reserve,supply.detail,supply.warning)
  if(collect)return d.law3194?needChecks(ctx,needs):null
  grossReuse(units,knownNet)
  const useSum=document.querySelector('[data-land="useStoreyTotal"]')
@@ -10785,40 +10841,66 @@ function openFire(){
  }
  step=12;drawLand()
 }
+function fireSource(ctx){
+ const {m,index,t,height,linked}=ctx
+ const supply=fireSupply(ctx)
+ const {label,provided,measure,v,verdict,status,detail,warning}=needReading('fire',linked,supply.need,'m³',t.reserve,supply.detail,supply.warning)
+ const fact=(title,value)=>'<div><small>'+title+'</small><b>'+esc(value)+'</b></div>'
+ const garage=gapNumber(t.garage),cars=gapNumber(t.cars)
+ const spray=t.system==='mixed'?'Var':t.system?'Yok':'Belirtilmedi'
+ const hazard=['hose','flat','mixed'].includes(t.system)?fact('Tehlike sınıfı',fireHazards[t.hazard]||'—'):''
+ return '<section class="zSource fireSource" aria-label="A09 teknik ihtiyaçları">'+
+  line(levelBlockNav({m,index,b:m.blocks[index]}),act('stage11','A09’da düzenle','link','pen'))+
+  '<div class="zFacts">'+fact('A09 · Yapı yüksekliği',zFmt(height))+fact('Sulu söndürme',fireSystems[t.system]||'Belirtilmedi')+fact('Yağmurlama',spray)+
+  fact('Gereken yangın suyu',label)+fact('Projede yangın suyu',provided?measure(v):'—')+'</div>'+
+  '<div class="fireSupply '+status+'"><b>Yangın suyu · '+esc(verdict)+'</b><details><summary>A09 · Hesap ve otopark bilgileri</summary>'+
+  '<div class="zFacts">'+hazard+fact('Kapalı otopark',garage>=0?t.garage+' m²':'—')+fact('Asansörle alınan araç',Number.isInteger(cars)&&cars>=0?cars:'—')+'</div>'+
+  '<p>'+esc(detail)+'</p><small>Kaçış mesafesi A09 sistem seçimine göre hesaplanır. Tesisat tasarımı ayrıca incelenir.</small></details></div>'+(warning?'<p class="needWarn">'+esc(warning)+'</p>':'')+'</section>'
+}
 function firePage(){
  const ctx=fireContext()
  if(!ctx)return '<h1>Yangın Güvenliği</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
- const {m,index,fire,data,floor,schedule,stair,n,z,h,height,t,law,linked,units}=ctx
+ const {m,fire,data,floor,schedule,stair,n,z,h,law,linked,units}=ctx
  const yn={yes:'Evet',no:'Hayır'}
  const f=(key,label,opts,obj=data)=>{
   const attr=' data-escape="'+key+'"'
-  return '<label class="field">'+label+(opts?'<select'+attr+'>'+(key==='floor'?'':'<option value="">Seçin</option>')+Object.entries(opts).map(([v,s])=>'<option value="'+v+'" '+(obj[key]===v?'selected':'')+'>'+s+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[key])+'">')+'</label>'
+  return '<label class="field">'+label+(opts?'<select'+attr+'>'+(key==='floor'?'':'<option value="">Seçin</option>')+(key==='floor'?opts:Object.entries(opts)).map(([v,s])=>'<option value="'+v+'" '+(obj[key]===v?'selected':'')+'>'+s+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[key])+'">')+'</label>'
  }
  const b=(k,l,o)=>f(k,l,o,fire)
  const card=(i,title,help,fields)=>'<section class="box aCard" id="escape'+i+'"><small>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</small>'+line('<h2>'+title+'</h2>','<b id="fireCount'+i+'"></b>')+'<p>'+help+'</p><div class="aGrid"><div class="aFields">'+fields+'</div><div class="aResults" id="fireOut'+i+'" aria-live="polite"></div></div></section>'
  const common=data.source==='common'
- const sprinkler=t.system==='mixed'?'var':t.system?'yok':'belirsiz'
+ const floors=Object.keys(schedule).map(Number).sort((a,b)=>a-b)
+ const selectFloor=floors.length>1?f('floor','İncelenen kat',floors.map(k=>[String(k),fireFloorName(k)]),{floor:String(floor)}):''
+ const scope=b('scope','Yeni yapı kullanımı',{flat:'Apartman · yalnız konut',house:'Tek, ikiz veya sıra ev',other:'Diğer / mevcut bina'})+
+  b('adjust','Kot istisnası?',yn)+(fire.adjust==='yes'?b('adjusted','Esas yapı yüksekliği (m)'):'')
+ const confirmed=fire.scope&&fire.adjust==='no'
+ const stairCount=f('stairs','Kaçış merdiveni')
+ const protection=hall=>{
+  const keys=hall?['hwall','hdoor','hsmoke']:['wall','door','smoke']
+  const reuse=hall?'<div id="fireReuse" hidden><small>Hol ve merdiven için aynı değerler doğrulandıysa kopyalayın.</small>'+act('reuseFire','Merdivenden kopyala','link')+'</div>':''
+  return sharedData(hall?'fireHall':'fireStair',reuse+'<div class="aFields">'+f(keys[0],'Duvar (dk)')+f(keys[1],'Kapı (dk)')+f(keys[2],'Duman sızdırmaz kapı?',yn)+'</div>',
+   !(gapNumber(data[keys[0]])>=120&&gapNumber(data[keys[1]])>=90&&data[keys[2]]==='yes'))
+ }
  return '<div class="cap">A10 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Yangın Güvenliği</h1>',tag('Mimari ön kontrol','amber'))+
- fireOverview()+'<div class="fireHead" id="floorFocus"><h2>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</h2>'+act('scanBack','Tüm katlara dön ↑','link')+'</div>'+
- '<div class="zNav">'+m.blocks.map((v,j)=>act('zBlock'+j,v.id+' · '+esc(v.name||v.use||'Blok'),index===j?'primary':'btn')).join('')+'</div>'+
- '<section class="box aCard">'+line('<b>'+law.title+'</b>',techLink(law))+'<p>'+law.version+' · '+act('tech-fire',linked?'Bağlantıyı kaldır':'Yönetmeliği bağla','link')+'</p>'+
- '<div class="aFields">'+f('floor','A06 · İncelenen kat',Object.fromEntries(Object.keys(schedule).map(k=>[k,k<0?-k+'. bodrum':+k?k+'. kat':'Zemin'])),{floor:String(floor)})+
- b('scope','Yeni yapı kullanımı',{flat:'Apartman · yalnız konut',house:'Tek, ikiz veya sıra ev',other:'Diğer / mevcut bina'})+
- b('adjust','m. 48/7–8 · Kot istisnası?',yn)+(fire.adjust==='yes'?b('adjusted','Esas yapı yüksekliği (m)'):'')+
+ fireSource(ctx)+fireOverview()+
+ '<section class="box aCard fireSetup" id="floorFocus">'+
+ '<div class="fireHead"><h2>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</h2>'+act('scanBack','Tüm katlara dön ↑','link')+'</div>'+
+ '<small>A06 · '+(n||'—')+' kat + '+(z??'—')+' bodrum · Bina yüksekliği '+zFmt(h)+(floor===null?'':' · A07 · '+units.filter(v=>+v.k===floor).length+' bölüm')+'</small>'+
+ '<div class="fireSetupFields">'+selectFloor+sharedData('fireScope','<div class="aFields">'+scope+'</div>',!confirmed)+
  (floor<0?f('basement','Farklı kullanımlı bodrumda ortak merdiven?',yn):'')+'</div>'+
- '<p>A06 · '+(n||'—')+' kat + '+(z??'—')+' bodrum · Bina yüksekliği '+zFmt(h)+' &nbsp; / &nbsp; A07 · Katta '+units.filter(v=>+v.k===floor).length+' bölüm · A09 · Yapı yüksekliği '+zFmt(height)+' · Yağmurlama '+sprinkler+'</p>'+
- '<small>Aşağıdaki ölçüler seçili kata aittir. A09’daki sistem bilgisi mesafe sınırını belirler. Tesisat tasarımı ve hesapları bu kapsamın dışındadır.</small></section>'+
+ (floor===null?act('stage8','A06’da kat bilgilerini tamamla','link'):'')+
+ '<div class="fireLaw">'+law.title+' · '+law.version+' '+techLink(law)+act('tech-fire',linked?'Bağlantıyı kaldır':'Yönetmeliği bağla','link')+'</div></section>'+
  '<div class="needTiles" id="fireTiles"></div><p id="fireNote"></p>'+
  card(0,'Kaçış mesafeleri','En uzun yürüyüş mesafelerini girin. Ortak yolu daire kapısından ölçün. Çıkmaz yoksa 0 girin.',
  f('inside','Daire içi (m)')+f('way','Ortak yol',{one:'Tek yön',two:'İki yön'})+f('path','Ortak yol (m)')+f('dead','Çıkmaz koridor (m)')+f('access','Merdivene veya açık alana doğrudan erişim?',yn))+
- card(1,'Çıkış ve merdiven sayısı','Kat kullanıcı yükünü Ek-5/A’ya göre girin. Tek merdivende en otomatik alınır. Birden fazlaysa toplam temiz eni girin.',
- f('people','Kat kullanıcı yükü')+f('exits','Bağımsız çıkış')+f('stairs','Kaçış merdiveni')+f('totalWidth','Toplam kaçış merdiveni eni (cm)')+'<div class="field" id="singleWidth"></div>'+f('protected','Korunumlu merdiven')+f('alternative','İki alternatif erişim?',yn)+f('exception','Her konuttan özel holle erişim? · m. 48/5-c',yn)+f('corridor','İki merdivenli koridor (m)')+f('apart','Merdiven aralığı (m)'))+
+ card(1,'Çıkış ve merdiven sayısı','Kat kullanıcı yükünü Ek-5/A’ya göre belirleyin. Sığınak kişi sayısı ayrı hesaplanır. Tek merdivenin eni otomatik gelir.',
+ f('people','Kat kullanıcı yükü')+f('exits','Bağımsız çıkış')+(floor<0?'':stairCount)+f('totalWidth','Toplam kaçış merdiveni eni (cm)')+'<div class="field" id="singleWidth"></div>'+f('protected','Korunumlu merdiven')+f('alternative','İki alternatif erişim?',yn)+f('exception','Her konuttan özel holle erişim? · m. 48/5-c',yn)+f('corridor','İki merdivenli koridor (m)')+f('apart','Merdiven aralığı (m)'))+
  card(2,'Kaçış merdiveni',common?'A08 ortak merdiven · Kol '+unit(gapNumber(stair.width),'cm')+' · Sahanlık '+unit(gapNumber(stair.landing),'cm')+' · Rıht sayısı '+esc(stair.risers||'—')+' · Basamak '+unit(gapNumber(stair.tread),'cm')+'.':'İncelenen merdivenin temiz ölçülerini girin. Rıht yüksekliği A06 kat yüksekliğinden hesaplanır.',
  f('source','Merdiven kaynağı',{common:'A08 · Ortak merdiven',own:'Ayrı kaçış merdiveni'})+
  (common?'':f('width','Kol eni (cm)')+f('landing','Sahanlık eni (cm)')+f('risers','Kat rıht sayısı')+f('tread','Basamak (cm)'))+
- f('length','Sahanlık boyu (cm)')+f('steps','Kolda basamak adedi')+f('head','Baş kurtarma (cm)')+f('rise','Sahanlık kot farkı (cm)')+f('wall','Duvar (dk)')+f('door','Kapı (dk)')+f('smoke','Duman sızdırmaz kapı?',yn))+
+ f('length','Sahanlık boyu (cm)')+f('steps','Kolda basamak adedi')+f('head','Baş kurtarma (cm)')+f('rise','Sahanlık kot farkı (cm)')+protection(false))+
  card(3,'Yangın güvenlik holü','Holle korunan merdiven sayısını ve incelenen tek holün ölçülerini girin. Genel holde kaçış yönünü, acil durum asansörü önünde en dar boyutu ölçün.',
- f('halls','Hollü merdiven')+f('type','İncelenen hol',{normal:'Genel hol',lift:'Acil durum asansörü önü',none:'Hol yok'})+f('area','Alan (m²)')+f('side','Boyut (m)')+f('hwall','Duvar (dk)')+f('hdoor','Kapı (dk)')+f('hsmoke','Duman sızdırmaz kapı?',yn)+f('finish','Yanıcı malzeme yok?',yn))+
+ (floor<0?stairCount:'')+f('halls','Hollü merdiven')+f('type','İncelenen hol',{normal:'Genel hol',lift:'Acil durum asansörü önü',none:'Hol yok'})+f('area','Alan (m²)')+f('side','Boyut (m)')+protection(true)+f('finish','Yanıcı malzeme yok?',yn))+
  '<small id="notice"></small>'
 }
 function evaluateFire(c){
@@ -10941,15 +11023,15 @@ function evaluateFire(c){
  groups.forEach(items=>{
   if(blocked&&!items.length)items.push({name:'İnceleme bekliyor',ref:'48',detail:blocked,state:'zPending'})
  })
- return {groups,notes}
+ return {groups,notes,exempt,known,limit}
 }
 const fireFloorName=k=>k===null?'Kat bilgisi eksik':k<0?-k+'. bodrum':k?k+'. kat':'Zemin'
 const fireRef=r=>r.startsWith('Ek-')?r:'m. '+r
 let fireFilter='all'
 function fireOverview(){
- return '<section class="box aCard fireOverview" id="fireOverview"><div class="fireHead"><h2>Tüm bloklar ve katlar</h2><span id="fireTotal" aria-live="polite"></span></div>'+
+ return '<details class="box aCard fireOverview" id="fireOverview"'+($('fireOverview')?.open?' open':'')+'><summary><b>Tüm bloklar ve katlar</b><span id="fireTotal" aria-live="polite"></span></summary>'+
  '<div class="fireModes">'+[['all','Tümü'],['bad','İhlalli katlar'],['pending','İnceleme gerekenler']].map(([key,title])=>'<button class="btn" data-land="scan-'+key+'" aria-pressed="'+(key===fireFilter)+'">'+title+'</button>').join('')+'</div>'+
- '<div class="fireModes" id="scanBlocks"></div><div id="fireList" tabindex="0" aria-label="Katlara göre yangın kontrolleri"></div><small>Bir katta hem ihlal hem inceleme olabilir. Eksik veriler uygunluk sayılmaz.</small></section>'
+ '<div class="fireModes" id="scanBlocks"></div><div id="fireList" tabindex="0" aria-label="Katlara göre yangın kontrolleri"></div><small>Bir katta hem ihlal hem inceleme olabilir. Eksik veriler uygunluk sayılmaz.</small></details>'
 }
 // Evaluate the live A06 schedule only. Never switch the active floor or populate missing records while scanning.
 function scanFire(c,selected){
@@ -10987,26 +11069,56 @@ function scanFire(c,selected){
     (pending.length?'<details data-key="'+key+'" '+(expanded.has(key)?'open':'')+'><summary>İnceleme gerekli · '+pendingRows.length+' kontrol</summary>'+pendingRows.map(issue).join('')+'</details>':'')+
     (!bad.length&&!pending.length?'<span class="fireOK">Kontrol edilen maddelerde ihlal yok</span>':'')+'</div></div>'
   }).join('')
-  return '<article data-fire-block="'+j+'"><div class="fireHead"><b>'+esc(b.id)+' · '+esc(block.name||c.m.blocks[j].use||'Blok')+'</b><span>'+(!b.n||b.z===null?'A06 bekleniyor':keys.length+' kat · '+violations+' ihlal · '+incomplete+' kat incelemede')+'</span></div>'+body+'</article>'
+  return '<article data-fire-block="'+j+'"><div class="fireHead"><b>'+esc(b.id)+' · '+esc(c.m.blocks[j].name?.trim()||(j?'Ek blok':'Ana blok'))+'</b><span>'+(!b.n||b.z===null?'A06 bekleniyor':keys.length+' kat · '+violations+' ihlal · '+incomplete+' kat incelemede')+'</span></div>'+body+'</article>'
  })
  $('scanBlocks').innerHTML=shortcuts.join('')
  $('fireTotal').textContent=c.all.length+' blok · '+floors+' kat · '+total+' ihlal · '+waiting+' kat incelemede'+(unknown?' · '+unknown+' blokta kat bilgisi eksik':'')
  list.innerHTML=blocks.join('')||'<p>Bu filtreye uyan kayıt yok.</p>'
  list.scrollTop=offset
 }
+// Sadece aynı kattaki boş hol alanlarına, kullanıcının seçimiyle kopyala.
+function hallCopy({data:v,floor},result){
+ if(floor===null||floor<0||result.exempt||!['normal','lift'].includes(v.type))return
+ if(!result.groups[2].some(row=>row.ref==='38/3'))return
+ if(!(gapNumber(v.wall)>0&&gapNumber(v.door)>0&&['yes','no'].includes(v.smoke)))return
+ if([v.hwall,v.hdoor,v.hsmoke].some(x=>String(x??'').trim()))return
+ return {hwall:v.wall,hdoor:v.door,hsmoke:v.smoke}
+}
 function auditFire(){
  const c=fireContext()
  if(!c)return
- const one=gapNumber(c.data.stairs)===1
- document.querySelector('[data-escape="totalWidth"]').parentElement.hidden=one
- $('singleWidth').hidden=!one
+ const result=evaluateFire(c)
+ const {groups,notes,exempt,known,limit}=result
+ const {data,floor}=c
+ const stairs=gapNumber(data.stairs),one=stairs===1,many=Number.isInteger(stairs)&&stairs>=2
+ const normal=exempt&&c.n>0&&c.z!==null
+ const show=(keys,on)=>{
+  for(const key of keys)document.querySelector('[data-escape="'+key+'"]').parentElement.hidden=!on
+ }
+ // Uygulanmayan alanları sakla. Önceki değerler ve ham kontrol sonuçları korunur.
+ show(['corridor','apart'],many)
+ show(['totalWidth'],many&&!normal)
+ show(['alternative'],!normal&&(data.way==='two'||many||known&&limit>21.5))
+ show(['exception'],!normal&&known&&limit>30.5&&limit<51.5)
+ show(['inside','way','path','dead'],!normal)
+ show(['area','side','finish'],!!data.type&&data.type!=='none')
+ document.querySelector('[data-shared="fireHall"]').hidden=!data.type||data.type==='none'
+ document.querySelector('[data-shared="fireStair"]').hidden=!(gapNumber(data.protected)>0||known&&limit>21.5)
+ for(let i=0;i<4;i++){
+  const fields=$('escape'+i).querySelector('.aFields')
+  fields.hidden=floor===null||floor<0&&i<3||i===2&&normal
+  fields.closest('.aGrid').classList.toggle('fireReadOnly',fields.hidden)
+  $('escape'+i).querySelector('p').hidden=fields.hidden
+ }
+ const copy=hallCopy(c,result)
+ $('fireReuse').hidden=!copy
+ if(copy)$('fireReuse').querySelector('button').textContent='Merdivenden kopyala · '+copy.hwall+' / '+copy.hdoor+' dk · '+(copy.hsmoke==='yes'?'Duman sızdırmaz':'Sızdırmazlık yok')
+ $('singleWidth').hidden=!one||normal
  if(one){
   const common=c.data.source==='common'&&c.stair.kind==='common'
   const width=common?c.stair.width:c.data.source==='own'?c.data.width:null
   $('singleWidth').textContent='Tek merdiven · '+(common?'A08 · ':'')+(gapNumber(width)>0?width+' cm':'Kol eni bekleniyor')
  }
- const result=evaluateFire(c)
- const {groups,notes}=result
  $('fireNote').textContent=notes
  scanFire(c,result)
  $('fireTiles').innerHTML=groups.map((items,i)=>{
@@ -13814,12 +13926,24 @@ if(step===11&&k==='useStoreyTotal'){
  return
 }
 if(k.startsWith('needJump')){$('need-'+['parking','shelter','water','fire'][j]).scrollIntoView({block:'start'});return}
+if(step===12&&k==='reuseFire'){
+ const ctx=fireContext(),copy=hallCopy(ctx,evaluateFire(ctx))
+ if(copy){
+  for(const [key,value] of Object.entries(copy)){
+   const field=document.querySelector('[data-escape="'+key+'"]')
+   field.value=value
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+  document.querySelector('[data-escape="hwall"]').focus()
+ }
+ return
+}
 if(k.startsWith('scanBlock')){
  const list=$('fireList'),section=list.querySelector('[data-fire-block="'+Number(k.slice(9))+'"]')
  list.scrollTop+=section.getBoundingClientRect().top-list.getBoundingClientRect().top-1
  return
 }
-if(k==='scanBack'){$('fireOverview').scrollIntoView();return}
+if(k==='scanBack'){$('fireOverview').open=true;$('fireOverview').scrollIntoView();return}
 if(k.startsWith('scan-')){
  fireFilter=k.slice(5)
  document.querySelectorAll('.fireModes button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.land===k))
@@ -13935,7 +14059,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.15'
+const mimVersion='1.9.16'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
