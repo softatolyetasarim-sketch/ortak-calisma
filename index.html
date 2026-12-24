@@ -162,7 +162,6 @@ button.lawTile:hover{box-shadow:inset 0 0 0 1px currentColor}
 .zPage .box,.zList{padding:20px;min-width:0}
 .zFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;align-items:end}
 .zFields .field,.zList .field,.zRow>*{min-width:0;margin:0}
-.zFields .field b{display:block;padding:12px 0}
 .zFields input,.zRow input,.zFields select,.zRow select{min-width:0;width:100%}
 .zPage p,.zList p{margin:10px 0;line-height:1.5}
 .zPage small,.zRow small{display:block;line-height:1.45}
@@ -170,7 +169,27 @@ button.lawTile:hover{box-shadow:inset 0 0 0 1px currentColor}
 .zCheck small{color:inherit;margin-bottom:4px}
 .zBad{background:#fff0ed;color:#a02b20}
 .zPending{background:#fff6e8;color:#825315}
-.zList{margin-top:20px}
+.zList{margin-top:20px;margin-bottom:14px}
+.zSource{margin:14px 0 18px;overflow-wrap:anywhere}
+.zSource .zNav{margin:0;gap:6px;min-width:0}
+.zSource .zNav button{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.zSource .zNav button[aria-pressed=true]{background:#08675f;color:white}
+.zFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;background:#e0f1eb;color:#114d46;border-radius:12px;padding:14px 18px;margin-top:10px}
+.zFacts small,.zFacts b{display:block}
+.zFacts small{margin-bottom:3px;color:#39665e}
+.zSource>small{display:block;margin-top:8px}
+.land .zPage .sharedData{margin-top:12px}
+.zPage .sharedEditor .zFields{margin:4px 0}
+.zPage .sharedEditor .field{margin:0}
+.zPage .zFields .field:only-child{grid-column:1/-1}
+.zPage .zFields select{white-space:nowrap;text-overflow:ellipsis}
+.zResult strong{display:block;margin-top:4px}
+@media(max-width:600px){
+ .zFacts{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+ .zSource .zNav button{padding:8px 10px;font-size:13px}
+ .zPage .sharedEditor .zFields{grid-template-columns:1fr}
+ .zPage .zFields label.field{display:flex;flex-direction:column;align-self:stretch;justify-content:space-between}
+}
 .zRow{border-top:1px solid #dce8e6;padding:14px 0;grid-template-columns:1fr repeat(3,minmax(0,1.15fr)) minmax(0,3fr);align-items:center}
 .zRow:has(select){grid-template-columns:1fr repeat(4,minmax(0,1.15fr)) minmax(0,3fr)}
 .zResult strong{font-size:13px;color:#126354}
@@ -966,8 +985,8 @@ body:has(#stageMenu[open]){overflow:hidden}
 
 #planReader #choosePlanFile{width:100%;justify-content:center;color:#00685e}
 #planReader>small{text-align:center;margin:6px 0 12px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.11</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.11 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.12</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.12 · A01–A11</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -7592,10 +7611,32 @@ function updateShared(panel){
    panel.querySelector('button').hidden=inherited
    break
   }
+  case 'zPlan':
+  case 'zMethod':
+  case 'zRoof':{
+   const valueOf=k=>fields.find(el=>el.dataset.z===k)?.value.trim()
+   const selected=fields[0].selectedOptions?.[0]?.textContent
+   if(panel.dataset.shared==='zRoof'){
+    title='Sabit saçak kotu'
+    value=values[0]?values[0]+' m':'İsteğe bağlı'
+   }else if(panel.dataset.shared==='zPlan'){
+    title='İmar ve kat bilgileri'
+    const count=valueOf('count'),basements=valueOf('basements'),approval=valueOf('approval'),mezz=valueOf('mezz')
+    value=[values[0]?selected:'Bölge seçin',count&&count+' kat',basements==='0'?'Bodrum yok':basements?basements+' bodrum':'Bodrum adedi eksik',
+     mezz===undefined?'':mezz==='yes'?'Asma kat var':mezz==='no'?'Asma kat yok':'Asma kat belirsiz',
+     approval===undefined?'':approval==='yes'?'Vaziyet planı onaylı':approval==='no'?'Onaylı vaziyet planı yok':'Vaziyet planı teyitsiz'].filter(Boolean).join(' · ')
+   }else{
+    title='Kot alma yöntemi'
+    value=values[0]?selected:'Yöntem seçin'
+    if(values[0]==='road')value='Tek yol · '+(values[1]||'—')+' / '+(values[2]||'—')+' m'
+   }
+   break
+  }
   case 'storey':{
    const [h,c,s]=values
    title=h||c||s?'Kata özel':'Tip kat'
-   value='Kat '+(h||fields[0].placeholder)+' m · Net '+(c||fields[1].placeholder)+' m'+(s?' · Sabit kot '+s+' m':'')
+   const measure=(v,i)=>(v||fields[i].placeholder)?(v||fields[i].placeholder)+' m':'—'
+   value='Kat '+measure(h,0)+' · Net '+measure(c,1)+(s?' · Sabit kot '+s+' m':'')
    break
   }
   case 'list':
@@ -11003,15 +11044,39 @@ function levelData(){
 }
 const zVal=v=>gapNumber(String(v??'').trim().replace(/^\+/,''))
 const zFmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:4})+' m':'—'
+function levelSource({m,b,index,n}){
+ const multi=m.blocks.length>1
+ const label=(block,j)=>block.id+' · '+esc(block.name?.trim()||(j?'Ek blok':'Ana blok'))
+ const nav=multi?'<div class="zNav" role="group" aria-label="Blok seçimi">'+m.blocks.map((block,j)=>
+  '<button type="button" class="btn" data-land="zBlock'+j+'" aria-pressed="'+(index===j)+'">'+label(block,j)+'</button>').join('')+'</div>':
+  '<h2>'+label(b,index)+'</h2>'
+ const fact=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>'
+ return '<section class="zSource" aria-label="A05 blok bilgileri">'+line(nav,act('stage7','A05’te düzenle','link','pen'))+
+  '<div class="zFacts">'+fact('Blok kullanımı',esc(b.use?.trim()||'Belirtilmedi'))+
+  fact('Taban alanı',unit(b.footprint))+(m.c.rural?'':fact('Emsale esas',unit(b.assigned)))+
+  (index?'':fact('Zemin dahil kat sayısı',n||'—'))+fact('Görünen yükseklik',zFmt(zVal(b.visible)))+'</div>'+
+  (b.shared?.trim()?'<small>Ortak tesis · '+esc(b.shared)+'</small>':'')+'</section>'
+}
 function levelPage(){
  const ctx=levelData()
  if(!ctx)return '<h1>Kat ve Kotlar</h1><p>A04’te bir alternatif seçip A05 bloklarını tanımlayın.</p>'+act('stage6','Alternatiflere git','primary')
  const {m,index,b,e,n}=ctx
  const field=(k,t,h='')=>'<label class="field">'+t+'<input data-z="'+k+'" maxlength="14" inputmode="decimal" value="'+esc(e[k])+'" placeholder="'+h+'"></label>'
  const select=(k,t,options)=>'<label class="field">'+t+'<select data-z="'+k+'"><option value="">Seçin</option>'+Object.entries(options).map(([v,name])=>'<option value="'+v+'" '+(e[k]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
- const road=e.method==='road',natural=e.method==='terrain'
+ const road=e.method==='road',natural=e.method==='terrain',commercial=['mixed','shop'].includes(e.zone)
+ const plan=select('zone','İmar bölgesi · m. 28/1',{home:'Konut',shop:'Ticaret',mixed:'Ticaret yapılabilen karma',groundShop:'Zeminde ticaret izinli konut',stone:'Geleneksel kesme taş yığma konut',special:'Özel yapı / plan hükmü'})+
+  (index?field('count','Zemin dahil kat sayısı','1–250'):'')+field('basements','Bodrum adedi','Yoksa 0')+
+  (commercial?select('mezz','Asma katlı zemin',{yes:'Evet',no:'Hayır'}):'')+
+  (m.blocks.length>1?select('approval','Onaylı vaziyet planı · m. 10/3',{yes:'Var',no:'Yok'}):'')
+ const method=select('method','Kot alma yöntemi',{road:'Tek yol · kırmızı kot',terrain:'Tabii zemin · dört köşe',corner:'Köşe parsel',two:'İki yol arasında',other:'Özel / kademeli'})+
+  (road?field('roadA','Sol köşede yol kotu (m)')+field('roadB','Sağ köşede yol kotu (m)')+select('roadOK','Yol tamam veya proje ve kot onaylı',{yes:'Evet',no:'Hayır'}):'')+
+  (natural?[1,2,3,4].map(j=>field('corner'+j,j+'. köşe kotu (m)')).join('')+field('road','Yol referans kotu (m)')+field('front','Ön bahçe mesafesi (m)'):'')
+ const missing=k=>!Number.isFinite(zVal(e[k]))
+ const planOpen=!e.zone||ctx.z===null||index>0&&!n||commercial&&!e.mezz
+ const methodOpen=!e.method||road&&(['roadA','roadB'].some(missing)||!e.roadOK)||natural&&['corner1','corner2','corner3','corner4','road','front'].some(missing)
+ const fields=html=>'<div class="zFields">'+html+'</div>'
  return '<div class="cap">A06 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Kat ve Kotlar</h1>',tag('Ön kontrol','amber'))+
- '<div class="zNav">'+m.blocks.map((block,j)=>act('zBlock'+j,block.id+' · '+esc(block.name||block.use||'Blok'),index===j?'primary':'btn')).join('')+'</div>'+
+ levelSource(ctx)+
  (d.law3194?'<section class="lawPanel aCard" id="front3194">'+line('<h2>Ön bahçe · '+b.id+'</h2>',act('return3194','A09 · Kanun özeti','link','','arrow-right'))+
  statuteNote('Madde 35','Ön cephe ile yol arasındaki kazıyı ve önceden oluşmuş bahçeyi ayrı değerlendirin.')+
  '<small>Kaldırım seviyesinin altındaki derinliği cm cinsinden girin. Aynı seviyede veya üzerindeyse 0 yazın. Mevcut bahçe derinliği için kazı öncesindeki ölçüyü kullanın.</small>'+
@@ -11019,19 +11084,12 @@ function levelPage(){
  field('digDepth','Kazı sonrası derinlik (cm)')+field('oldDepth','Mevcut ön bahçe derinliği (cm)')+
  select('frontGuard','Duvar veya parmaklık ve diğer tedbirler',{yes:'Tamamlandı',no:'Eksik'})+
  '</div><div class="lawDecisions" id="law35" aria-live="polite"></div></section>':'')+
- '<div class="zPage"><div class="box"><h2>'+b.id+' · '+esc(b.use||'Kullanım bekleniyor')+'</h2>'+
- '<p>A05 · Taban '+unit(b.footprint)+' · Emsale esas '+unit(b.assigned)+' · Görünen yükseklik '+zFmt(zVal(b.visible))+'</p>'+
- '<div class="zFields">'+select('zone','İmar bölgesi · m. 28/1',{home:'Konut',shop:'Ticaret',mixed:'Ticaret yapılabilen karma',groundShop:'Zeminde ticaret izinli konut',stone:'Geleneksel kesme taş yığma konut',special:'Özel yapı / plan hükmü'})+
- (index?field('count','Zemin dahil kat sayısı','1–250'):'<div class="field">Zemin dahil kat sayısı<b>A04 · '+(n||'—')+'</b></div>')+
- field('basements','Bodrum adedi','Yoksa 0')+select('method','Kot alma yöntemi',{road:'Tek yol · kırmızı kot',terrain:'Tabii zemin · dört köşe',corner:'Köşe parsel',two:'İki yol arasında',other:'Özel / kademeli'})+
- (road?field('roadA','Sol köşede yol kotu (m)')+field('roadB','Sağ köşede yol kotu (m)')+select('roadOK','Yol tamam veya proje ve kot onaylı',{yes:'Evet',no:'Hayır'}):'')+
- (natural?[1,2,3,4].map(j=>field('corner'+j,j+'. köşe kotu (m)')).join('')+field('road','Yol referans kotu (m)')+field('front','Ön bahçe mesafesi (m)'):'')+
- (m.blocks.length>1?select('approval','Onaylı vaziyet planı · m. 10/3',{yes:'Var',no:'Yok'}):'')+
- field('datum','Projede ±0,00 kotu (m)')+field('ground','Zemin döşeme üst kotu (m)')+
- field('typical','Tip kat yüksekliği (m)')+field('clear','Tip net iç yükseklik (m)')+
- field('roof','Projede saçak kotu (m)','Varsa sabit kot')+
- (['mixed','shop'].includes(e.zone)?select('mezz','Asma katlı zemin',{yes:'Evet',no:'Hayır'}):'')+
- '</div><small>Yol, köşe, ±0,00, zemin ve saçak kotlarını aynı mutlak seviyeye göre girin. Tip değerler yalnız boş zemin ve normal katlara uygulanır.</small></div>'+
+ '<div class="zPage"><div class="box"><h2>Proje kotları ve tip kat</h2>'+
+ fields(field('datum','Projede ±0,00 kotu (m)')+field('ground','Zemin döşeme üst kotu (m)')+
+  field('typical','Tip kat yüksekliği (m)')+field('clear','Tip net iç yükseklik (m)'))+
+ '<small>Tüm kotları aynı mutlak seviyeye göre girin.</small>'+
+ sharedData('zPlan',fields(plan),planOpen)+sharedData('zMethod',fields(method),methodOpen)+
+ sharedData('zRoof',fields(field('roof','Projede saçak kotu (m)'))+'<small>Yalnız sabit kot varsa girin. Hesaplanan saçak kotuyla karşılaştırılır.</small>')+'</div>'+
  '<section id="zReport" class="box" aria-live="polite"></section></div>'+
  '<section class="box zList">'+line('<h2>Kat bazında kontrol</h2>',tag('Metre'))+
  '<p>Tip ölçüler zemin ve normal katlarda kullanılır. Yalnız farklı katları düzenleyin. Bodrumları ayrı girin.</p>'+
@@ -11046,10 +11104,8 @@ function zRows({n,z,e,b}){
  for(let i=-(z||0);i<n;i++){
   const use=i<0?{living:'İskân',empty:'İskânsız',garage:'Otopark'}:{living:'Konut',other:'Konut dışı',tech:'Tesisat',custom:'Özel durum'}
   const measures=input('h'+i,'Kat (m)',i<0?'':e.typical)+input('c'+i,'Net (m)',i<0?'':e.clear)+input('s'+i,'Sabit üst kot','İsteğe bağlı')
-  const inherited=i>=0&&zVal(e.typical)>0&&zVal(e.clear)>0
-  const edited=['h','c','s'].some(k=>e[k+i]?.trim())
   rows.push('<article class="zRow" data-storey-index="'+i+'"><div><b>'+(i<0?-i+'. bodrum':i?i+'. kat':'Zemin')+'</b><small>'+unit(b.levels[i]?.area)+'</small></div>'+
-  (inherited?sharedData('storey',measures+'<small>Tip ölçüye dönmek için ilgili yüksekliği silin. Sabit kot yalnız karşılaştırılır.</small>',edited):measures)+
+  (i>=0?sharedData('storey',measures+'<small>Tip ölçüye dönmek için ilgili yüksekliği silin. Sabit kot yalnız karşılaştırılır.</small>'):measures)+
   (i<0||e.zone==='mixed'&&i>0?'<label class="field">Kullanım<select data-z="u'+i+'"><option value="">Seçin</option>'+Object.entries(use).map(([v,t])=>'<option value="'+v+'" '+(e['u'+i]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
   '<div class="zResult"></div></article>')
  }
@@ -11181,8 +11237,21 @@ document.addEventListener('input',event=>{
  const {m,index,e}=levelData()
  if(key==='count'||key==='basements')invalidateUnitList(m.variant.blocks[index],e[key],event.target.value)
  e[key]=event.target.value
- if(['zone','method'].includes(key)){drawLand(false);return}
- auditLevels(['count','basements','typical','clear'].includes(key))
+ if(key==='zone'||key==='method'){
+  const open=[...document.querySelectorAll('.zPage details[open]')].map(el=>el.dataset.shared)
+  drawLand(false)
+  for(const kind of open)document.querySelector('.zPage [data-shared="'+kind+'"]').open=true
+  document.querySelector('[data-z="'+key+'"]').focus({preventScroll:true})
+ }else{
+  if(key==='typical'||key==='clear'){
+   const prefix=key==='typical'?'h':'c'
+   for(const panel of $('zRows').querySelectorAll('[data-shared=storey]')){
+    panel.querySelector('[data-z^="'+prefix+'"]').placeholder=e[key]
+    updateShared(panel)
+   }
+  }
+  auditLevels(key==='count'||key==='basements')
+ }
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
 
@@ -12734,7 +12803,7 @@ else if(step===7){if(d.building)auditBlocks()}
 else if(step===6)compareSetup()
 else if(step>1)update()
 if(location.protocol.startsWith('http') && (step>=4||['#a02','#a03','#a04','#a05','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?'#a10':step===11?'#a09':step===10?'#a08':step===9?'#a07':step===8?'#a06':step===7?'#a05':step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&location.hash==='#a02-ornek'?'#a02-ornek':'#a02'):''))
-if(step!==8)document.querySelectorAll('main.land .sharedData').forEach(updateShared)
+document.querySelectorAll(step===8?'.zPage .sharedData':'main.land .sharedData').forEach(updateShared)
 saveStatus()
 if(scroll)window.scrollTo(0,0)
 }
@@ -13611,7 +13680,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.11'
+const mimVersion='1.9.12'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
