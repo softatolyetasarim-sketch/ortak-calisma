@@ -1,1 +1,1 @@
-{"version": "1.9.59", "sha256": "c07adbeee3ea3ee6d7145a162a04d07a800b1890630eab5559c353d2d3443a2c", "notes": "A08 tek tıklama düzeltmesi ve PAİY m. 32, 44, 53 ek kontrolleri."}
+{"version": "1.9.60", "sha256": "a37c47443bbe67f47e8f115546ae567c02f35ee2bbc1dc9e5a65d84ac220b6a5", "notes": "PAİY m.10–14, 16, 19 ve 25 ön kontrolleri."}
