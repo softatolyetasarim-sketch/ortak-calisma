@@ -861,9 +861,10 @@ main.land #calc64{scroll-margin-top:90px}#calc64 .cap{margin-bottom:9px}
 #calc64 :is(select,input,.field,.aFields,.room64){min-width:0;max-width:100%;width:100%}
 .room64 output{font-weight:600;color:#07594f;font-size:14px;align-self:center;overflow-wrap:anywhere}
 .room64 button{margin-bottom:8px}
+#extra65 label{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;padding:7px;background:#f0f6f6;border-radius:8px}#extra65 input{flex:0 0 18px;min-width:18px!important;width:18px!important;height:18px;margin:0;padding:0;accent-color:#146760}#extra65 label[hidden],#home65[hidden],#extra65[hidden]{display:none}
 .route64{margin-top:18px;padding-top:18px;border-top:1px solid #d8e6e3}
 .route64 .aFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
-#limits64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#limits64[hidden]{display:none}#limits64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 #limits64>div{padding:12px;background:#f0f6f6;color:#385a60;border-radius:10px;font-size:14px}
 #limits64 b{display:block;font-size:20px;color:#173d43;margin-top:4px}
 #limits64 small{grid-column:1/-1}
@@ -2084,8 +2085,8 @@ main.land:has(.workBack){padding-bottom:90px}
 #building62 .field,#building62 select{min-width:0;max-width:100%}
 #count62{display:block;color:#945319;font-size:14px;margin-top:6px}
 #review62 summary{color:#076963}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.64</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.64 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.65</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.65 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -15333,7 +15334,97 @@ function load64(v){
  const total=rows.reduce((n,r)=>n+r.count,0)
  return {rows,total:Number.isSafeInteger(total)?total:NaN}
 }
+// Her katın ortak veya bağımsız bölüm kapsamı kendi kaydında saklanır.
+function scope65(v){
+ const mixed=['joint','split'].includes(v.mode65)
+ const extra=mixed?Object.keys(routeTable64).filter(k=>k!==v.class64&&v['use65_'+k]==='yes'):[]
+ const separate=v.mode65==='split'&&v.div65==='yes'
+ const keys=[v.class64,...(separate?[]:extra)]
+ return {mixed,extra,separate,keys,home:keys.includes('flat'),joint:mixed&&!separate}
+}
+function panel65(c,f){
+ const yn={yes:'Evet',no:'Hayır'}
+ const options=Object.entries(routeTable64).map(([k,[label]])=>'<label><input type="checkbox" data-class65="'+k+'" '+(c.data['use65_'+k]==='yes'?'checked':'')+'> '+label+'</label>').join('')
+ return '<div class="route64" id="scope65"><h2>Karma kullanım · m. 18 ve 31/5</h2><div class="aFields">'+
+ f('mode65','Değerlendirme kapsamı',{single:'Tek kullanım',joint:'Karma · ortak hesap',split:'Karma · ayrı bölüm'})+
+ f('div65','Yüksek tehlikeye uygun yangın bölmesi ve ayrı tedbirler var mı?',yn)+
+ '</div><div id="extra65"><p>Ana sınıfa ek kullanımları seçin.</p><div class="aFields">'+options+'</div></div>'+
+ '<p id="basis65" aria-live="polite"></p></div>'+
+ '<div class="route64" id="home65"><h2>Konut kaçışı · m. 48</h2><p id="height65"></p><div class="aFields">'+
+ f('normal65','Tek kullanımlı bina veya ayrılmış bölümde normal merdivenle kaçış?',yn)+
+ f('access65','Her çıkıştan merdivene veya güvenli açık alana doğrudan erişim?',yn)+
+ f('origin65','Ölçüm daire kapısından mı? İki kapıda tek yönde en uzak, iki yönde her kapı esas mı?',yn)+
+ f('levels65','Daire düzeni',{one:'Tek düzey',multi:'Çok düzey · en çok iki ara kat',other:'İkiden fazla ara kat'})+
+ f('topDoor65','Tek kapı üst katta mı?',yn)+f('topExit65','Üst katın ayrı çıkışı var mı?',yn)+f('area65','Üst kat döşeme alanı (m²)')+
+ f('base65','Farklı kullanımlı bodrumla ortak merdiven?',yn)+f('lobby65','Ortak merdiven önünde yangın güvenlik holü var mı?',yn)+
+ f('only65','Merdivenler yalnız konutlara mı hizmet ediyor?',yn)+
+ f('adjust65','Yükseklik hesabı',{no:'A09 yapı yüksekliği',base:'120 dk ayrılmış bodrum hariç',roof:'Alternatif kaçışlı çatı piyesi hariç',both:'Her iki istisna'})+
+ f('net65','Belgeli esas yapı yüksekliği (m)')+f('stairs65','Kaçış merdiveni adedi')+
+ f('protected65','Korunumlu merdiven adedi')+f('reach65','Her daire iki merdivene de ulaşabiliyor mu?',yn)+
+ f('alt65','İki merdiven birbirine alternatif mi?',yn)+
+ f('safe65','En az birinde yangın güvenlik holü veya basınçlandırma var mı?',yn)+
+ f('through65','Her daire içinden yangın güvenlik holüyle yangın merdivenine erişim?',yn)+
+ f('both65','En az iki alternatif merdivenin her birinde hem yangın güvenlik holü hem basınçlandırma var mı?',yn)+
+ '</div><p id="rule65" aria-live="polite"></p></div>'
+}
+function residential65(c){
+ const v=c.data,{joint}=scope65(v)
+ const small=scope65(v).home&&!joint&&c.n>0&&c.z!=null&&c.n+c.z<=4
+ const exempt=small&&v.normal65==='yes'
+ const adjusted=['base','roof','both'].includes(v.adjust65)
+ const h=adjusted?gapNumber(v.net65):v.adjust65==='no'?c.height:NaN
+ const known=h>0&&h<=c.height&&(!adjusted||h<c.height)&&![21.5,30.5,51.5].includes(h)
+ const active=!exempt&&v.only65==='yes'&&known
+ return {small,exempt,adjusted,h,known,active}
+}
+function paint65(c){
+ const v=c.data,{mixed,extra,home,separate,joint}=scope65(v)
+ const {small,exempt,adjusted,h,active}=residential65(c)
+ const show=(key,on)=>document.querySelector('[data-escape="'+key+'"]').parentElement.hidden=!on
+ $('extra65').hidden=!mixed
+ document.querySelectorAll('[data-class65]').forEach(el=>el.parentElement.hidden=el.dataset.class65===v.class64)
+ show('div65',mixed)
+ $('basis65').textContent=!mixed?'Karma yapılarda ortak hesabı veya ayrılmış bölümü seçin.':separate?
+ 'Yalnız ana bölümün mahallerini ve yollarını girin. Diğer bölümleri ayrıca inceleyin.':
+ 'Ortak hesaba giren tüm mahalleri ekleyin. Her sütunda en düşük mesafe ve kapasite kullanılır. '+(extra.length?'':'Ek sınıf bekleniyor.')
+ $('home65').hidden=!home
+ $('height65').textContent='A09 · '+gapMetric(c.height)+' yapı yüksekliği · '+(c.n+c.z)+' kat (bodrum dâhil). '+(joint?'Ortak kaçışta konut muafiyeti uygulanmaz.':'')
+ show('normal65',small)
+ show('origin65',!exempt)
+ show('levels65',!exempt)
+ for(const k of ['topDoor65','topExit65','area65'])show(k,!exempt&&v.levels65==='multi'&&(k!=='area65'||v.topExit65==='no'))
+ show('base65',c.z>0)
+ show('lobby65',c.z>0&&v.base65==='yes')
+ show('only65',!exempt)
+ show('adjust65',!exempt&&v.only65==='yes')
+ show('net65',!exempt&&v.only65==='yes'&&adjusted)
+ show('stairs65',active||exempt)
+ show('protected65',active&&h>21.5)
+ show('reach65',active&&h>21.5&&h<30.5)
+ show('alt65',active&&h>30.5)
+ show('both65',active&&h>51.5)
+ for(const k of ['through65','safe65'])show(k,active&&h>30.5&&h<51.5)
+ $('rule65').textContent=exempt?'m. 48/1 · Normal merdiven, kaçış mesafesi aranmaz.':!active?'Merdiven hizmetini ve esas yüksekliği doğrulayın. Ortak merdivenler ayrıca incelenir.':
+ gapMetric(h)+' · '+(h<21.5?'Uygun mesafede normal merdiven yeterli olabilir.':h<30.5?'İki merdiven, en az biri korunumlu.':h<51.5?'İki alternatif korunumlu merdiven, en az birinde hol veya basınçlandırma.':'İki alternatif merdivenin her birinde hol ve basınçlandırma.')
+}
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.class65
+ if(step!==12||!k||!Object.hasOwn(routeTable64,k))return
+ fireContext().data['use65_'+k]=e.target.checked?'yes':'no'
+ auditFire()
+ if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+})
+
 function route64(c){
+ const {keys,joint}=scope65(c.data)
+ if(!joint||keys.length===1)return singleRoute65(c)
+ const routes=keys.map(class64=>singleRoute65({...c,data:{...c.data,class64}}))
+ const all=routes.every(r=>r.table)
+ const table=all?[routes.map(r=>r.table[0]).join(' + '),...Array.from({length:10},(_,i)=>Math.min(...routes.map(r=>r.table[i+1])))]:null
+ const limits=routes.every(r=>r.limits)?[0,1,2].map(i=>Math.min(...routes.map(r=>r.limits[i]))):null
+ return {...routes[0],table,limits}
+}
+function singleRoute65(c){
  const v=c.data,k=v.class64,table=Object.hasOwn(routeTable64,k)?routeTable64[k]:null
  const spray=Object.hasOwn(fireSystems,c.t.system)?c.t.system==='mixed':null
  const special=v.place64==='outside'||v.place64==='open'&&k==='store'
@@ -15357,11 +15448,12 @@ function panel64(c,f){
  '<p>Aynı anda kullanılan mahalleri birer kez ekleyin. Her mahal için alan hesabı yukarı yuvarlanır. Bilinen sayı daha yüksekse o kullanılır.</p>'+
  '<div id="rows64">'+loadRows64(c.data).map(rowEditor64).join('')+'</div><button type="button" class="btn" id="add64">+ Mahal ekle</button>'+
  '<div class="route64"><h2>Ek-5/B · Kaçış sınırları</h2><div class="aFields">'+
- f('class64','Katın kullanım sınıfı',choices)+f('place64','Kaçış güzergâhı',{normal:'Bina içi',outside:'Dış kaçış geçidi',open:'Açık otopark'})+
+ f('class64','Ana kullanım sınıfı',choices)+f('place64','Kaçış güzergâhı',{normal:'Bina içi',outside:'Dış kaçış geçidi',open:'Açık otopark'})+
  f('raise64','Kolay alevlenici malzeme üretilmediği teyit edildi mi?',{no:'Hayır · Temel sınırlar',yes:'Evet · %50 artış uygula'})+
- '</div><p id="source64"></p><div id="limits64"></div></div></section>'
+ '</div>'+panel65(c,f)+'<p id="source64"></p><div id="limits64"></div></div></section>'
 }
 function paint64(c){
+ paint65(c)
  const {rows,total}=load64(c.data),{spray,special,limits}=route64(c)
  $('total64').textContent=c.linked&&total?fmt(total)+' kişi':'Hesap bekliyor'
  document.querySelectorAll('[data-room64]').forEach((el,i)=>{
@@ -15374,8 +15466,9 @@ function paint64(c){
    !spec?'—':(min?fmt(gapNumber(c.data.rooms64[i].area))+' ÷ ':'')+fmt(spec[1])+' m²/kişi'+(count?' → '+fmt(min)+' kişi'+(count>min?' · Beyan '+fmt(count)+' kişi':''):'')
  })
  document.querySelector('[data-escape=raise64]').parentElement.hidden=c.data.class64!=='plant'
- $('source64').textContent='A09 · Yağmurlama '+(spray===null?'bilinmiyor':spray?'var':'yok')+(special?' · Güzergâh için yağmurlamalı sütun kullanıldı.':'')+
+ $('source64').textContent=(route64(c).table?.[0]||'Sınıf bekleniyor')+' · A09 · Yağmurlama '+(spray===null?'bilinmiyor':spray?'var':'yok')+(special?' · Güzergâh için yağmurlamalı sütun kullanıldı.':'')+
   (c.data.place64==='open'&&!special?' · Açık otopark için Otopark, depo sınıfını seçin.':'')
+ $('limits64').hidden=residential65(c).exempt
  $('limits64').innerHTML=c.linked&&limits?['Tek yön','İki yön','Çıkmaz koridor'].map((t,i)=>'<div>'+t+'<b>'+fmt(limits[i])+' m</b></div>').join(''):
   '<small>Yönetmelik bağlantısını, sınıfı, güzergâhı ve sistem bilgisini kontrol edin.</small>'
 }
@@ -15440,10 +15533,65 @@ function checks64(c,groups){
  if(!table)wait(0,'Ek-5/B','Kullanım sınıfı')
  else row(0,'Ek-5/B','Kullanım sınıfı',table[0])
  if(v.class64==='plant'&&v.raise64==='yes')wait(0,'Ek-5/B','Endüstri dipnotu','%50 artış için üretim koşulunun belgesini doğrulayın.')
- if(v.class64==='flat')wait(1,'48','Konut koşulları','Daireden erişimi, yüksekliği ve merdiven koşullarını konut kontrolünde ayrıca doğrulayın.')
- const home=v.class64==='flat',small=home&&c.n+c.z<=4
+ const {home,mixed,extra,joint,separate,keys}=scope65(v)
+ const {small,exempt,adjusted,h,active}=residential65(c)
+ if(!v.mode65)wait(0,'31/5','Kullanım kapsamı','Tek kullanım veya karma değerlendirme seçin.')
+ if(mixed){
+  if(!extra.length)wait(0,'31/5','Ek sınıf','Diğer kullanımları seçin.')
+  if(!v.div65)wait(0,'18','Yangın bölmesi','Bölmeyi ve ayrı korunma tedbirlerini doğrulayın.')
+  if(v.div65==='no')wait(0,'18','Bina koruması','Daha yüksek koruma tedbirlerini bütün binada doğrulayın.')
+  if(!separate&&v.mode65==='split')wait(0,'18 · 31/5','Ayrı bölüm','Ayrım teyitsiz. Ortak hesap için tüm mahalleri dahil edin.')
+  if(separate)wait(0,'31/5','Ayrılmış bölüm','Yalnız ana sınıf hesaplandı. Diğer bölümleri ayrıca doğrulayın.')
+  if(joint&&extra.length&&table)row(0,'31/5','Ortak kaçış',table[0]+' · Her sütunda en sıkı sınır')
+  if(keys.includes('hall'))wait(1,'51/2','Salon kompartımanı','Tiyatro, sinema ve konser salonlarında çıkış sayısı ve kapasitesinin en az yarısını kendi kompartımanında doğrulayın.')
+ }
+ function yes65(i,ref,name,key){
+  if(!['yes','no'].includes(v[key]))return wait(i,ref,name)
+  row(i,ref,name,v[key]==='yes'?'Evet':'Hayır',v[key]==='yes'?'':'zBad')
+ }
+ const count65=k=>Number.isSafeInteger(gapNumber(v[k]))?gapNumber(v[k]):NaN
+ const stairs=count65('stairs65'),protectedCount=count65('protected65')
+ if(home){
+  yes65(0,'48/3','Doğrudan erişim','access65')
+  if(small&&!v.normal65)wait(0,'48/1','Konut istisnası','Tek kullanım ve normal merdiven koşullarını doğrulayın.')
+  if(exempt)check(2,'48/1','Normal merdiven',stairs,1,'',false,true)
+  else{
+   yes65(0,'48/4','Daire kapısından ölçüm','origin65')
+   check(0,'48/2','Daire içi',num('inside'),spray===null?NaN:spray?30:20,' m',true)
+   if(v.levels65==='multi'){
+    if(!v.topDoor65)wait(1,'48/2','Tek kapı konumu')
+    else row(1,'48/2','Tek kapı konumu',v.topDoor65==='yes'?'Tek kapı üst katta olamaz':'Üst katta tek kapı yok',v.topDoor65==='yes'?'zBad':'')
+    if(v.topExit65==='no')check(1,'48/2','Üst kat alanı',gapNumber(v.area65),70,' m²',true)
+    else if(!v.topExit65)wait(1,'48/2','Üst kat çıkışı')
+   }else if(v.levels65!=='one')wait(1,'48/2','Daire düzeni','Ara katları ve çıkışları doğrulayın.')
+   if(v.only65!=='yes')wait(2,'48/5','Merdiven hizmeti','Yalnız konuta hizmet koşulunu ve ortak kaçışı inceleyin.')
+   else if(!active)wait(2,'48/5','Esas yükseklik','Yapı yüksekliğini ve 21,50 / 30,50 / 51,50 m eşitliklerini doğrulayın.')
+   else{
+    const ref='48/5-'+(h<21.5?'a':h<30.5?'b':h<51.5?'c':'ç')
+    if(adjusted)wait(2,'48/7–8','Yükseklik indirimi','Bodrum giriş, çıkış ve şaftlarında 120 dk ayrımı veya çatı piyesinde alternatif kaçışı doğrulayın.')
+    row(2,ref,'Esas yükseklik',gapMetric(h)+' · Mesafe uygunluğu şartıyla')
+    check(2,ref,'Konut merdiveni',stairs,h<21.5?1:2,'',false,true)
+    if(h>21.5){
+     const via=h>30.5&&h<51.5&&v.through65==='yes'
+     if(via)wait(2,ref,'Genel merdiven istisnası','Her daireden hol üzerinden erişimi paftada doğrulayın.')
+     check(2,ref,'Korunumlu merdiven',protectedCount,h<30.5||via?1:2,'',false,true)
+     if(protectedCount>stairs)row(2,ref,'Merdiven sayıları','Korunumlu adet toplamı aşamaz','zBad')
+     if(h<30.5)yes65(2,ref,'İki merdivene erişim','reach65')
+     else{
+      yes65(2,ref,'Alternatif merdivenler','alt65')
+      if(h>51.5)yes65(2,ref,'İki hol ve basınçlandırma','both65')
+      else if(!via)yes65(2,ref,'Hol veya basınçlandırma','safe65')
+     }
+    }
+   }
+  }
+  if(c.z>0){
+   if(!v.base65)wait(2,'48/6','Bodrum ortak kullanımı')
+   else if(v.base65==='yes')yes65(2,'48/6','Bodrum güvenlik holü','lobby65')
+  }
+ }
  const two=v.way64==='two',exits=num('exits')
- if(small)wait(0,'48/1','Konut istisnası','Tek kullanım ve normal merdiven koşullarını doğrulayın. Mesafe karşılaştırılmadı.')
+ if(exempt)row(0,'48/1','Konut istisnası','Normal merdiven · mesafe aranmaz.')
  else if(!limits)wait(0,'Ek-5/B','Mesafe sınırları',spray===null?'A09 sistem bilgisi eksik':'Sınıfı ve güzergâhı doğrulayın.')
  else{
   if(!['one','two'].includes(v.way64))wait(0,'Ek-5/B','Kaçış yönü')
@@ -15456,12 +15604,14 @@ function checks64(c,groups){
    }
   }
   check(0,'Ek-5/B','Çıkmaz koridor',num('dead'),limits[2],' m',true,true)
-  if(home)check(0,'48/2','Daire içi',num('inside'),spray===null?NaN:spray?30:20,' m',true)
+
  }
- const exception=exits===1&&v.exception64==='yes'&&total<=(v.class64==='risk'?25:50)&&!two
- const required=total>1000?4:total>500?3:exception?1:2
+ const oneHome=home&&!joint&&(exempt||!two&&active&&h<21.5&&limits&&v.way64==='one'&&groups[0].every(r=>!r.state))
+ const exception=exits===1&&!home&&!joint&&v.exception64==='yes'&&total<=(keys.includes('risk')?25:50)&&!two
+ const required=total>1000?4:total>500?3:exception||oneHome?1:2
  if(total&&table){
-  if(exits===1&&total<=(v.class64==='risk'?25:50)&&!v.exception64&&!two)wait(1,'39','Tek çıkış dayanağı')
+  if(home&&!joint&&exits===1&&!oneHome&&!two&&total<=500&&(!active||h<21.5))wait(1,'48/5','Tek çıkış koşulları','Yükseklik, merdiven ve mesafe koşullarını doğrulayın.')
+  else if(!home&&!joint&&exits===1&&total<=(keys.includes('risk')?25:50)&&!v.exception64&&!two)wait(1,'39','Tek çıkış dayanağı')
   else check(1,'39/1 · 39/2','Bağımsız çıkış',Number.isSafeInteger(exits)?exits:NaN,required,'',false,true)
   if(exception)wait(1,'39','Tek çıkış istisnası','Özel hüküm ve belgeyi idareyle doğrulayın.')
  }else wait(1,'39','Bağımsız çıkış')
@@ -15483,7 +15633,7 @@ function checks64(c,groups){
  }
  return result
 }
-function example64(){
+function example64(mix=false){
  const prior=sampleMode?real:{d,sel}
  startParcelExample()
  real=prior
@@ -15493,12 +15643,18 @@ function example64(){
  c.m.blocks[c.index].use='Büro'
  c.fire.buildingRules={use:'office'}
  Object.assign(c.data,{rooms64:[{kind:'11',area:'900'},{kind:'5',area:'45',known:'35'}],
-  class64:'office',place64:'normal',way64:'two',path64:'46',single64:'15',dead64:'16',exits64:'2',
+  mode65:'single',class64:'office',place64:'normal',way64:'two',path64:'46',single64:'15',dead64:'16',exits64:'2',
   stairTotal64:'200',stairMin64:'100',hallTotal64:'240',hallMin64:'120',shared64:'yes',head64:'210',
   outTotal64:'200',outMin64:'100',doorTotal64:'200',doorMin64:'100'})
+ if(mix){
+  c.m.blocks[c.index].use='Büro ve konut'
+  Object.assign(c.data,{mode65:'joint',use65_flat:'yes',div65:'yes',path64:'31',dead64:'15',inside64:'21',
+   rooms64:[{kind:'11',area:'300'},{kind:'declared',known:'12'}],access65:'yes',origin65:'yes',levels65:'one',
+   base65:'yes',lobby65:'no',only65:'no',stairMin64:'100'})
+ }
  fireFull.add(d)
  drawLand()
- requestAnimationFrame(()=>requestAnimationFrame(()=>$('calc64')?.scrollIntoView()))
+ requestAnimationFrame(()=>requestAnimationFrame(() => $(mix?'scope65':'calc64')?.scrollIntoView({block:'center'})))
 }
 
 function firePage(){
@@ -15770,9 +15926,11 @@ function auditFire(){
  // Uygulanmayan alanları sakla. Önceki değerler ve ham kontrol sonuçları korunur.
  if(c.fire.scope==='new5'){
   if(floor!==null)paint64(c)
-  show(['single64'],data.way64==='two')
-  show(['inside64'],data.class64==='flat'&&c.n+c.z>4)
-  show(['exception64'],gapNumber(data.exits64)===1)
+  const waived=residential65(c).exempt
+  show(['way64','path64','dead64'],!waived)
+  show(['single64'],!waived&&data.way64==='two')
+  show(['inside64'],scope65(data).home&&!residential65(c).exempt)
+  show(['exception64'],!scope65(data).home&&!scope65(data).joint&&gapNumber(data.exits64)===1)
   for(let i=0;i<5;i++)$('escape'+i).querySelector('.aFields').hidden=floor===null
  }else if(c.fire.scope==='existing'){
   const showOld=(key,on)=>show(['old_'+key],on)
@@ -20968,7 +21126,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21423,7 +21581,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21442,7 +21600,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.64'
+const mimVersion='1.9.65'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
