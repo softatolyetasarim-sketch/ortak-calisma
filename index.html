@@ -117,6 +117,50 @@ main.land .trail button{font-size:13px}
 #kmGarden p b{display:block;color:#1c4a43}
 #kmCity p b{color:#754914}
 #kmGarden .kmDemos button[aria-pressed=true]{color:#fff}
+#kmExterior{scroll-margin-top:105px;min-width:0;overflow-wrap:anywhere;border-top:4px solid #177563;line-height:1.5}
+#kmExterior .line,.kxNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#kmExterior .aFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 14px;margin:10px 0}
+#kmExterior .field{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+#kmExterior select,#kmExterior input{min-width:0;width:100%;scroll-margin-top:110px}
+.kxNav .field{flex:1;min-width:min(185px,100%)!important}
+.kxTabs,.kxFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.kxTabs button{height:auto;min-width:0;padding:11px 8px;border-radius:11px;color:#194c46;font-weight:700;background:#f5f8f7;border:1px solid #d5e5e1;font-size:15px;white-space:normal}
+.kxTabs button[aria-pressed=true]{background:#106456;color:white;border-color:#106456}
+.kxTabs small,.kxFacts b{display:block}
+.kxTabs small{font-weight:500;color:inherit;font-size:12px;margin-top:3px}
+.kxFacts{background:#eaf6f2;color:#144d44;padding:13px 16px;border-radius:10px}
+.kxFacts b{font-size:18px}
+#kxResult,#kxCity{font-size:14px}
+.kxRow{border-bottom:1px solid #e3ebe9;padding:9px 0;color:#46615d}
+.kxRow>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;color:#1d403a}
+.kxRow strong{color:#85621e;font-size:12px}
+.kx-ok strong{color:#0c705a}
+.kx-bad strong,.kx-bad b,.kxOther{color:#a03120}
+.kx-bad{background:#fff2eb;padding:10px;border-radius:8px}
+#kxCity{background:#fff5e3;color:#754914;border-radius:12px;padding:14px 16px;margin-top:16px}
+#kxCity h3{margin:0;color:inherit;font-size:15px}
+#kxCity p{margin:7px 0 0;font-size:13px;color:inherit}
+#kmExterior[data-tab=roof]+#kmArch .kxSlopeCopy{display:none}
+@media(max-width:600px){
+ #kmExterior{padding:13px;scroll-margin-top:116px}
+ .kxTabs,.kxFacts{gap:4px}
+ .kxTabs button{font-size:13px;padding:8px 3px}
+ .kxFacts{padding:10px}
+ .kxFacts b{font-size:15px}
+ #kmExterior .aFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #kmExterior .field,#kxResult{font-size:13px}
+ #kmExterior select,#kmExterior input{padding-inline:6px;font-size:14px}
+}
+#kmExterior .kxTabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;line-height:1.25;overflow-wrap:normal}
+#kmExterior .kxTabs small{display:block;line-height:1.25}
+#kmExterior .kxTabs button:not([aria-pressed=true]):hover{background:#e6f2ee}
+@media(max-width:480px){
+ #kmExterior .kxTabs{grid-template-columns:1fr 1fr 1.35fr}
+ #kmExterior .kxTabs button{font-size:12px;padding:8px 2px}
+ #kmExterior .kxTabs small{font-size:11px}
+ .kxNav .btn{width:100%;justify-content:center}
+ #kmExterior h2{font-size:18px}
+}
 #kmZoneRows{display:grid;gap:8px;margin:12px 0}
 #kmZone:empty{display:none}
 .kmArea.aFields{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1430,8 +1474,8 @@ body:has(#stageMenu[open]){overflow:hidden}
  .basisFacts span,.reportBasis small{font-size:8pt}
  #reviewReport[data-scope=summary] #basisDetail{display:none}
 }
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.35</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.35 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.36</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.36 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -9488,7 +9532,7 @@ function kmCard(library=false){
  return '<div class="lawPanel kmPanel">'+line('<b>'+kmDoc.title+'</b>',tag(active?'Projeye bağlı':'Yerel plan',active?'':'amber'))+
  '<small>'+kmDoc.version+' · '+(active?'Ek ön kontrol açık.':kmMissing)+' Ulusal hesaplar ayrı tutulur. Bu seçim planın tüm hükümlerini teyit etmez.</small>'+
  '<div class="kmActions">'+(!library&&!kmEligible()?'':toggle)+(d.kmScope&&!active?act('kmOff','Eski bağlantıyı kaldır'):'')+
- '<a target="_blank" rel="noopener" href="#a09-a-4-daire-karaman-ornek">4 daireli örneği aç ↗</a><a target="_blank" rel="noopener" href="#a02-karaman-ornek">Bahçe örneğini aç ↗</a></div>'+kmReader()+'</div>'
+ '<a target="_blank" rel="noopener" href="#a09-a-4-daire-karaman-ornek">4 daireli örneği aç ↗</a><a target="_blank" rel="noopener" href="#a02-karaman-ornek">Bahçe örneğini aç ↗</a><a target="_blank" rel="noopener" href="#a08-a-4-daire-karaman-cati-ornek">Çıkma, çatı ve teras örneği ↗</a></div>'+kmReader()+'</div>'
 }
 // A02–A12 aynı kenar sırasını ve aynı yerel öneriyi kullanır. Elle girişler d içinde kalır.
 function kmGardenRules(sides,p){
@@ -9660,7 +9704,7 @@ function kmZoneRows(c,sides,includeGarden=true){
   rows.push(...g.rows,...g.city)
  }
  add('Yapılaşma 11 · Net parsel','review','Çekme sınırlarını net imar parseli ve paftayla karşılaştırın.')
- add('Yapılaşma 25–27, 29–30 · Proje','review','Çıkmalar, çatı ve teras ölçülerini paftayla karşılaştırın. İdare onayına bağlı emsal ve taban istisnaları otomatik düşülmedi.')
+ add('Yapılaşma 25–27, 29–30 · Proje','review','A08’de çıkma, çatı ve teras ölçülerini inceleyin. İdare onayına bağlı emsal ve taban istisnaları otomatik düşülmedi.')
  return rows
 }
 function kmZone(c){
@@ -9751,10 +9795,374 @@ function kmArchitecture({a,n,schedule,home}){
  }
  return rows
 }
+// YH 25–30 · Blokta birden fazla çıkma, her A07 kaydında ayrı teras toplamı.
+// A02 çekme çizgisi ile A03'teki fiilî duvar konumunu birbirinin yerine kullanma.
+function kmOutsideEdges({m,index}){
+ const {geo,siteGaps}=m.c
+ const list=geo.p?parcelEdges(geo).list:[]
+ const garden=kmGardenRules(list,geo.p)
+ const site=m.ready&&!index&&m.blocks.length===1&&m.site?.measures?.regular?m.site:null
+ return list.map(({key,name},i)=>{
+  let side=d[key+'Side']
+  if(garden?.isCorner&&garden.certain&&['Arka','Komşu'].includes(side))side='Yan'
+  const axis=site?.measures.index[i]
+  return {key,name,side,gap:siteGaps[i],wall:site?.distances.find(e=>e.key===key)?.actual,
+   span:axis==null?NaN:axis<2?site.h:site.w}
+ })
+}
+const kmOkNum=v=>Number.isFinite(v)&&v>=0
+const kmMeasure=(v,suffix=' m')=>Number.isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:5})+suffix:'—'
+const kmAreaText=v=>kmMeasure(v,' m²')
+const kmProjectionList=a=>Array.isArray(a.kmProjections)&&a.kmProjections.length?a.kmProjections:[{}]
+function kmEdgeInfo(edges,x){
+ const e=edges.find(r=>r.key===x.edge)
+ if(!e&&edges.length)return {auto:true,lineAuto:true}
+ const side=e?.side||(!edges.length?x.side:'')
+ const wall=kmOkNum(e?.wall)?e.wall:gapNumber(x.wall)
+ const fallback=!edges.length&&['Ön','Arka'].includes(side)?kmGardenRules([]).faces[side==='Ön'?0:3].value:undefined
+ const gap=e?e.gap:kmOkNum(fallback)?fallback:gapNumber(x.line)
+ return {name:e?.name,side,wall,gap,auto:kmOkNum(e?.wall),lineAuto:!!e||kmOkNum(fallback),road:side==='Ön'||side==='Yol',span:e?.span}
+}
+function kmRoofFace(a,key){
+ return {...a.kmTop,...a.kmTop?.byEdge?.[key],edge:key}
+}
+function kmOuterChecks(ctx){
+ const {a,units,schedule,m,index}=ctx,edges=kmOutsideEdges(ctx),rows=[]
+ const add=(group,i,ref,name,state,message,city=false)=>rows.push({group,i,ref,name,state,message,city,
+  title:'Yapılaşma '+ref+' · '+(city?'Belediye teyidi · ':'')+(group==='out'?'Çıkma '+(i+1)+' · ':group==='unit'&&i>=0?'BB '+units[i].u.id+' · ':'')+name})
+ const check=(g,i)=>(...args)=>add(g,i,...args)
+ const flag=(v,bad)=>!v?'wait':v===bad?'bad':'ok'
+ const limit=(v,ok)=>!kmOkNum(v)?'wait':ok?'ok':'bad'
+ function railing(row,x){
+  const parapet=gapNumber(x.parapet),guard=gapNumber(x.guard)
+  row('25.6','Parapet',limit(parapet,parapet<=40),kmMeasure(parapet,' cm')+' · En çok 40 cm.')
+  if(parapet>40)row('25.6','Estetik kurul','review','40 cm üzerindeki parapeti kurula sevk etmeye idare yetkilidir.',true)
+  row('25.6','Korkuluk ve cam balkon',guard<110||x.climb==='no'?'bad':!(guard>=110&&x.climb)?'wait':'ok',
+   kmMeasure(guard,' cm')+' · Bitmiş döşemeden en az 110 cm net yükseklik ve tırmanmayı önleyen eleman gerekir.')
+ }
+ kmProjectionList(a).forEach((x,i)=>{
+  const row=check('out',i)
+  if(!x.type||x.type==='none'){
+   row('25–26','Çıkma durumu',x.type?'skip':'wait',x.type?'Bu kayıtta çıkma yok.':'Çıkma türünü seçin.')
+   return
+  }
+  if(x.type==='french'){
+   row('25.6','Fransız balkon',flag(x.climb,'no'),'Korkuluk elemanları tırmanmayı önlemelidir.')
+   return
+  }
+  const {name,side,wall,gap}=kmEdgeInfo(edges,x),p=gapNumber(x.depth)
+  const open=x.type==='open',isFront=side==='Ön',rear=side==='Arka',lateral=side==='Yan'
+  const attached=d.order==='Bitişik'&&['Yan','Komşu'].includes(side)
+  const depthOk=p>0&&kmOkNum(wall)
+  const left=depthOk?wall-p:NaN
+  const inside=Number.isFinite(left)&&kmOkNum(gap)?Math.max(0,gap-left):NaN
+  const min=isFront?3.5:rear?3:lateral&&['Ayrık','Blok','Ayrık ikili blok'].includes(d.order)?(open?2:3):NaN
+  const level=Object.hasOwn(schedule,x.level)?Number(x.level):NaN
+  const ref=isFront?'25.1':rear?'25.2':attached?'25.4':'25.3'
+  const context=[fireFloorName(Number.isFinite(level)?level:null),name,side,open?'Açık':'Kapalı'].filter(Boolean).join(' · ')
+  const info=esc(context)+' · '+kmMeasure(wall)+' − '+kmMeasure(p)+' = '+kmMeasure(left)
+  const exception=x.existing==='yes'
+  const result=state=>exception&&state!=='wait'&&!(left<0)?'review':state
+  if(exception)row('10, 25.5','Mevcut teşekkül','review','Aynı yola bakan ruhsatlı yapıların esas alınmasını doğrulatın. İlk dört hüküm karşılaştırma olarak gösterilir. Parsel sınırı aşılamaz.',true)
+  if(!x.existing)row('25.5','Teşekkül bilgisi','wait','Teşekkül esas alınıyorsa idare kararı gerekir.')
+  if(!x.parking)row('41','Otopark bilgisi','wait','Çıkma altında madde 41 kapsamında otopark olup olmadığını belirtin.')
+  if(attached){
+   if(!depthOk||left< -1e-8)row('25.4','Parsel sınırı',depthOk?'bad':'wait',info+'. Parsel sınırını aşmayın.')
+   const separation=gapNumber(x.wallGap)
+   row(ref,'Bitişik komşu',result(x.adjacent!=='yes'?'review':x.wallType&&x.wallType!=='closed'||separation<1?'bad':!(separation>=1&&x.wallType==='closed')?'wait':'ok'),
+    info+'. Bitişik sınırda duvarla kapatma ve duvarın komşudan en az 1 m uzaklığı aranır. Ölçü '+kmMeasure(separation)+'.')
+   row(ref,'Bitişiklik','review','Komşu sınırını, kapatma biçimini ve madde 25.6 ile ilişkisini idareyle netleştirin.',true)
+  }else{
+   const state=left< -1e-8?'bad':!depthOk||!side?'wait':!Number.isFinite(min)?'review':result(left+1e-8<min?'bad':'ok')
+   row(Number.isFinite(min)?ref:'25','Parsel sınırına kalan',state,info+(Number.isFinite(min)?' · En az '+kmMeasure(min)+'.'+(left+1e-8<min?' '+kmMeasure(min-left)+' eksik.':''):' · Cephe ve nizam teyidi gerekiyor.'))
+   if(side&&!Number.isFinite(min))row('25','Cephe sınıfı','review','Bu cephe ve nizam için uygulanacak bahçe hükmünü doğrulatın. Yol kenarı kendiliğinden ön cephe sayılmaz.',true)
+  }
+  if(isFront||rear)row(ref,'Çekme çizgisini aşan kısım',result(limit(inside,inside<=1.5+1e-8)),
+   kmMeasure(inside)+' · En çok 1,50 m. '+(inside>1.5+1e-8?kmMeasure(inside-1.5)+' fazla. ':'')+'Çekme çizgisi '+kmMeasure(gap)+'.')
+  if(!Number.isFinite(level))row('26','Kat','wait','A06’da tanımlı bir kat seçin.')
+  if(level<0&&!x.basement)row('26','Bodrum','wait','Eğimden açığa çıkan ve iskân edilen bodrum koşulunu belirtin.')
+  if(level===0||level<0&&x.basement==='yes'){
+   if(!open)row('26','Kapalı çıkma','bad','Zeminde ve eğimden açığa çıkan iskânlı bodrumda kapalı çıkma yapılamaz.')
+   else if(inside>1e-8){
+    const area=gapNumber(x.area),upper=gapNumber(x.upper)
+    row('26','Bahçe ve yaklaşma',lateral||x.spill==='yes'||x.upperLine==='no'?'bad':!isFront&&!rear?'review':!x.spill||!x.upperLine?'wait':'ok',
+     'Bahçe içine giren balkon yalnız ön veya arkada olabilir. Yan bahçeye taşamaz ve üst kat yaklaşma sınırını ihlal edemez.')
+    row('26','Balkon alanı',!(area>=0&&upper>=0)?'wait':!area||area>upper?'bad':'ok',kmAreaText(area)+' / normal kat '+kmAreaText(upper)+'. Yalnız yaklaşma çizgisi dışındaki alanları karşılaştırın.')
+   }else if(!Number.isFinite(inside))row('26','Balkon konumu','wait','Yaklaşma çizgisi ve çıkma derinliği bekleniyor.')
+  }
+  if(open){
+   if(!attached)row('25.6','Açık çıkmanın kapatılması',!x.wallType?'wait':x.wallType==='closed'?'bad':x.wallType==='no'?'ok':'review',
+    'Duvarla kapatılamaz. Tezgâh veya kombi için asgari duvar ve projede gösterilen sökülüp katlanabilir hafif kapama ayrıca incelenir.')
+   if(['partial','light'].includes(x.wallType))row('25.6','Kapama detayı','review','Asgari duvar ölçüsünü veya hafif kapamanın proje ve sökülebilirlik koşullarını doğrulatın.',true)
+   railing(row,x)
+  }
+  if(x.parking==='yes'){
+   const h=gapNumber(x.clear)
+   row('41','Çıkma altı otopark',limit(h,h>=2),kmMeasure(h)+' · Madde 41 kapsamındaki otoparkta en az 2 m düşey açıklık.')
+   row('41','Otopark izni','review','5 m ön bahçe, diğer alanların yetersizliği, geçirgenlik, yaya sürekliliği ve harç koşullarını teyit edin.',true)
+  }
+ })
+ const roof=check('roof',-1),r=a.kmTop||{}
+ const use=kmFold(m.blocks[index].use||'')
+ const industry=['sanayi','kucuk sanayi'].includes(use)
+ roof('27.1','Çatı katı',!r.attic?'wait':['independent','setback'].includes(r.attic)?'bad':'ok','Bağımsız çatı katı ve çekme kat yapılamaz.')
+ if(industry&&r.attic&&r.attic!=='none')roof('27.1','Sanayi alanı','review','Özel alan hükümleri 9.6 ve 10.3 uyarınca çatı katı yasağının kapsamını kontrol edin.',true)
+ const styleOk=d.order==='Ayrık'?['hip','gable','both'].includes(r.style):d.order==='Bitişik'&&r.style==='both'
+ roof('27.2','Çatı biçimi',!r.style?'wait':r.style==='vault'?'bad':styleOk?'ok':'review','Tonoz yasak. Ayrıkta kırma veya beşik, bitişikte ön ve arkaya akıntılı beşik esas alınır.')
+ if(r.style&&r.style!=='vault'&&!styleOk)roof('27.2','Biçim ve nizam','review','Proje biçiminin çatı zarfı varsayımına uygunluğunu idareyle doğrulayın.',true)
+ if(a.kmRoof==='tile'&&gapNumber(a.kmSlope)<=33&&gapNumber(a.kmRidge)>4.5)roof('27.3','Mahya istisnası','review','%33 ve altındaki kiremit çatıda 4,50 m mahya istisnasını teyit edin. %33 altındaki eğim ayrıca uyarılır.',true)
+ if(r.attic&&r.attic!=='none'){
+  const closed=gapNumber(r.closed)
+  roof('27.6','Kapalı çatı alanı',r.attic==='common'?'skip':limit(closed,closed>=40),r.attic==='common'?'Yalnız ortak alan beyanı.':'Ortak alan hariç '+kmAreaText(closed)+' · En az 40 m².')
+  if(r.attic==='annex'){
+   roof('27.4','Teras kat taşıyıcısı',flag(r.frame,'no'),'İskân edilen teras kat için betonarme karkas aranır.')
+   roof('27.4','İskân ve taşıyıcı sistem','review','Çatı örtüsü sınırını ve TBDY Bilgilendirme Eki 3-A koşullarını proje üzerinden teyit edin.',true)
+  }
+ }
+ roof('27.9','Çatıya erişim',!r.access?'wait':r.access==='none'?'bad':r.access==='ship'?'review':'ok','Ortak merdiven çatıya ulaşmalıdır.')
+ if(r.access==='ship')roof('27.9','Gemici merdiveni','review','Ortak merdivenle ulaşımın mümkün olmadığını doğrulatın.',true)
+ const sides=edges.length?edges:[{key:'manual',name:'Cephe'}]
+ sides.forEach(({key,name},i)=>{
+  const r=kmRoofFace(a,key),g=kmEdgeInfo(edges,r),span=kmOkNum(g.span)?g.span:gapNumber(r.span)
+  const face=(ref,label,state,message,city=false)=>{
+   add('roof',i,ref,label,state,message,city)
+   const item=rows.at(-1)
+   item.title+=' · '+name
+  }
+  if(!r.gable&&!r.eave){
+   face('27.7, 27.10','Cephe bilgisi','wait','Kalkan ve saçak bilgilerini girin.')
+   return
+  }
+  if(!r.gable)face('27.7','Kalkan duvar','wait','Kalkan duvar durumunu belirtin.')
+  else if(r.gable==='yes'){
+   const pull=gapNumber(r.pull)
+   face('27.7','Kalkan duvar',r.raised==='yes'||r.onSide==='yes'||g.road&&r.gutters==='no'?'bad':!r.raised||!r.onSide||!g.side||g.road&&!r.gutters?'wait':'ok',
+    'Saçak ucunda çatı yükseltilemez. Yan bahçedeki açık çıkma üzerine kalkan yapılamaz. Yol cephesinde oluklar tabliyeye oturmalı.')
+   if(g.road&&g.gap===0)face('27.7','Kalkan çekmesi',limit(pull,pull>=2),kmMeasure(pull)+' · Yoldan çekme yoksa en az 2 m.')
+   if(g.side==='Ön'&&d.order==='Ayrık')face('27.8','Ön cephe eni',!(span>0)?'wait':span>30?'bad':'ok',kmMeasure(span)+' · Ayrıkta 30 m üzerindeki ön cephede kalkan duvar yasak.')
+  }
+  const eave=gapNumber(r.eave),max=g.road&&g.gap===0?30:120
+  face('27.10','Saçak genişliği',!(eave>=0)?'wait':eave>max?'bad':!eave?'skip':!g.side||g.road&&!kmOkNum(g.gap)?'wait':'review',
+   kmMeasure(eave,' cm')+' · '+(max===30?'Çekmesiz yol cephesinde 30 cm sınırı.':'Genel üst sınır 120 cm. Çekmesiz yol cephesinde 30 cm.'))
+  if(r.gable==='yes'&&g.road&&!kmOkNum(g.gap))face('27.7','Yol çekmesi','wait','A02’de yol çekmesini tamamlayın.')
+  if(eave>0)face('27.10','Saçak izni','review','Belediyenin izni ve gerektiğinde Kent Estetik Kurulu kararı aranır. Teras olarak kullanılan saçağı açık alana ekleyin.',true)
+ })
+ if(r.attic==='annex'&&!units.some(({u})=>['roof','both'].includes(u.kmTerrace?.has)&&gapNumber(u.kmTerrace.annex)>0))roof('27.11','Eklenti bağlantısı','wait','Teras ve eklenti bölümünde bağlı bağımsız bölümü seçip alanı girin.')
+ const pending=[]
+ units.forEach(({u},i)=>{
+  const x=u.kmTerrace||{},row=check('unit',i)
+  if(!x.has){pending.push(u.id);return}
+  if(x.has==='none'){row('27.4','Teras ve eklenti','skip','Bu bölüm için alan bildirilmedi.');return}
+  if(x.has!=='ground'){
+   const open=gapNumber(x.open),annex=gapNumber(x.annex),gross=grossSource(u)
+   row('27.4','Açık çatı terası',limit(open,open<=50),kmAreaText(open)+' / 50 m² · Bu bölüme ait tüm açık çatı alanlarının toplamı.')
+   if(open>0){
+    row('27.5','Teras üstü beton',flag(x.concrete,'yes'),'Açık teras üzerine beton atılamaz.')
+    railing(row,x)
+   }
+   if(annex>0&&['none','common'].includes(r.attic))row('27.1, 27.11','Çatı beyanı','bad','Çatı katı beyanı ile eklenti alanı çelişiyor.')
+   row('27.11','Çatı eklentisi',!(annex>=0)?'wait':!annex?'skip':!(gross.area>0)||gross.conflict?'wait':annex>gross.area+1e-8?'bad':'ok',
+    kmAreaText(annex)+' / '+(gross.conflict?'Brüt alanı kontrol edin':kmAreaText(gross.area))+' · Bağlı bölümün brüt alanını aşamaz.')
+  }
+  if(x.has!=='roof'){
+   const base=gapNumber(x.base),area=gapNumber(x.balconies),free=x.single==='yes'
+   row('29','Balkon ve zemin terası',free?'skip':!(base>0&&area>=0&&x.single)?'wait':'review',free?'Müstakil konut istisna dışında.':kmAreaText(area)+' · Emsalin %20’si '+kmAreaText(base*.2)+(base>0&&area>=0?(area>base*.2+1e-8?' · Eşik aşıldı.':' · Eşik içinde.'):''))
+  }
+ })
+ if(a.countKnown!=='yes')add('unit',-1,'27.4','Bölüm listesi','wait','A07 bölüm listesini A08’de teyit edin.')
+ if(!units.length||pending.length)add('unit',-1,'27.4, 27.11','Bölüm beyanı','wait',!units.length?'A07’de bağımsız bölüm ekleyin.':'Teras durumu beklenen bölüm sayısı '+pending.length+'.')
+ add('all',-1,'29–30','Emsal ve taban alanı','review','Çatı, çıkma, balkon ve zemin terası için plan katsayıları, kullanım ve idare kararını doğrulayın. Emsal ve taban alanından otomatik düşüm yapılmadı.',true)
+ return {rows,edges}
+}
+const kmViews=new WeakMap(),kmFindingTargets=new WeakMap()
+function kmView({a,units}){
+ if(!kmViews.has(a))kmViews.set(a,{page:'roof',out:0,unit:0,roof:0})
+ const v=kmViews.get(a)
+ if(!units[v.unit])v.unit=0
+ if(!kmProjectionList(a)[v.out])v.out=0
+ return v
+}
+function kmOuterPanel(){
+ return '<section id="kmExterior" class="box aCard"><div class="line"><h2>Karaman · Dış cephe ve çatı</h2>'+tag('BMK 113 · Ön kontrol')+'</div>'+
+ '<div class="kxTabs">'+[['out','Çıkma'],['roof','Çatı'],['unit','Teras ve eklenti']].map(([k,t])=>'<button type="button" data-kxtab="'+k+'">'+t+'<small id="kxCount'+k+'"></small></button>').join('')+
+ '</div><div id="kxFields"></div><div id="kxResult" aria-live="polite"></div><div id="kxCity"></div></section>'
+}
+function kmOuterForm(ctx,edges,v){
+ const {a,units,schedule}=ctx,group=v.page,list=kmProjectionList(a)
+ const unit=units[v.unit]?.u
+ const x=group==='out'?list[v.out]:group==='roof'?kmRoofFace(a,edges[v.roof]?.key||'manual'):unit?.kmTerrace||{}
+ const yn={yes:'Evet',no:'Hayır'},fields=[]
+ const select=(attr,label,opts,value)=>'<label class="field">'+label+'<select '+attr+'>'+Object.entries(opts).map(([k,s])=>'<option value="'+esc(k)+'" '+(String(value??'')===k?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
+ const ask=(k,label,options)=>{
+  const attr='data-kmx="'+k+'"'
+  fields.push(options?select(attr,label,{'':'Seçin',...options},x[k]):'<label class="field">'+label+'<input '+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(x[k])+'"></label>')
+ }
+ const side=()=>{
+  if(edges.length)ask('edge','A02 · Parsel kenarı',Object.fromEntries(edges.map(e=>[e.key,e.name+' · '+(e.side||'Cephe bekleniyor')])))
+  else ask('side','Bahçe',{Ön:'Ön',Yan:'Yan',Arka:'Arka',Komşu:'Komşu',Yol:'Yol'})
+ }
+ const rails=()=>{
+  ask('parapet','Parapet (cm)')
+  ask('guard','Korkuluk / cam net (cm)')
+  ask('climb','Tırmanma önlendi mi?',yn)
+ }
+ const g=kmEdgeInfo(edges,x)
+ let head='',note=''
+ if(group==='out'){
+  head='<div class="kxNav">'+select('data-kxnav="out"','Blok çıkmaları',Object.fromEntries(list.map((p,i)=>[i,'Çıkma '+(i+1)+' · '+(edges.find(e=>e.key===p.edge)?.name||p.side||'Kenar seçin')])),v.out)+
+   '<button type="button" class="btn" data-kxadd>+ Çıkma ekle</button></div>'
+  ask('type','Çıkma türü',{open:'Açık balkon',closed:'Kapalı',french:'Fransız balkon',none:'Yok / kapsam dışı'})
+  if(x.type==='french'){
+   ask('climb','Tırmanma önlendi mi?',yn)
+  }else if(x.type&&x.type!=='none'){
+   side()
+   ask('level','A06 · Kat',Object.fromEntries(Object.keys(schedule).map(k=>[k,fireFloorName(+k)])))
+   ask('depth','Duvardan çıkma (m)')
+   if(!g.auto)ask('wall','Duvar – parsel (m)')
+   if(!g.lineAuto)ask('line','Çekme mesafesi (m)')
+   ask('existing','Teşekkül esas alındı mı?',yn)
+   if(+x.level<0)ask('basement','Açığa çıkan iskânlı bodrum mu?',yn)
+   const attached=d.order==='Bitişik'&&['Yan','Komşu'].includes(g.side)
+   if(attached){
+    ask('adjacent','Bitişik komşu mu?',yn)
+    ask('wallGap','Kapatma duvarı – sınır (m)')
+   }
+   if(attached||x.type==='open')ask('wallType','Kapama',{no:'Kapama yok',closed:'Duvar',partial:'Tezgâh / kombi duvarı',light:'Katlanır hafif kapama'})
+   if(x.type==='open'){
+    if(x.level==='0'||+x.level<0&&x.basement==='yes'){
+     ask('area','Çizgi dışı alan (m²)')
+     ask('upper','Normal kattaki karşılığı (m²)')
+     ask('spill','Yana taşma var mı?',yn)
+     ask('upperLine','Üst kat yaklaşması korundu mu?',yn)
+    }
+    rails()
+   }
+   ask('parking','Altında m.41 otoparkı var mı?',yn)
+   if(x.parking==='yes')ask('clear','Düşey açıklık (m)')
+   note='Derinliği duvardan dışarı doğru ölçün. '+(g.auto?'Duvar konumu A03’ten gelir.':'Bu cephede doğrulanmış duvar konumu yok. Projedeki mesafeyi girin.')
+  }
+ }else if(group==='roof'){
+  const input=archFields(a,'block')
+  fields.push(input('kmRoof','Çatı örtüsü',{tile:'Kiremit',other:'Diğer'}),input('kmSlope','Eğim (%)'),input('kmRidge','Mahya (m)'))
+  ask('style','Çatı biçimi',{hip:'Kırma',gable:'Beşik',both:'Ön ve arkaya akıntılı beşik',vault:'Tonoz',other:'Diğer'})
+  ask('attic','Çatı katı',{none:'Yok',annex:'Bağlı eklenti',common:'Yalnız ortak alan',independent:'Bağımsız kat',setback:'Çekme kat'})
+  ask('access','Çatıya erişim',{common:'Ortak merdiven',ship:'Gemici merdiveni',none:'Ulaşım yok'})
+  if(x.attic&&!['none','common'].includes(x.attic))ask('closed','Ortak alan hariç kapalı (m²)')
+  if(x.attic==='annex')ask('frame','Betonarme karkas mı?',yn)
+  if(edges.length)fields.push(select('data-kxnav="roof"','A02 · Kalkan ve saçak kenarı',Object.fromEntries(edges.map((e,i)=>[i,e.name+' · '+(e.side||'Cephe bekleniyor')])),v.roof))
+  else side()
+  if(!g.lineAuto&&g.road)ask('line','Çekme mesafesi (m)')
+  ask('eave','Saçak (cm, yoksa 0)')
+  ask('gable','Kalkan duvar var mı?',yn)
+  if(x.gable==='yes'){
+   ask('raised','Saçak ucunda çatı yükseltildi mi?',yn)
+   ask('onSide','Yandaki açık çıkma üzerinde mi?',yn)
+   if(g.road)ask('gutters','Oluklar tabliyede mi?',yn)
+   if(g.road&&g.gap===0)ask('pull','Yoldan kalkan çekmesi (m)')
+   if(g.side==='Ön'&&!kmOkNum(g.span)&&d.order==='Ayrık')ask('span','Ön cephe eni (m)')
+  }
+  note='Çatı katı bilgileri blok geneli içindir. Her kenar için kalkan ve saçak bilgilerini ayrı girin.'
+ }else{
+  if(!unit)return '<p>Önce A07’de bağımsız bölüm ekleyin.</p>'+act('stage9','A07’ye git')
+  head='<div class="kxNav">'+select('data-kxnav="unit"','A07 · Bağlı bağımsız bölüm',Object.fromEntries(units.map(({u,k},i)=>[i,fireFloorName(+k)+' · '+roomLabel(u)])),v.unit)+'</div>'
+  ask('has','İncelenen alanlar',{roof:'Çatı terası / eklenti',ground:'Balkon / zemin terası',both:'Her ikisi',none:'Yok'})
+  if(['roof','both'].includes(x.has)){
+   ask('open','Açık teras toplamı (m²)')
+   ask('annex','Çatı eklentisi (m²)')
+   if(gapNumber(x.open)>0){
+    ask('concrete','Üzerine beton atıldı mı?',yn)
+    rails()
+   }
+  }
+  if(['ground','both'].includes(x.has)){
+   ask('single','Müstakil konut mu?',yn)
+   if(x.single!=='yes'){
+    ask('base','BB emsal alanı (m²)')
+    ask('balconies','Balkon ve zemin terası (m²)')
+   }
+  }
+  note='Her bölüm için ayrı toplam girin. Olmayan alanı 0 yazın. Açık çatı alanlarına teras olarak kullanılan saçak da dahildir.'
+ }
+ return head+'<div class="aFields">'+fields.join('')+'</div><small>'+note+'</small>'
+}
+function kmOuterPaint(ctx,form=false){
+ if(!$('kmExterior')||!kmOn())return
+ const {a,units}=ctx,v=kmView(ctx),group=v.page
+ const {rows,edges}=kmOuterChecks(ctx)
+ if(!edges[v.roof])v.roof=0
+ const i=v[group]
+ const slope=kmArchitecture(ctx).find(r=>r.title.startsWith('Yapılaşma 27.3'))
+ rows.unshift({...slope,group:'roof',i:-1,name:'Eğim ve mahya',ref:'27.3'})
+ const target=$('kxFields')
+ if(form||!target.childElementCount)target.innerHTML=kmOuterForm(ctx,edges,v)
+ $('kmExterior').dataset.tab=group
+ document.querySelectorAll('[data-kxtab]').forEach(b=>{
+  const key=b.dataset.kxtab,all=rows.filter(r=>r.group===key&&!r.city)
+  const count=s=>all.filter(r=>r.state===s).length
+  b.setAttribute('aria-pressed',String(key===group))
+  $('kxCount'+key).textContent=count('bad')?count('bad')+' uyarı':count('wait')?count('wait')+' eksik':count('review')?'İnceleyin':count('ok')?'Sınırlar içinde':'Kayıt yok'
+ })
+ const current=rows.filter(r=>r.group===group&&(r.i===i||r.i===-1)&&!r.city)
+ const other=rows.filter(r=>r.group===group&&r.i>=0&&r.i!==i&&r.state==='bad')
+ const city=rows.filter(r=>r.city&&(r.group==='all'||r.group===group&&(r.i===i||r.i===-1)))
+ const data=group==='out'?kmProjectionList(a)[i]:kmRoofFace(a,edges[v.roof]?.key||'manual')
+ const e=kmEdgeInfo(edges,data),gross=units[i]?grossSource(units[i].u):null
+ const p=gapNumber(data.depth)
+ const facts=group==='out'?[['Çekme çizgisi',kmMeasure(e.gap)],[e.auto?'A03 · Duvar':'Duvar',kmMeasure(e.wall)],['Sınıra kalan',kmMeasure(p>0&&kmOkNum(e.wall)?e.wall-p:NaN)]]:
+  group==='roof'?[['A02 · Nizam',esc(d.order||'—')],['Çekme',kmMeasure(e.gap)],['Cephe eni',kmMeasure(kmOkNum(e.span)?e.span:gapNumber(data.span))]]:
+  [['Brüt alan',gross?.conflict?'Kontrol edin':kmAreaText(gross?.area)],['Açık teras sınırı','50 m²'],['A07 · Bölüm',units.length]]
+ const status={bad:'Uyarı',wait:'Bilgi eksik',ok:'Sağlandı',review:'İnceleyin',skip:'Uygulanmadı'}
+ $('kxResult').innerHTML='<div class="kxFacts">'+facts.map(([t,val])=>'<div><small>'+t+'</small><b>'+val+'</b></div>').join('')+'</div>'+
+  current.map(r=>'<div class="kxRow kx-'+r.state+'"><div><b>'+r.name+' · m.'+r.ref+'</b><strong>'+status[r.state]+'</strong></div>'+r.message+'</div>').join('')+
+  (other.length?'<p class="kxOther">Diğer kayıtlardaki uyarılar · '+other.map(r=>r.title.split(' · ').slice(1).join(' · ')).join(', ')+'</p>':'')
+ $('kxCity').innerHTML='<h3>Belediye teyidi gerekenler</h3>'+city.map(r=>'<p><b>'+r.name+' · m.'+r.ref+'</b> '+r.message+'</p>').join('')
+}
+document.addEventListener('input',event=>{
+ const el=event.target,{kmx,kxnav}=el.dataset
+ if(step!==10||(!kmx&&!kxnav)||!kmOn())return
+ const ctx=needsContext(),{a,units}=ctx,v=kmView(ctx),value=el.value
+ if(kxnav){v[kxnav]=Number(value);kmOuterPaint(ctx,true);return}
+ let obj=v.page==='out'?((a.kmProjections??=[])[v.out]??={}):v.page==='roof'?(a.kmTop??={}):(units[v.unit].u.kmTerrace??={})
+ if(v.page==='roof'&&!['style','access','attic','frame','closed'].includes(kmx)){
+  const key=kmOutsideEdges(ctx)[v.roof]?.key||'manual'
+  obj=(obj.byEdge??={})[key]??={}
+ }
+ const expand=kmx==='open'&&((gapNumber(obj.open)>0)!==(gapNumber(value)>0))
+ obj[kmx]=value
+ const refresh=el.tagName==='SELECT'||expand||kmx==='line'&&v.page==='roof'&&obj.gable==='yes'
+ kmOuterPaint(ctx,refresh)
+ if(refresh){
+  const replacement=$('kxFields').querySelector('[data-kmx="'+kmx+'"]')
+  replacement?.focus({preventScroll:true})
+  if(el.tagName==='INPUT')replacement?.setSelectionRange(el.selectionStart,el.selectionEnd)
+ }
+ saveStatus()
+})
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-kxtab],[data-kxadd]')
+ if(!b||step!==10||!kmOn())return
+ const ctx=needsContext(),v=kmView(ctx)
+ if(b.dataset.kxtab)v.page=b.dataset.kxtab
+ else{
+  const list=ctx.a.kmProjections??=[]
+  if(!list.length||list.at(-1).type)list.push({})
+  v.out=list.length-1
+  saveStatus()
+ }
+ kmOuterPaint(ctx,true)
+})
+function kmExteriorExample(ctx){
+ const {a,units}=ctx
+ Object.assign(a,{kmRoof:'tile',kmSlope:'35',kmRidge:'4,50',kmTop:{attic:'annex',style:'hip',frame:'yes',closed:'40',access:'common',byEdge:Object.fromEntries(kmOutsideEdges(ctx).map((e,i)=>[e.key,{gable:'no',eave:i?'0':'90'}]))},
+  kmProjections:[{edge:'edge0_0',type:'open',depth:'3',level:'1',existing:'no',wallType:'no',parapet:'40',guard:'110',climb:'yes',parking:'no'},
+   {edge:'edge0_2',type:'closed',depth:'1,60',level:'2',existing:'no',parking:'no'}]})
+ units.forEach(({u},i)=>u.kmTerrace=i===units.length-1?{has:'roof',open:'50',annex:'44',concrete:'no',parapet:'40',guard:'110',climb:'yes'}:{has:'none'})
+ kmViews.set(a,{page:'out',out:0,unit:units.length-1,roof:0})
+}
 function kmArchPanel(input){
- return '<section class="lawPanel kmPanel" id="kmArch"><h2>Karaman Merkez · Yapı ölçüleri</h2>'+
+ return kmOuterPanel()+'<section class="lawPanel kmPanel" id="kmArch"><h2>Karaman Merkez · Yapı ölçüleri</h2>'+
  '<small>BMK 113 · Blok ön kontrolü. Kuyu ölçülerini Asansör bölümüne girin. Konut içi merdivenler kat bilgilerinden gelir.</small>'+
- '<div class="aFields">'+input('kmRoof','Çatı örtüsü',{tile:'Kiremit',other:'Diğer'})+input('kmSlope','Çatı eğimi (%)')+input('kmRidge','Mahya yüksekliği (m)')+
+ '<div class="aFields">'+
  input('kmColumnX','Kolon eni (cm)')+input('kmColumnY','Kolon boyu (cm)')+'</div><div id="kmArchRows" class="lawDecisions" aria-live="polite"></div></section>'
 }
 function kmNeeds(ctx,f,yn){
@@ -9927,7 +10335,7 @@ function updateLaw(){
 const gapValue=k=>effective[k]??(d[k]?.trim()?val(k):null)
 
 // A02 · Paftadaki iki gösterim mevcut nizam, kat ve katsayı alanlarını kullanır.
-const planOrderCodes={Ayrık:'A',İkiz:'İ','Ayrık ikiz':'Aİ',Bitişik:'B',Blok:'BL'}
+const planOrderCodes={Ayrık:'A',İkiz:'İ','Ayrık ikiz':'Aİ','Ayrık ikili blok':'AİB',Bitişik:'B',Blok:'BL'}
 const planFieldsOnCard=['order','planFront','planSide','floors','taks','far']
 const planLabel={order:'Yapı nizamı',planFront:'Ön çekme (m)',planSide:'Yan çekme (m)',floors:'Azami kat sayısı',taks:'TAKS · Taban alanı',far:'KAKS · Emsal'}
 const planInput=k=>document.querySelector('#planCard [data-key="'+k+'"]')
@@ -9946,7 +10354,7 @@ function planDiagram(ratio=false){
   let control
   if(k==='order'){
    const options=[...zoningGroups[1][1].find(row=>row[0]===k)[2]]
-   if(kmOn()||['İkiz','Ayrık ikiz'].includes(d.order))options.push('İkiz','Ayrık ikiz')
+   if(kmOn()||['İkiz','Ayrık ikiz','Ayrık ikili blok'].includes(d.order))options.push('İkiz','Ayrık ikiz','Ayrık ikili blok')
    control='<select '+attrs+'><option value="">Seçiniz</option>'+options.map(v=>'<option'+(v===d[k]?' selected':'')+'>'+v+'</option>').join('')+'</select><b class="planCode" aria-hidden="true"></b>'
   }else{
    control='<input '+attrs+' value="'+esc(d[k])+'" placeholder="–" maxlength="90" inputmode="'+(k==='floors'?'numeric':'decimal')+'">'
@@ -11315,6 +11723,7 @@ function copyContour(){
   selected.forEach(box=>rows[+box.value].u.contour={...bb.contour})
   dialog.close()
   showContour(bb)
+  if(kmOn())kmOuterPaint(needsContext())
   $('contourInfo').textContent=selected.length+' daireye ölçüler kopyalandı.'
   saveStatus()
  }
@@ -11372,7 +11781,12 @@ function auditArch(collect){
  const a={...ctx.design,scope:ctx.scope}
  const confirmed=d.planState==='Aykırı hüküm bulunmadığı teyit edildi'
  const supported=generalPlanApplies()&&a.scope!=='review'
- if(!collect&&kmOn())$('kmArchRows').innerHTML=lawRows(kmArchitecture(needsContext()))
+ if(!collect&&kmOn()){
+  const data=needsContext(),rows=kmArchitecture(data)
+  $('kmArchRows').innerHTML=lawRows(rows)
+  $('kmArchRows').children[rows.findIndex(r=>r.title.startsWith('Yapılaşma 27.3'))]?.classList.add('kxSlopeCopy')
+  kmOuterPaint(data)
+ }
  if(!collect)$('aBasis').innerHTML=!supported?alert('A02 mevzuatı veya özel yapı koşulları için ayrı inceleme gerekiyor. Genel hükümler uygulanmadı.'):!confirmed?alert('Plan notu teyit edilmedi. Sonuçlar ön hesaptır.'):''
  const num=v=>{const x=gapNumber(v);return x>0?x:NaN}
  const finite=Number.isFinite
@@ -11555,6 +11969,7 @@ document.addEventListener('input',event=>{
   geometry[contour]=event.target.value
   $('contourInfo').textContent=''
   showContour(bb)
+  if(kmOn())kmOuterPaint(needsContext())
   return
  }
  if(!arch&&!archnav)return
@@ -11592,7 +12007,7 @@ function needsContext(){
  return {all,...all[index],m,index}
 }
 // Dört daire yalnız ayrı örnekte oluşturulur. Açık projeye ve tek daireli örneğe yazılmaz.
-const fourHomeRoutes=/^#a0([3-9])-a-4-daire(-brut|-vaziyet|-erisim|-karaman)?-ornek$/
+const fourHomeRoutes=/^#a0([3-9])-a-4-daire(-brut|-vaziyet|-erisim|-karaman|-karaman-cati)?-ornek$/
 const fourHomeBlocks=new WeakMap()
 function fourHomeGeometry(){
  return fourHomeActive()&&fourHomeBlocks.get(d.building.variants[0].blocks[0])
@@ -11607,7 +12022,8 @@ function openFourHomes(route){
  if(project)real=project
  openArchitecture('#a08-a-kot-daire-ornek')
  const {store,bb,design,m}=archContext()
- const [,stage,geometry]=fourHomeRoutes.exec(route)
+ const [,stage,variant]=fourHomeRoutes.exec(route)
+ const roofExample=variant==='-karaman-cati',geometry=roofExample?'-karaman':variant
  if(geometry)bb.contour={width:'6',depth:'7,5',extra:'0',cut:'1'}
  for(let floor=1;floor<=3;floor++){
   const copy=structuredClone(bb)
@@ -11627,8 +12043,10 @@ function openFourHomes(route){
   d.kmScope=kmScope()
  }
  if(['-vaziyet','-erisim','-karaman'].includes(geometry))setExamplePosition(true,geometry!=='-vaziyet')
+ if(roofExample)kmExteriorExample(needsContext())
  step=Number(stage)+2
  drawLand()
+ if(roofExample&&step===10)requestAnimationFrame(()=>$('kmExterior')?.scrollIntoView({block:'start'}))
 }
 // A08'den gelen tek blok örneğini yenileyince iki bloklu #a09 ile değiştirme.
 const needSampleRoutes=/^#a09-[abc](?:-kot)?(?:-daire)?(?:-ornek)?$/
@@ -11899,6 +12317,7 @@ function setExamplePosition(left,accessible=false){
  else for(const k of siteKeys)delete d[k]
 }
 function fourHomeHash(stage){
+ if(+stage===8&&kmOn()&&fourHomeActive()&&d.building.variants[0].blocks[0].architecture?.kmProjections)return '#a08-a-4-daire-karaman-cati-ornek'
  const geometry=fourHomeGeometry()?(gapNumber(d.siteX)===3?'-erisim':gapNumber(d.siteX)===3.5?'-vaziyet':'-brut'):''
  return '#a0'+stage+'-a-4-daire'+(kmOn()&&geometry==='-erisim'?'-karaman':geometry)+'-ornek'
 }
@@ -13882,7 +14301,13 @@ function collectReview(pairs,cross=crossMode,summary){
     if(kmOn()){
      const sub=kmLevel(block.elevation)
      levels(sub.state,'Karaman · '+sub.title,sub.message)
-     for(const r of kmArchitecture(needsContext()))source(8,id)(r.state,'Karaman · '+r.title,r.message)
+     const kmCtx=needsContext()
+     for(const r of [...kmArchitecture(kmCtx),...kmOuterChecks(kmCtx).rows]){
+      const bb=r.group==='unit'?kmCtx.units[r.i]:null
+      const level=r.group==='out'?kmProjectionList(kmCtx.a)[r.i]?.level:null
+      source(8,id,bb?+bb.k:Object.hasOwn(kmCtx.schedule,level)?+level:null,bb?.u.id??null)(r.state,'Karaman · '+r.title,r.message)
+      if(r.group||r.title.startsWith('Yapılaşma 27.3'))kmFindingTargets.set(items.at(-1),{page:r.group==='out'||r.group==='unit'?r.group:'roof',i:r.i})
+     }
     }
     const checks=auditNeeds((key,s,name,detail)=>{
      if(key==='karaman')needs(s,name,detail)
@@ -13951,7 +14376,14 @@ function openFinding(r){
  }
  if(r.article)permitArticle=r.article
  step=r.stage===11?(r.article?13:4):r.stage+2
+ const target=step===10&&kmOn()&&kmFindingTargets.get(r)
+ if(target){
+  const view=kmView(needsContext())
+  view.page=target.page
+  if(target.i>=0)view[target.page]=target.i
+ }
  drawLand()
+ if(target)$('kmExterior')?.scrollIntoView({block:'start'})
  if(step===12&&group!==undefined&&$('escape'+group))$('escape'+group).scrollIntoView({block:'start'})
 }
 // A11.3 · Kaynak bilgisi puanlamadan sonra oluşturulur. Proje alanları URL olamaz.
@@ -16132,7 +16564,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.35'
+const mimVersion='1.9.36'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
