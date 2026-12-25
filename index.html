@@ -1522,8 +1522,41 @@ body:has(#stageMenu[open]){overflow:hidden}
 #overview .overviewLinks{flex-wrap:wrap}
 #overview .tabs{position:relative}
 #overview .stat small{line-height:1.5}
-.overviewArt{position:relative}
-.overviewArt>span{position:absolute;bottom:8px;left:10px;color:#ecfffc;background:#123a3ee6;font-size:11px;padding:3px 7px;border-radius:5px}
+ygds-model{display:block;margin:12px 0;min-width:0;container:viewer / inline-size}
+.sceneFold{margin:16px 0;background:white;border:1px solid var(--line);padding:12px 16px;border-radius:14px}
+.sceneFold>summary,.sceneInfo>summary{display:flex;align-items:center;gap:8px;color:var(--sea);font-weight:700;cursor:pointer}
+.sceneFold>summary svg:last-child,.sceneInfo>summary svg{margin-left:auto;width:16px}
+.sceneFold[open]>summary svg:last-child,.sceneInfo[open]>summary svg{transform:rotate(180deg)}
+.sceneStage,.sceneBlank{position:relative;border-radius:12px;overflow:hidden;background:#113e44;color:white}
+.sceneBlank{display:grid;text-align:center;justify-items:center;gap:10px;padding:40px 20px;font-size:13px;color:#c4e7e0}
+.sceneBlank strong{font-size:16px;color:white}
+.sceneStage canvas{display:block;width:100%;height:clamp(280px,66cqi,460px);touch-action:none;cursor:grab;outline-offset:-4px}
+.sceneStage canvas:active{cursor:grabbing}
+.scenePanel .sceneTools,.sceneBadge,.scenePanel [data-camera=expand]{position:absolute;display:flex;align-items:center;background:#082e35e8;color:#e3f6f3;border:1px solid #a6e0d433;border-radius:10px}
+.sceneBadge{left:10px;top:10px;font-size:12px;gap:6px;padding:6px 9px;pointer-events:none}
+.sceneBadge svg{width:16px;height:16px}
+.sceneTools{bottom:9px;left:50%;transform:translateX(-50%)}
+.scenePanel button[data-camera]{border-radius:9px;font-size:21px;font-weight:500;color:#ecfffe;min-width:0;min-height:0;width:36px;height:36px;justify-content:center;padding:0}
+.scenePanel .sceneTools svg,.scenePanel [data-camera=expand] svg{width:18px;height:18px}
+.scenePanel [data-camera=expand]{right:10px;top:10px}
+.scenePanel .sceneTools button:hover,.scenePanel [data-camera=expand]:hover{background:#246860}
+.sceneKey{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;padding:10px 0;color:#48646b;font-size:12px}
+.sceneKey span{display:flex;align-items:center;gap:6px}
+.sceneKey span:before{content:'';width:17px;border-top:2px solid #487f72}
+.sceneKey .insetKey:before{border-top:2px dashed #779129}
+.sceneKey .belowKey:before{border-top:6px solid #b5794c}
+.sceneNote{color:#825318;background:#fff6e7;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:8px}
+.sceneInfo{border-block:1px solid var(--line);font-size:13px}
+.sceneInfo summary{padding:9px 1px;cursor:pointer;font-weight:700}
+.sceneInfo details{overflow:auto}
+.sceneInfo table{min-width:100%;width:auto;white-space:nowrap;font-size:12px}
+.sceneInfo td,.sceneInfo th{padding:7px}
+.sceneInfo p{font-size:12px;margin:6px 0 12px}
+.sceneDialog{width:min(96vw,1320px);max-height:96dvh;padding:14px;overscroll-behavior:contain}
+.sceneDialog .sceneStage canvas{height:min(120vw,calc(90dvh - 104px));min-height:245px}
+body:has(.sceneDialog[open]){overflow:hidden}
+@container viewer (max-width:235px){.scenePanel .sceneTools button[data-camera]{width:30px}}
+@media print{.sceneTools,.sceneBadge,.scenePanel button[data-camera],.sceneFold{display:none!important}}
 @media(min-width:1201px) and (max-width:1350px){
  .stageShell{grid-template-columns:202px minmax(0,1fr)}
  .stageShell aside{padding-inline:7px}
@@ -1607,8 +1640,8 @@ body:has(#stageMenu[open]){overflow:hidden}
  body:has(#dlg[open] .projectNav){overflow:hidden}
 }
 @media print{.projectShell{display:block}.projectBody{width:100%}}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.41</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.41 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.42</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.42 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -13922,7 +13955,7 @@ function levelPage(){
  const methodOpen=!e.method||road&&(['roadA','roadB'].some(missing)||!e.roadOK&&!levelSamples.has(e))||natural&&['corner1','corner2','corner3','corner4','road','front'].some(missing)
  const fields=html=>'<div class="zFields">'+html+'</div>'
  return '<div class="cap">A06 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Kat ve Kotlar</h1>',tag('Ön kontrol','amber'))+
- levelSource(ctx)+
+ levelSource(ctx)+sceneDisclosure()+
  (sampleMode&&m.blocks.length===1?'<div class="levelDemo" id="levelDemo" hidden></div>':'')+
  (d.law3194?'<section class="lawPanel aCard" id="front3194">'+line('<h2>Ön bahçe · '+b.id+'</h2>',act('return3194','A09 · Kanun özeti','link','','arrow-right'))+
  statuteNote('Madde 35','Ön cephe ile yol arasındaki kazıyı ve önceden oluşmuş bahçeyi ayrı değerlendirin.')+
@@ -14003,6 +14036,7 @@ function levelCalculations(ctx,{floors,top,datum,ground,target,sub,height}){
 }
 function auditLevels(rebuild,collect){
  const ctx=levelData(),{m,e,n,z}=ctx
+ if(!collect)refreshParcelScene(m)
  if(rebuild)zRows(ctx)
  if(!collect&&kmOn())$('kmLevel').innerHTML=lawRows([...kmFloorRules(ctx),kmLevel(e)])
  if(!collect&&d.law3194){
@@ -14195,7 +14229,7 @@ function buildingPage(){
  }).join('')
  return '<div class="cap">A05 &nbsp; / &nbsp; '+esc(d.title)+'</div>'+line('<h1>Bina ve Bloklar</h1>',tag('Ön kontrol','amber'))+
  '<div class="altTools"><b>A04 · Seçili alternatif · '+'ABC'[m.i]+'</b>'+act('addBlock','+ Blok ekle','btn')+'</div>'+
- '<div class="blockGrid"><div>'+fields+'</div><section class="box" id="audit" aria-live="polite"></section></div>'+
+ sceneDisclosure()+'<div class="blockGrid"><div>'+fields+'</div><section class="box" id="audit" aria-live="polite"></section></div>'+
  pairPanel(m)+'<small id="notice" role="status"></small>'
 }
 function distanceChecks(site){
@@ -14214,7 +14248,7 @@ function distanceChecks(site){
 }
 function auditBlocks(collect){
  const model=buildingModel(),{blocks,c,site,warn,ready,base,total}=model,multi=blocks.length>1
- if(!collect)auditPairs(model)
+ if(!collect){auditPairs(model);refreshParcelScene(model)}
  const issue=s=>'<div class="siteWarn">'+s+'</div>'
  const measure=(label,v,limit,formula)=>{
   const known=Number.isFinite(v)&&Number.isFinite(limit)
@@ -15974,7 +16008,8 @@ document.addEventListener('click',checkWork,true)
 // Genel Bakış uses the same project, stage ids and A11 checks as the editor.
 // Keep navigation outside the saved model, including the version hand-off.
 let overviewTab=-1
-const overviewHash=()=>['#genel-bakis','#genel-bakis-ornek'].includes(location.hash)
+const blockExamples=new WeakSet()
+const overviewHash=()=>['#genel-bakis','#genel-bakis-ornek','#genel-bakis-blok-ornek'].includes(location.hash)
 const projectName=()=>d.title.trim()||'Yeni proje'
 const projectAction=(id,text,cls='link',icon='',end='')=>'<button type="button" class="'+cls+'" data-project-nav="'+id+'">'+I(icon)+text+I(end)+'</button>'
 function projectNav(overview){
@@ -16011,6 +16046,308 @@ function projectFrame(content,overview=false){
   '<div class="shell projectShell'+(overview?'':' stageShell')+'"><aside class="noprint"><div><span class="cap">Proje menüsü</span>'+projectNav(overview)+'</div></aside>'+
   '<div class="projectBody">'+content+'</div></div>'
 }
+// Genel Bakış, A05 ve A06 aynı ölçüleri okur. Kamera ve çizim verileri proje kaydına yazılmaz.
+function sceneDisclosure(){
+ return '<details class="sceneFold"><summary>'+I('box')+'3B bina ve parsel'+I('chevron-down')+'</summary><ygds-model></ygds-model></details>'
+}
+function refreshParcelScene(model,c=model?.c){
+ const host=document.querySelector('#content ygds-model')
+ if(host)host.update(parcelScene(model,c))
+}
+function parcelScene(model,c){
+ const p=c?.geo.p
+ if(!p)return null
+ // A02 halkaları ilk köşeye, A05 konumları çevreleyen kutunun sol altına görelidir.
+ const parcel=p.map(([x,y])=>[x-p[0][0],y-p[0][1]])
+ const [ox,oy]=siteBounds(parcel),valid=Number.isFinite
+ const edges=parcelEdges(c.geo).list.map(({name},i)=>{
+  const [x,y]=parcel[i],[u,v]=parcel[(i+1)%p.length]
+  return {name,length:Math.hypot(x-u,y-v),gap:c.siteGaps[i]}
+ })
+ const notes=[]
+ if(!model)notes.push('Bina için A04’te bir alternatif seçin.')
+ if(!c.rings.length)notes.push(c.envelope===0?'Çekmelerden sonra alan kalmıyor.':'Çekme sınırı için A02’yi tamamlayın.')
+ if(model?.site?.bad)notes.push('A03 yerleşim uyarılarını kontrol edin.')
+ const blocks=(model?.blocks||[]).map((b,j)=>{
+  const {n,z}=blockCounts(model,j),e=b.elevation||{},ground=zVal(e.ground),datum=zVal(e.datum)
+  const {floors,top}=floorSchedule({n,z,e})
+  const id=b.id
+  let r=(j||model.ready||model.site?.active)?gapRect(b,model.site):null
+  // Eksik imar hesabı otomatik ölçü üretmez. Açıkça girilmiş yerleşimi yine de göster.
+  if(!j&&!r){
+   const source=model.i?d.comparisons?.[model.i]:d
+   const [w,h,x,y]=siteKeys.map(k=>gapNumber(source?.[k]))
+   if(w>0&&h>0&&[x,y,x+w,y+h].every(valid))r=[x,y,w,h]
+  }
+  if(!j&&r&&!model.ready)notes.push('A03–A04 hesabı tamamlanmadı. Yerleşim ölçülerini kontrol edin.')
+  const rect=r&&r.every(valid)&&valid(r[0]+r[2])&&valid(r[1]+r[3])?[ox+r[0],oy+r[1],r[2],r[3]]:null
+  if(!rect)notes.push(id+' · '+(j?'A05’te blok konumunu ve ölçülerini girin.':'A03–A04 yerleşimi eksik.'))
+  else if(j&&valid(b.footprint)&&Math.abs(rect[2]*rect[3]-b.footprint)>.005)notes.push(id+' · A05 alanı ile en × derinlik farklı. Çizim ölçüleri esas alır.')
+  const levels=Object.entries(floors).map(([key,f])=>({i:Number(key),low:f.low,high:f.high,h:f.h})).sort((a,b)=>a.i-b.i)
+  const built=levels.filter(l=>valid(l.low)&&valid(l.high)&&l.high>l.low)
+  if(!n||built.length!==levels.length||!valid(ground))notes.push(id+' · A06 kat sayısı, zemin kotu veya kat yüksekliği eksik. Yalnız ölçüsü bilinen kısımlar çizildi.')
+  if(z===null)notes.push(id+' · A06 bodrum sayısı belirsiz.')
+  if(!valid(datum))notes.push(id+' · A06 referans kotu eksik.')
+  if(n&&valid(top)&&valid(zVal(e.roof))&&Math.abs(top-zVal(e.roof))>.005)notes.push(id+' · Saçak beyanı farklı. Model kat kotlarını kullanır.')
+  return {id,name:b.name,rect,datum,ground,top:n?top:NaN,levels,built,n,z}
+ })
+ const datums=blocks.map(b=>b.datum).filter(valid),grounds=blocks.map(b=>b.ground).filter(valid)
+ // Sadece gösterim orijini. Kotlar birbirlerine göre değişmez.
+ const origin=datums.length?Math.min(...datums):grounds.length?Math.min(...grounds):0
+ return {parcel,edges,rings:c.rings,area:c.geo.area,blocks,origin,notes,alt:model?'ABC'[model.i]:''}
+}
+function sceneReadout(s){
+ const rows=s.blocks.map(b=>{
+  const dims=b.rect?fmt(b.rect[2])+' × '+fmt(b.rect[3])+' m':'Konum bekleniyor'
+  const info=[b.id,b.name].filter(Boolean).join(' · ')
+  const height=Number.isFinite(b.datum)&&Number.isFinite(b.top)?' · H '+zFmt(b.top-b.datum):''
+  const table=b.levels.map(l=>'<tr><td>'+fireFloorName(l.i)+'</td><td>'+zFmt(l.low)+'</td><td>'+zFmt(l.high)+'</td><td>'+gapMetric(l.h)+'</td></tr>').join('')
+  return '<details><summary>'+esc(info)+' · '+dims+height+'</summary><p>Referans '+zFmt(b.datum)+' · Zemin '+zFmt(b.ground)+'</p>'+
+   (table?'<table><thead><tr><th>Kat</th><th>Alt kot</th><th>Üst kot</th><th>Yükseklik</th></tr></thead><tbody>'+table+'</tbody></table>':'')+'</details>'
+ }).join('')
+ return '<details class="sceneInfo"><summary>Ölçüler ve kotlar '+I('chevron-down')+'</summary>'+rows+
+  '<details><summary>Parsel · '+unit(s.area)+' · '+s.edges.length+' kenar</summary><table><thead><tr><th>Kenar</th><th>Uzunluk</th><th>Çekme</th></tr></thead><tbody>'+
+  s.edges.map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+gapMetric(v.length)+'</td><td>'+gapMetric(v.gap)+'</td></tr>').join('')+
+  '</tbody></table></details><p>Sürükleyerek döndürün. Yakınlaştırınca iki parmakla veya Shift tuşunu basılı tutarak kaydırın.</p><p>A01 parseli ve A02 çekme sınırı, A04 seçimi, A05 blokları ve A06 kat kotları kullanılır. Parsel düzlemi '+
+  (s.blocks.some(b=>Number.isFinite(b.datum))?'en düşük referans kotunda':'referans kotu girilmediği için şematik')+
+  ' gösterilir. Katlar blok oturumuyla çizilir. Renk ve yüzey çizgileri temsilidir. Görsel hesaplara girmez.</p></details>'
+}
+// Paralel izdüşüm. Parsel, blok ve kotlarda aynı metre ölçeği kullanılır.
+function drawParcelScene(canvas,scene,cam){
+ const W=canvas.clientWidth,H=canvas.clientHeight
+ if(!W||!H)return
+ const ratio=Math.min(devicePixelRatio||1,2.5),ctx=canvas.getContext('2d')
+ canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)
+ ctx.scale(ratio,ratio)
+ const {parcel,rings,origin}=scene,blocks=scene.blocks.filter(b=>b.rect)
+ const a=cam.yaw*Math.PI/180,t=cam.tilt*Math.PI/180
+ const C=Math.cos(a),S=Math.sin(a),V=Math.sin(t),U=Math.cos(t)
+ const raw=([x,y],z=0)=>[x*C-y*S,-(x*S+y*C)*V-z*U]
+ const box=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+ const limits=parcel.map(q=>raw(q))
+ for(const b of blocks){
+  const first=b.built[0],last=b.built.at(-1)
+  for(const q of box(b.rect))limits.push(raw(q),raw(q,first?first.low-origin:0),raw(q,last?last.high-origin:0))
+ }
+ const [L,B,R,T]=siteBounds(limits)
+ const scale=Math.min(Math.max(1,W-38)/Math.max(.001,R-L),Math.max(1,H-100)/Math.max(.001,T-B))*cam.zoom
+ if(!(scale>0&&Number.isFinite(scale)))return
+ const project=(q,z=0)=>{
+  const [x,y]=raw(q,z)
+  return [W/2+cam.dx*W+(x-(L+R)/2)*scale,H/2-9+cam.dy*H+(y-(B+T)/2)*scale]
+ }
+ function trace(points,close=true){
+  ctx.beginPath()
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
+  if(close)ctx.closePath()
+ }
+ function poly(points,fill,stroke,width=1){
+  trace(points)
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+ }
+ function line(p,q,color,width=1){
+  trace([p,q],false);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ function tagAt(text,x,y,ink='#eafff5'){
+  ctx.font='600 '+(W<360?10:12)+'px system-ui'
+  const w=ctx.measureText(text).width+12
+  if(x<w/2||x>W-w/2||y<10||y>H-10||y>H-55&&Math.abs(x-W/2)<124+w/2)return
+  ctx.fillStyle='#082c32e3';ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,20,5);ctx.fill()
+  ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y)
+ }
+ ctx.lineJoin='round'
+ const bg=ctx.createRadialGradient(W*.54,H*.38,0,W*.5,H*.45,Math.max(W,H)*.74)
+ bg.addColorStop(0,'#245b5b');bg.addColorStop(1,'#0b313a')
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H)
+ const [xmin,ymin,xmax,ymax]=siteBounds(parcel)
+ const centre=[(xmin+xmax)/2,(ymin+ymax)/2]
+ const tick=2**Math.ceil(Math.log2(16/scale))
+ const extent=Math.min(80,Math.ceil(Math.hypot(W,H)/(V*tick*scale)))
+ for(let i=-extent;i<=extent;i++){
+  const [x,y]=centre,r=extent*tick,v=i*tick,color=i%5?'#92d7d61c':'#92d7d632'
+  line(project([x-r,y+v]),project([x+r,y+v]),color,.7)
+  line(project([x+v,y-r]),project([x+v,y+r]),color,.7)
+ }
+ const ground=parcel.map(q=>project(q))
+ poly(ground.map(([x,y])=>[x,y+5]),'#092b30','#3b7473')
+ poly(ground,'#487f72cc','#d4f4e9',1.4)
+ ctx.save();trace(ground);ctx.clip()
+ for(const b of blocks){
+  const h=b.built.length?Math.max(0,b.built.at(-1).high-origin):0
+  const [x,y,w,d]=b.rect,dx=.42*h,dy=.22*h
+  poly([[x,y],[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+d+dy],[x+dx,y+d+dy],[x,y+d]].map(p=>project(p)),'#06283070')
+ }
+ ctx.restore()
+ ctx.setLineDash([5,4])
+ for(const ring of rings)poly(ring.map(q=>project(q)),null,'#d5ee85',1.4)
+ ctx.setLineDash([])
+ // Arkadaki blok önce çizilir. Ayrık eksenlerden biri örtüşüyorsa diğeri derinliği belirler.
+ function depth([x,y,w,h]){return (x+w/2)*S+(y+h/2)*C}
+ blocks.sort((a,b)=>{
+  const [x,y,w,h]=a.rect,[u,v,r,s]=b.rect
+  if(x+w<=u||u+r<=x)return Math.sign(S)*(u-x)
+  if(y+h<=v||v+s<=y)return Math.sign(C)*(v-y)
+  return depth(b.rect)-depth(a.rect)
+ })
+ const labels=[]
+ for(const b of blocks){
+  const base=box(b.rect),top=b.built.length?b.built.at(-1).high-origin:0
+  const face=(i,low,high,basement,plinth=false)=>{
+   const p=base[i],q=base[(i+1)%4],span=Math.hypot(q[0]-p[0],q[1]-p[1])
+   const at=(u,h)=>project([p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],h)
+   const fill=(u,v,l,h,color)=>poly([at(u,l),at(v,l),at(v,h),at(u,h)],color)
+   const bright=i%2===0
+   const wall=basement?'#805c47':plinth?'#8da9a3':bright?'#619f9c':'#306c72'
+   const slab=basement?'#edb47f':bright?'#f0f3df':'#92b7b4'
+   const height=high-low
+   fill(0,1,low,high,wall)
+   if(plinth||height*scale*U<3)return
+   const band=Math.min(.21,height*.1)
+   fill(0,1,low,low+band,slab)
+   fill(0,1,high-band,high,slab)
+   fill(0,1,high-band*2,high-band,'#062e384f')
+   const count=Math.min(28,Math.max(1,Math.round(span/2)))
+   for(let k=0;k<count;k++){
+    const l=k/count,r=(k+1)/count
+    fill(l,r,low+band,high-band,k%2?'#092e3952':'#12334131')
+    fill(l,l+.08/count,low+band,high-band,'#02293159')
+    fill(l+.08/count,l+.17/count,low+band,high-band,'#b2dcd528')
+    line(at(l,low+band),at(l,high-band),'#e6fff698',.85)
+   }
+   if(!basement&&count>=5){
+    const u=2/count
+    fill(u,u+1/count,low,high,bright?'#da9a63':'#b47750')
+    for(let k=0;k<5;k++)line(at(u+k/(5*count),low),at(u+k/(5*count),high),'#79432c70',.8)
+   }
+   line(at(0,high),at(1,high),'#f2fff4',.7)
+  }
+  const visible=[C>0?0:2,S>0?3:1]
+  const start=b.built[0]?.low-origin
+  if(start>Math.max(0,b.datum-origin))
+   for(const i of visible)face(i,Math.max(0,b.datum-origin),start,false,true)
+  for(const level of b.built)for(const i of visible)face(i,level.low-origin,level.high-origin,level.i<0)
+  if(b.built.some(l=>l.i<0)&&Number.isFinite(b.datum)){
+   ctx.setLineDash([4,3])
+   for(const i of visible)line(project(base[i],b.datum-origin),project(base[(i+1)%4],b.datum-origin),'#f5ffd0',1.5)
+   ctx.setLineDash([])
+  }
+  const crown=base.map(q=>project(q,top))
+  poly(crown,b.built.length?'#ebf1df':'#668c8a','#f2fff1',1.2)
+  const [x,y,w,d]=b.rect
+  const centre=project([x+w/2,y+d/2],top)
+  if(b.built.length)poly(crown.map(([x,y])=>[x*.91+centre[0]*.09,y*.88+centre[1]*.12]),'#afcac1','#7caaa5',.8)
+  labels.push([b.id,...centre])
+ }
+ if(parcel.length<=8){
+   const sign=Math.sign(signedSiteArea(parcel))
+   ground.forEach(([x,y],i)=>{
+    const [u,v]=ground[(i+1)%ground.length],len=Math.hypot(u-x,v-y)
+    if(len<65)return
+    const dx=(y-v)/len*sign,dy=(u-x)/len*sign
+    if(dy<0&&cam.tilt<80)return
+    tagAt(gapMetric(scene.edges[i].length),(x+u)/2+dx*14,(y+v)/2+dy*14)
+   })
+ }
+ labels.forEach(args=>tagAt(...args))
+}
+class ParcelViewer extends HTMLElement{
+ connectedCallback(){
+  this.cam={yaw:31,tilt:29,zoom:1,dx:0,dy:0}
+  this.observer=new ResizeObserver(()=>this.paint())
+ }
+ disconnectedCallback(){
+  this.observer.disconnect()
+  cancelAnimationFrame(this.frame)
+ }
+ paint(){
+  cancelAnimationFrame(this.frame)
+  if(this.scene&&this.canvas&&this.isConnected)this.frame=requestAnimationFrame(()=>drawParcelScene(this.canvas,this.scene,this.cam))
+ }
+ update(s){
+  this.scene=s
+  if(!s){
+   this.observer.disconnect()
+   this.canvas=null
+   this.innerHTML='<div class="sceneBlank">'+I('map')+'<strong>Parsel ölçüleri bekleniyor</strong>A01’de kenar ölçülerini veya köşe koordinatlarını tamamlayın.</div>'
+   return
+  }
+  if(!this.canvas)this.mount()
+  const root=this.querySelector('.scenePanel')
+  root.querySelector('.sceneName').textContent=s.alt?'Alternatif '+s.alt:'Parsel'
+  root.querySelector('.sceneKey').innerHTML='<span>Parsel</span>'+(s.rings.length?'<span class="insetKey">Çekme sınırı</span>':'')+
+   (s.blocks.some(b=>b.built.some(l=>l.i<0))?'<span class="belowKey">Bodrum</span>':'')
+  const readout=root.querySelector('.sceneData')
+  const opened=[...readout.querySelectorAll('details')].map(el=>el.open)
+  readout.innerHTML=(s.notes.length?'<div class="sceneNote">'+s.notes.map(esc).join('<br>')+'</div>':'')+sceneReadout(s)
+  readout.querySelectorAll('details').forEach((el,i)=>el.open=!!opened[i])
+  this.paint()
+ }
+ mount(){
+  const button=(action,name,content)=>'<button type="button" data-camera="'+action+'" aria-label="'+name+'" title="'+name+'">'+content+'</button>'
+  this.innerHTML='<div class="scenePanel"><div class="sceneStage"><canvas tabindex="0" role="img" aria-label="3B bina ve parsel. Sürükleyin veya yön tuşlarıyla döndürün. Artı ve eksi ile yakınlaştırın."></canvas>'+
+   '<div class="sceneBadge">'+I('box')+'<b class="sceneName"></b></div>'+button('expand','Büyük görünüm',I('scan'))+
+   '<div class="sceneTools">'+button('left','Sola döndür','↶')+button('right','Sağa döndür','↷')+button('out','Uzaklaştır','−')+button('in','Yakınlaştır','+')+button('fit','Başlangıç görünümü',I('focus'))+button('plan','Üstten görünüm',I('map'))+
+   '</div></div><div class="sceneKey"></div><div class="sceneData"></div></div><dialog class="sceneDialog" aria-label="3B bina ve parsel"></dialog>'
+  const panel=this.querySelector('.scenePanel'),dialog=this.querySelector('dialog'),expand=panel.querySelector('[data-camera=expand]')
+  const canvas=this.canvas=panel.querySelector('canvas'),cam=this.cam,points=new Map()
+  const change=(dx=0,dy=0,factor=1)=>{
+   cam.yaw=(cam.yaw+dx+360)%360
+   cam.tilt=Math.min(90,Math.max(7,cam.tilt+dy))
+   cam.zoom=Math.min(5,Math.max(.4,cam.zoom*factor))
+   const limit=Math.max(0,(cam.zoom-1)/2)
+   for(const k of ['dx','dy'])cam[k]=Math.max(-limit,Math.min(limit,cam[k]))
+   this.paint()
+  }
+  function resizeButton(open){
+   expand.title=expand.ariaLabel=open?'Kapat':'Büyük görünüm'
+   expand.innerHTML=I(open?'x':'scan')
+  }
+  dialog.onclose=()=>{this.prepend(panel);resizeButton(false);expand.focus({preventScroll:true});this.paint()}
+  const actions={left:()=>change(-20),right:()=>change(20),in:()=>change(0,0,1.2),out:()=>change(0,0,1/1.2),
+   fit:()=>{Object.assign(cam,{yaw:31,tilt:29,zoom:1,dx:0,dy:0});this.paint()},
+   plan:()=>{if(cam.tilt===90)return actions.fit();Object.assign(cam,{yaw:0,tilt:90,zoom:1,dx:0,dy:0});this.paint()},
+   expand:()=>{if(dialog.open)return dialog.close();dialog.append(panel);resizeButton(true);dialog.showModal();this.paint()}}
+  panel.onclick=e=>{
+   const key=e.target.closest('[data-camera]')?.dataset.camera
+   if(key){e.preventDefault();actions[key]()}
+  }
+  canvas.onkeydown=e=>{
+   const key={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'in','=':'in','-':'out',Home:'fit'}[e.key]
+   if(!key)return
+   e.preventDefault()
+   if(key==='up'||key==='down')change(0,key==='up'?6:-6)
+   else actions[key]()
+  }
+  canvas.onpointerdown=e=>{
+   if(e.button!==0)return
+   canvas.setPointerCapture(e.pointerId)
+   points.set(e.pointerId,[e.clientX,e.clientY])
+  }
+  canvas.onpointermove=e=>{
+   const prev=points.get(e.pointerId)
+   if(!prev)return
+   const x=e.clientX,y=e.clientY
+   points.set(e.pointerId,[x,y])
+   if(points.size===1&&!e.shiftKey)return change((prev[0]-x)*.45,(y-prev[1])*.32)
+   const clamp=v=>Math.max(-cam.zoom/2,Math.min(cam.zoom/2,v))
+   cam.dx=clamp(cam.dx+(x-prev[0])/canvas.clientWidth/points.size)
+   cam.dy=clamp(cam.dy+(y-prev[1])/canvas.clientHeight/points.size)
+   if(points.size===1)return change()
+   const [,other]=[...points].find(([key])=>key!==e.pointerId)
+   const distance=(a,b)=>Math.max(4,Math.hypot(other[0]-a,other[1]-b))
+   change(0,0,distance(x,y)/distance(...prev))
+  }
+  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>points.delete(e.pointerId)
+  canvas.addEventListener('wheel',e=>{
+   if(e.ctrlKey||!dialog.open&&document.activeElement!==canvas)return
+   e.preventDefault();change(0,0,e.deltaY<0?1.1:1/1.1)
+  },{passive:false})
+  this.observer.observe(canvas)
+ }
+}
+customElements.define('ygds-model',ParcelViewer)
+
 function overviewFacts(){
  // collectReview evaluates a copy. No defaults from the sample or an unselected variant.
  const summary={}
@@ -16034,7 +16371,7 @@ function overviewFacts(){
   ['Bağımsız bölüm',known||units?String(units):'—',esc(known?use||'Liste teyitli':units?'Girilen · Liste teyitsiz':'Liste bekleniyor'),'door-open'],
   ['Açık iş',String(open.length),[count('bad')&&count('bad')+' uygunsuz',count('wait')&&count('wait')+' eksik',count('review')&&count('review')+' inceleme',count('none')&&count('none')+' bekleyen'].filter(Boolean).join(' · ')||'A11 ön kontrol','clipboard-list']
  ])
- return {blocks,model,address,parcel,area,floors,use,open,conflicts,cards}
+ return {blocks,model,c,address,parcel,area,floors,use,open,conflicts,cards}
 }
 function overviewSections(f,tab){
  const {blocks,model,address,parcel,area,floors,use,open,conflicts}=f
@@ -16063,7 +16400,7 @@ function overviewSections(f,tab){
  }
  if(tab===0){
   const block=blocks.length===1?model.blocks[0].name||blocks[0].id:blocks.length?blocks.length+' blok':''
-  const preview='<div class="overviewArt">'+figure(house(false),true)+'<span>Temsili görsel</span></div>'
+  const preview='<ygds-model></ygds-model>'
   const identity=box(esc(projectName()),preview+line('<span>'+esc(address||'Konum bekleniyor')+'</span>',use?tag(esc(use)):''),
    block?tag(esc(block),'gray'):jump(1,'Proje bilgileri'))
   return cols(identity,tasks(true))
@@ -16087,7 +16424,16 @@ function overviewSections(f,tab){
 }
 function openOverviewRoute(){
  if(!workOpen)d={title:''}
- if(location.hash==='#genel-bakis-ornek'){
+ if(location.hash==='#genel-bakis-blok-ornek'){
+  const project=sampleMode?real:null
+  startParcelExample()
+  if(project)real=project
+  openLevels()
+  d.title='İki bloklu konut örneği'
+  const blocks=d.building.variants[1].blocks
+  Object.assign(blocks[0].elevation,{basements:'1','h-1':'3','c-1':'2,6'})
+  blockExamples.add(d)
+ }else if(location.hash==='#genel-bakis-ornek'){
   openFourHomes('#a08-a-4-daire-karaman-cati-ornek')
  }else if(sampleMode&&real){
   d=real.d;sel=real.sel;real=null;sampleMode=false
@@ -16110,8 +16456,9 @@ function showOverview(tab=0){
  const tabs='<nav class="tabs" aria-label="Genel Bakış">'+sub[1].map((title,i)=>'<button type="button" data-project-nav="tab'+i+'" class="'+(i===tab?'sel':'')+'" aria-pressed="'+(i===tab)+'">'+title+'</button>').join('')+'</nav>'
  const footer='<footer>'+actions+links+projectAction(d.title.trim()&&sel.size?2:1,'Arsa ve İmar','primary','','arrow-right')+'</footer>'
  $('content').innerHTML=projectFrame('<main class="land workspace" id="overview">'+intro+tabs+facts.cards+overviewSections(facts,tab)+footer+'</main>',true)
+ if(tab===0)refreshParcelScene(facts.model,facts.c)
  saveStatus()
- if(location.protocol.startsWith('http'))history.replaceState(history.state,'',location.pathname+location.search+(sampleMode?'#genel-bakis-ornek':'#genel-bakis'))
+ if(location.protocol.startsWith('http'))history.replaceState(history.state,'',location.pathname+location.search+(sampleMode?(blockExamples.has(d)?'#genel-bakis-blok-ornek':'#genel-bakis-ornek'):'#genel-bakis'))
  const active=document.querySelector('#overview .tabs .sel')
  active.parentNode.scrollLeft=active.offsetLeft-active.parentNode.offsetLeft-10
  window.scrollTo(0,0)
@@ -16151,12 +16498,14 @@ document.addEventListener('click',e=>{
  if(button)projectNavigate(button.dataset.projectNav)
 })
 function drawLand(scroll=true,reviewFilters){
+ const keepScene=document.querySelector('.sceneFold[open]')
 overviewTab=-1
 if(overviewHash())history.replaceState(history.state,'',location.pathname+location.search)
 if(fireReturn&&(step!==12||fireReturn.owner!==permitOwner()))fireReturn=null
 workOpen=true
 $('mimBar').append($('mimOpen'))
 $('content').innerHTML=projectFrame(workBar()+`<main class="land${step===1&&!sampleMode&&!activeProject?' firstStep':''}">${step===1?pick():step===2?form():step===4?zoning():step===14?reviewPage():step===13?permitPage():step===12?firePage():step===11?needsPage():step===10?archPage():step===9?roomPage():step===8?levelPage():step===7?buildingPage():step===6?comparePage():step===5?capacityPage():`<div class="cap">A01 &nbsp; / &nbsp; ${esc(d.title)}</div><h1>Arsa özeti</h1><div class="landgrid parcelReview"><div>${parcelSummary()}<small id="notice"></small></div>${parcelStats()}</div>`}</main>`)
+if(keepScene&&document.querySelector('.sceneFold'))document.querySelector('.sceneFold').open=true
 if(step===4){if(edges.length)selectEdge(0);bindPlanCard();zoneUpdate()}
 else if(step===5){orbitSetup();refreshCapacity()}
 else if(step===14)reportMode?showReport(reviewFilters):showReview(reviewFilters)
@@ -17195,7 +17544,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.41'
+const mimVersion='1.9.42'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
