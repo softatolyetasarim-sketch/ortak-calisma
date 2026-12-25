@@ -854,6 +854,21 @@ body:has(#stageMenu[open]){overflow:hidden}
 #escape4 select{max-width:100%;min-width:0}
 @media(min-width:980px){#fireTiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:540px){.exitDoor{grid-template-columns:minmax(0,1fr)}}
+main.land #calc64{scroll-margin-top:90px}#calc64 .cap{margin-bottom:9px}
+@media(max-width:700px){main.land #calc64{scroll-margin-top:150px}}
+#total64{color:#006b5e;background:#e3f4f0;padding:9px 14px;border-radius:10px;font-size:18px}
+.room64{display:grid;grid-template-columns:minmax(140px,2fr) 1fr 1fr 1.55fr auto;align-items:end;gap:12px;border-top:1px solid #d8e6e3;padding:14px 0}
+#calc64 :is(select,input,.field,.aFields,.room64){min-width:0;max-width:100%;width:100%}
+.room64 output{font-weight:600;color:#07594f;font-size:14px;align-self:center;overflow-wrap:anywhere}
+.room64 button{margin-bottom:8px}
+.route64{margin-top:18px;padding-top:18px;border-top:1px solid #d8e6e3}
+.route64 .aFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+#limits64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#limits64>div{padding:12px;background:#f0f6f6;color:#385a60;border-radius:10px;font-size:14px}
+#limits64 b{display:block;font-size:20px;color:#173d43;margin-top:4px}
+#limits64 small{grid-column:1/-1}
+@media(max-width:1050px){.room64{grid-template-columns:repeat(2,minmax(0,1fr))}.room64 label:first-child{grid-column:1/-1}.room64 button{justify-self:end;margin:0}}
+@media(max-width:480px){#limits64{grid-template-columns:1fr}#limits64>div{display:flex;align-items:center;justify-content:space-between;padding:7px 10px}#limits64 b{font-size:16px;margin:0}}
 #fireMode{white-space:normal}
 .fireToolbar,.fireCountBox{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .fireToolbar{margin:18px 0 10px;color:#194e47}
@@ -2069,8 +2084,8 @@ main.land:has(.workBack){padding-bottom:90px}
 #building62 .field,#building62 select{min-width:0;max-width:100%}
 #count62{display:block;color:#945319;font-size:14px;margin-top:6px}
 #review62 summary{color:#076963}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.63</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.63 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.64</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.64 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -8756,6 +8771,7 @@ function updateShared(panel){
    break
   }
   case 'fireScope':
+   if(values[0]==='new5'){title='Yeni yapı · Blok kapsamı';value='Ek-5/A ve Ek-5/B';break}
    if(values[0]==='existing'){title='Mevcut bina · m. 138–139';value=values[1]?fields[1].selectedOptions[0].textContent:'Kapsam teyidi bekleniyor';break}
    title='Kullanım ve kot · m. 48/7–8'
    value=(values[0]?fields[0].selectedOptions[0].textContent:'Kullanım bekleniyor')+' · '+(values[1]==='yes'?'Esas yükseklik '+zFmt(gapNumber(values[2])):values[1]==='no'?'Kot istisnası yok':'İstisna teyidi bekleniyor')
@@ -15143,8 +15159,8 @@ function splitCheck63(c,group,prefix){
  const a=c.data[prefix+'diagonal'],b=c.data[prefix+'apartDoors']
  if(!a&&!b)return
  const diagonal=gapNumber(a),distance=gapNumber(b),spray=c.t.system==='mixed'
- const divisor=(prefix?3:2)+(spray?1:0)
- const item={ref:prefix?'150/1-b':'39/3',name:'Bölünmemiş mekân · Kapı aralığı'}
+ const divisor=(prefix==='old_'?3:2)+(spray?1:0)
+ const item={ref:prefix==='old_'?'150/1-b':'39/3',name:'Bölünmemiş mekân · Kapı aralığı'}
  if(!c.t.system||!(diagonal>0&&distance>=0)||distance>diagonal){
   group.push({...item,state:'zPending',detail:!c.t.system?'A09 sistem bilgisi eksik':'Köşegeni ve onu aşmayan aralığı doğrulayın.'})
   return
@@ -15272,6 +15288,219 @@ function existingExample(){
  drawLand()
  requestAnimationFrame(()=>$('floorFocus')?.scrollIntoView())
 }
+// BYKHY Ek-5/A. [kullanım, m²/kişi, net alan]. Diğer alanlar brüttür.
+const loadTable64={
+ 1:['Salon, lokanta, kantin, sinema ve benzeri',1.5,true],
+ '2a':['Dans salonu, bar · oturan',1,true],'2b':['Dans salonu, bar · ayakta',0.5,true],
+ 3:['Sergi alanı, kayıt stüdyosu',1.5,true],4:['Terminal yolcu bekleme salonu',3,true],
+ 5:['Derslik, bilgisayar odası, seminer',1.5],6:['Resepsiyon, bekleme alanı, atrium zemini',3],
+ 7:['Çok amaçlı spor tesisi',3],8:['Süpermarket, mağaza, dükkân',5],
+ 9:['Galeri, müze, atölye',5],10:['Fitness, aerobik, okuma salonu',5],
+ 11:['Ofis, dernek merkezi, halk kütüphanesi',10],12:['Öğrenci yatak odası',10],
+ 13:['Paketleme, fabrika üretim alanı',10],14:['Hastane yatak veya hemşire odası',20],
+ 15:['Mutfak, çamaşırhane',10],16:['Otel yatak odası',20],
+ 17:['Hastane laboratuvarı, eczane',20],18:['Muayenehane, öğrenci laboratuvarı',5],
+ 19:['Depo, ambar, makine dairesi',30],20:['Otopark',30]
+}
+// Tek yön, iki yön, çıkmaz (yok/var), 50 cm için dış kapı, diğer kapı, merdiven, koridor.
+const routeTable64={
+ risk:['Yüksek tehlikeli yer',10,20,20,35,10,20,50,40,30,50],
+ plant:['Endüstri',15,25,30,60,15,20,100,80,60,100],
+ dorm:['Yurt, yatakhane',15,30,45,75,15,20,50,40,30,50],
+ shop:['Mağaza, dükkân, market',15,25,45,60,15,20,100,80,60,100],
+ office:['Büro',15,30,45,75,15,20,100,80,60,100],
+ store:['Otopark, depo',15,25,45,60,15,20,100,80,60,100],
+ school:['Okul, eğitim yapısı',15,30,45,75,15,20,100,80,60,100],
+ hall:['Toplanma amaçlı bina',15,25,45,60,15,20,100,80,60,100],
+ health:['Hastane, huzurevi',15,25,30,45,15,20,30,30,30,30],
+ hotel:['Otel, pansiyon',15,20,30,45,15,20,50,40,30,50],
+ flat:['Apartman',15,30,30,75,15,20,50,40,30,50]
+}
+const topics64=['Kaçış mesafesi','Çıkış sayısı','Merdiven','Koridor ve rampa','Kapılar']
+function loadRows64(v){
+ return Array.isArray(v.rooms64)&&v.rooms64.length?v.rooms64:[{}]
+}
+function load64(v){
+ const rows=loadRows64(v).map(item=>{
+  const r=item||{},spec=Object.hasOwn(loadTable64,r.kind)?loadTable64[r.kind]:null
+  const area=gapNumber(r.area),known=gapNumber(r.known)
+  const valid=Number.isSafeInteger(known)&&known>0
+  const min=spec&&area>0?Math.ceil(area/spec[1]):NaN
+  const count=r.kind==='declared'?valid?known:NaN:
+   !Number.isSafeInteger(min)||String(r.known??'').trim()&&!valid?NaN:Math.max(min,valid?known:0)
+  return {spec,min,count,declared:r.kind==='declared'}
+ })
+ const total=rows.reduce((n,r)=>n+r.count,0)
+ return {rows,total:Number.isSafeInteger(total)?total:NaN}
+}
+function route64(c){
+ const v=c.data,k=v.class64,table=Object.hasOwn(routeTable64,k)?routeTable64[k]:null
+ const spray=Object.hasOwn(fireSystems,c.t.system)?c.t.system==='mixed':null
+ const special=v.place64==='outside'||v.place64==='open'&&k==='store'
+ const useSpray=special||spray
+ const valid=table&&(v.place64==='normal'||special)&&useSpray!==null
+ const extra=k==='plant'&&v.raise64==='yes'?1.5:1
+ return {table,spray,special,limits:valid?[1,3,5].map(i=>table[i+Number(useSpray)]*(i===5?1:extra)):null}
+}
+function rowEditor64(item,i){
+ const r=item||{},opts=Object.keys(loadTable64).sort((a,b)=>parseInt(a)-parseInt(b))
+ const choice=(key,text)=>'<option value="'+key+'" '+(key===r.kind?'selected':'')+'>'+text+'</option>'
+ return '<div class="room64" data-room64="'+i+'"><label class="field">Mahal '+(i+1)+' · Kullanım<select data-load64="kind"><option value="">Kullanım seçin</option>'+
+  opts.map(k=>choice(k,k+' · '+loadTable64[k][0])).join('')+choice('declared','Tablo dışı · Belgeli kişi sayısı')+'</select></label>'+
+  '<label class="field"><span class="basis64"></span><input inputmode="decimal" maxlength="12" data-load64="area" value="'+esc(r.area)+'"></label>'+
+  '<label class="field">Bilinen kişi<input inputmode="numeric" maxlength="8" placeholder="Varsa" data-load64="known" value="'+esc(r.known)+'"></label>'+
+  '<output></output><button type="button" class="link" data-delete64="'+i+'" aria-label="Mahal '+(i+1)+' satırını kaldır">Kaldır</button></div>'
+}
+function panel64(c,f){
+ const choices=Object.fromEntries(Object.entries(routeTable64).map(([k,v])=>[k,v[0]]))
+ return '<section class="box aCard" id="calc64"><div class="cap">Yeni yapı · '+esc(c.id)+' · '+fireFloorName(c.floor)+'</div><div class="fireHead"><h2>Ek-5/A · Kat kullanıcı yükü</h2><strong id="total64" aria-live="polite"></strong></div>'+
+ '<p>Aynı anda kullanılan mahalleri birer kez ekleyin. Her mahal için alan hesabı yukarı yuvarlanır. Bilinen sayı daha yüksekse o kullanılır.</p>'+
+ '<div id="rows64">'+loadRows64(c.data).map(rowEditor64).join('')+'</div><button type="button" class="btn" id="add64">+ Mahal ekle</button>'+
+ '<div class="route64"><h2>Ek-5/B · Kaçış sınırları</h2><div class="aFields">'+
+ f('class64','Katın kullanım sınıfı',choices)+f('place64','Kaçış güzergâhı',{normal:'Bina içi',outside:'Dış kaçış geçidi',open:'Açık otopark'})+
+ f('raise64','Kolay alevlenici malzeme üretilmediği teyit edildi mi?',{no:'Hayır · Temel sınırlar',yes:'Evet · %50 artış uygula'})+
+ '</div><p id="source64"></p><div id="limits64"></div></div></section>'
+}
+function paint64(c){
+ const {rows,total}=load64(c.data),{spray,special,limits}=route64(c)
+ $('total64').textContent=c.linked&&total?fmt(total)+' kişi':'Hesap bekliyor'
+ document.querySelectorAll('[data-room64]').forEach((el,i)=>{
+  const {spec,min,count,declared}=rows[i]
+  el.querySelector('.basis64').textContent=spec?(spec[2]?'Net':'Brüt')+' alan (m²)':'Alan (m²)'
+  el.querySelector('[data-load64=area]').disabled=declared
+  el.querySelector('[data-load64=known]').placeholder=declared?'Zorunlu':'Varsa'
+  el.querySelector('[data-delete64]').hidden=rows.length===1
+  el.querySelector('output').textContent=!c.linked?'Bağlantı gerekli':declared?(count?fmt(count)+' kişi · Beyan':'Belge gerekli'):
+   !spec?'—':(min?fmt(gapNumber(c.data.rooms64[i].area))+' ÷ ':'')+fmt(spec[1])+' m²/kişi'+(count?' → '+fmt(min)+' kişi'+(count>min?' · Beyan '+fmt(count)+' kişi':''):'')
+ })
+ document.querySelector('[data-escape=raise64]').parentElement.hidden=c.data.class64!=='plant'
+ $('source64').textContent='A09 · Yağmurlama '+(spray===null?'bilinmiyor':spray?'var':'yok')+(special?' · Güzergâh için yağmurlamalı sütun kullanıldı.':'')+
+  (c.data.place64==='open'&&!special?' · Açık otopark için Otopark, depo sınıfını seçin.':'')
+ $('limits64').innerHTML=c.linked&&limits?['Tek yön','İki yön','Çıkmaz koridor'].map((t,i)=>'<div>'+t+'<b>'+fmt(limits[i])+' m</b></div>').join(''):
+  '<small>Yönetmelik bağlantısını, sınıfı, güzergâhı ve sistem bilgisini kontrol edin.</small>'
+}
+document.addEventListener('input',e=>{
+ const key=e.target.dataset.load64
+ if(step!==12||!key)return
+ const c=fireContext(),i=Number(e.target.closest('[data-room64]').dataset.room64)
+ const rows=c.data.rooms64=loadRows64(c.data)
+ rows[i][key]=e.target.value
+ if(key==='kind'){
+  delete rows[i].area
+  e.target.closest('.room64').querySelector('[data-load64=area]').value=''
+ }
+ auditFire()
+ if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+})
+document.addEventListener('click',e=>{
+ const add=e.target.id==='add64',idx=e.target.dataset.delete64
+ if(step!==12||(!add&&idx===undefined))return
+ const c=fireContext(),rows=c.data.rooms64=loadRows64(c.data)
+ if(add)rows.push({})
+ else if(rows.length>1)rows.splice(Number(idx),1)
+ $('rows64').innerHTML=rows.map(rowEditor64).join('')
+ auditFire()
+ if(add)$('rows64').lastElementChild.querySelector('select').focus()
+ if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+})
+function cards64(c,card,f,yn){
+ const width=(k,label)=>f(k+'Total64',label+' · toplam (cm)')+f(k+'Min64','En dar '+label.toLocaleLowerCase('tr')+' (cm)')
+ return card(0,'Kaçış mesafesi','Tek yönde ilerlenen bölümü ayrıca ölçün. Çıkmaz yoksa 0 girin.',
+  f('way64','Kaçış yönü',{one:'Tek yön',two:'İki alternatif yön'})+f('path64','En uzun yol (m)')+f('single64','Tek yönlü bölüm (m)')+f('dead64','Çıkmaz koridor (m)')+f('inside64','Daire içi (m)'))+
+ card(1,'Kullanıcı yükü ve çıkışlar','Kapasite hesabında yukarıdaki mahal toplamı kullanılır.',
+  f('exits64','Bağımsız çıkış adedi')+f('exception64','Tek çıkışa izin veren özel hüküm belgeli mi?',yn)+splitFields63(f,'new64_',c.data))+
+ card(2,'Kaçış merdiveni','Aynı kata hizmet eden merdivenlerin temiz genişliklerini girin.',width('stair','Merdiven'))+
+ card(3,'Koridor ve rampa','Ortak kullanımlı koridor ve hollerde en az 110 cm aranır.',width('hall','Geçiş')+f('shared64','Mekânlara da hizmet veriyor mu?',yn)+f('head64','Koridor yüksekliği (cm)'))+
+ card(4,'Kapı açıklıkları','Dışarı çıkış kapılarını diğer kapılardan ayrı ölçün. İki çıkış gerektiğinde her biri yükün en az yarısını karşılamalıdır.',width('out','Dış kapı')+width('door','Diğer kapı'))
+}
+function checks64(c,groups){
+ const v=c.data,{total,rows}=load64(v),{table,limits,spray}=route64(c)
+ const result={groups,known:true,exempt:false,limit:NaN,notes:'Yeni yapı · Ek-5/A ve Ek-5/B. Aynı katın farklı kullanımları için en sıkı koşulları veya ayrı bölümleri doğrulayın. Özel hükümler ve güzergâh bağımsızlığı paftada incelenir.'}
+ if(!c.linked||c.floor===null||!c.n||c.z==null){
+  result.notes=!c.linked?'Güncel yangın yönetmeliğini bağlayın.':'A06 kat bilgilerini tamamlayın.'
+  for(const group of groups)group.push({ref:'32',name:'İnceleme bekliyor',detail:result.notes,state:'zPending'})
+  return result
+ }
+ const num=k=>gapNumber(v[k+'64'])
+ const row=(i,ref,name,detail,state='')=>groups[i].push({ref,name,detail,state})
+ const wait=(i,ref,name,detail='Bilgi gerekli')=>row(i,ref,name,detail,'zPending')
+ const show=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:5})
+ function check(i,ref,name,x,b,unit,max=false,zero=false){
+  if(!(b>0)||!(x>0||zero&&x===0))return wait(i,ref,name)
+  row(i,ref,name,show(x)+unit+(max?' / ≤ ':' / ≥ ')+show(max?b:Math.ceil(b*100-1e-8)/100)+unit,(max?x>b:x<b)?'zBad':'')
+ }
+ rows.forEach(({count,spec,declared,min},i)=>{
+  const name='Mahal '+(i+1)+' · '+(spec?spec[0]:declared?'Belge':'Kullanım')
+  if(!count)return wait(1,'Ek-5/A',name,'Kullanımı, alanı ve varsa tam kişi sayısını doğrulayın.')
+  if(declared)return wait(1,'Ek-5/A',name,fmt(count)+' kişi · Tablo dışı yükü doğrulayın.')
+  row(1,'Ek-5/A',name,(spec[2]?'Net ':'Brüt ')+fmt(gapNumber(v.rooms64[i].area))+' m² ÷ '+fmt(spec[1])+' → '+fmt(min)+' kişi'+(count>min?' · Beyan '+fmt(count)+' kişi':''))
+ })
+ if(total)row(1,'Ek-5/A','Kat kullanıcı yükü',fmt(total)+' kişi')
+ else wait(1,'Ek-5/A','Kat kullanıcı yükü','Eksik mahal ile toplam hesaplanmadı.')
+ if(!table)wait(0,'Ek-5/B','Kullanım sınıfı')
+ else row(0,'Ek-5/B','Kullanım sınıfı',table[0])
+ if(v.class64==='plant'&&v.raise64==='yes')wait(0,'Ek-5/B','Endüstri dipnotu','%50 artış için üretim koşulunun belgesini doğrulayın.')
+ if(v.class64==='flat')wait(1,'48','Konut koşulları','Daireden erişimi, yüksekliği ve merdiven koşullarını konut kontrolünde ayrıca doğrulayın.')
+ const home=v.class64==='flat',small=home&&c.n+c.z<=4
+ const two=v.way64==='two',exits=num('exits')
+ if(small)wait(0,'48/1','Konut istisnası','Tek kullanım ve normal merdiven koşullarını doğrulayın. Mesafe karşılaştırılmadı.')
+ else if(!limits)wait(0,'Ek-5/B','Mesafe sınırları',spray===null?'A09 sistem bilgisi eksik':'Sınıfı ve güzergâhı doğrulayın.')
+ else{
+  if(!['one','two'].includes(v.way64))wait(0,'Ek-5/B','Kaçış yönü')
+  else{
+   check(0,'32/3 · Ek-5/B',two?'İki yönlü kaçış':'Tek yönlü kaçış',num('path'),limits[two?1:0],' m',true)
+   if(two){
+    check(0,'Ek-5/B','Tek yönlü bölüm',num('single'),limits[0],' m',true,true)
+    if(num('single')>num('path'))wait(0,'32','Yol ölçüleri','Tek yönlü bölüm toplam yolu aşamaz.')
+    if(!Number.isInteger(exits)||exits<2)wait(0,'39','Alternatif güzergâh','İki yön için bağımsız çıkışları doğrulayın.')
+   }
+  }
+  check(0,'Ek-5/B','Çıkmaz koridor',num('dead'),limits[2],' m',true,true)
+  if(home)check(0,'48/2','Daire içi',num('inside'),spray===null?NaN:spray?30:20,' m',true)
+ }
+ const exception=exits===1&&v.exception64==='yes'&&total<=(v.class64==='risk'?25:50)&&!two
+ const required=total>1000?4:total>500?3:exception?1:2
+ if(total&&table){
+  if(exits===1&&total<=(v.class64==='risk'?25:50)&&!v.exception64&&!two)wait(1,'39','Tek çıkış dayanağı')
+  else check(1,'39/1 · 39/2','Bağımsız çıkış',Number.isSafeInteger(exits)?exits:NaN,required,'',false,true)
+  if(exception)wait(1,'39','Tek çıkış istisnası','Özel hüküm ve belgeyi idareyle doğrulayın.')
+ }else wait(1,'39','Bağımsız çıkış')
+ splitCheck63(c,groups[1],'new64_')
+ const high=c.h>21.5||c.height>30.5
+ const base=Math.max(total>=2001?200:total>500?150:total>=50?100:80,high?120:0)
+ if(!high&&(!(c.h>0)||!(c.height>0)))wait(2,'33/2','Yüksek bina','A06 ve A09 yüksekliklerini tamamlayın.')
+ if(!v.shared64)wait(3,'33/1','Ortak koridor kullanımı')
+ check(3,'33/3','Koridor yüksekliği',num('head'),210,' cm')
+ for(const [i,key,label,col] of [[2,'stair','Merdiven',9],[3,'hall','Koridor ve rampa',10],[4,'out','Dış kapı',7],[4,'door','Diğer kapı',8]]){
+  if(!total||!table){wait(i,'Ek-5/B',label+' kapasitesi','Önce kat yükünü ve sınıfını tamamlayın.');continue}
+  const rate=table[col],sum=num(key+'Total'),least=num(key+'Min')
+  const demand=total*50/rate
+  row(i,'Ek-5/B',label+' · birim kapasite',rate+' kişi / 50 cm')
+  check(i,'33/1 · Ek-5/B',label+' · toplam en',sum,demand,' cm')
+  const min=Math.max(base,key==='hall'&&v.shared64==='yes'?110:0,required===2?demand/2:0)
+  check(i,'33/1 · 33/4',label+' · en dar geçiş',least,min,' cm')
+  if(least>sum)wait(i,'33',label+' ölçüleri','En dar geçiş toplam eni aşamaz.')
+ }
+ return result
+}
+function example64(){
+ const prior=sampleMode?real:{d,sel}
+ startParcelExample()
+ real=prior
+ openFire()
+ const c=fireContext()
+ c.fire.scope='new5'
+ c.m.blocks[c.index].use='Büro'
+ c.fire.buildingRules={use:'office'}
+ Object.assign(c.data,{rooms64:[{kind:'11',area:'900'},{kind:'5',area:'45',known:'35'}],
+  class64:'office',place64:'normal',way64:'two',path64:'46',single64:'15',dead64:'16',exits64:'2',
+  stairTotal64:'200',stairMin64:'100',hallTotal64:'240',hallMin64:'120',shared64:'yes',head64:'210',
+  outTotal64:'200',outMin64:'100',doorTotal64:'200',doorMin64:'100'})
+ fireFull.add(d)
+ drawLand()
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('calc64')?.scrollIntoView()))
+}
+
 function firePage(){
  const ctx=fireContext()
  if(!ctx)return '<h1>Yangın Güvenliği</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
@@ -15288,11 +15517,11 @@ function firePage(){
  const common=data.source==='common'
  const floors=Object.keys(schedule).map(Number).sort((a,b)=>a-b)
  const selectFloor=floors.length>1?f('floor','İncelenen kat',floors.map(k=>[String(k),fireFloorName(k)]),{floor:String(floor)}):''
- const existing=fire.scope==='existing'
- const scope=b('scope','Blok · Kaçış kapsamı',{flat:'Apartman · yalnız konut',house:'Tek, ikiz veya sıra ev',existing:'Mevcut bina',other:'Diğer / mevcut bina · Belirsiz'})+(existing?
+ const existing=fire.scope==='existing',use5=fire.scope==='new5'
+ const scope=b('scope','Blok · Kaçış kapsamı',{new5:'Yeni yapı · Ek-5/A ve Ek-5/B',flat:'Apartman · yalnız konut',house:'Tek, ikiz veya sıra ev',existing:'Mevcut bina',other:'Diğer / mevcut bina · Belirsiz'})+(use5?'':existing?
   b('part10','Ruhsat ve kullanım değişikliği incelendi mi? · m. 138–139',{yes:'Onuncu Kısım geçerli',no:'Diğer hükümler geçerli'}):
   b('adjust','Kot istisnası?',yn)+(fire.adjust==='yes'?b('adjusted','Esas yapı yüksekliği (m)'):''))
- const confirmed=!existing&&fire.scope&&fire.adjust==='no'
+ const confirmed=!existing&&!use5&&fire.scope&&fire.adjust==='no'
  const stairCount=f('stairs','Kaçış merdiveni')
  const protection=hall=>{
   const keys=hall?['hwall','hdoor','hsmoke']:['wall','door','smoke']
@@ -15306,11 +15535,12 @@ function firePage(){
  '<div class="fireHead"><h2>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</h2>'+act('scanBack','Tüm katlara dön ↑','link')+'</div>'+
  '<small>A06 · '+(n||'—')+' kat + '+(z??'—')+' bodrum · Bina yüksekliği '+zFmt(h)+(floor===null?'':' · A07 · '+units.filter(v=>+v.k===floor).length+' bölüm')+'</small>'+
  '<div class="fireSetupFields'+(confirmed&&fire.scope!=='other'?' completeScope':'')+'">'+selectFloor+sharedData('fireScope','<div class="aFields">'+scope+'</div>',!confirmed)+
- (floor<0&&!existing?f('basement','Farklı kullanımlı bodrumda ortak merdiven?',yn):'')+'</div>'+
+ (floor<0&&!existing&&!use5?f('basement','Farklı kullanımlı bodrumda ortak merdiven?',yn):'')+'</div>'+
  (floor===null?act('stage8','A06’da kat bilgilerini tamamla','link'):'')+
  '<div class="fireLaw'+(linked?' linked':'')+'">'+law.title+' · '+technicalAction(law)+'</div></section>'+
+ (use5&&floor!==null?panel64(ctx,f):'')+
  '<div class="fireToolbar"><strong id="fireBriefCount" aria-live="polite"></strong><button class="btn" type="button" id="fireMode"></button></div><div class="needTiles" id="fireTiles"></div><p id="fireNote"></p>'+
- (existing?existingCards(ctx,card,f,yn):card(0,'Kaçış mesafeleri','En uzun yürüyüş mesafelerini girin. Ortak yolu daire kapısından ölçün. Çıkmaz yoksa 0 girin.',
+ (use5?cards64(ctx,card,f,yn):existing?existingCards(ctx,card,f,yn):card(0,'Kaçış mesafeleri','En uzun yürüyüş mesafelerini girin. Ortak yolu daire kapısından ölçün. Çıkmaz yoksa 0 girin.',
  f('inside','Daire içi (m)')+f('way','Ortak yol',{one:'Tek yön',two:'İki yön'})+f('path','Ortak yol (m)')+f('dead','Çıkmaz koridor (m)')+f('access','Merdivene veya açık alana doğrudan erişim?',yn))+
  card(1,'Çıkış ve merdiven sayısı','Kat kullanıcı yükünü Ek-5/A’ya göre belirleyin. Sığınak kişi sayısı ayrı hesaplanır. Tek merdivenin eni otomatik gelir.',
  f('people','Kat kullanıcı yükü')+f('exits','Bağımsız çıkış')+(floor<0?'':stairCount)+f('totalWidth','Toplam kaçış merdiveni eni (cm)')+'<div class="field" id="singleWidth"></div>'+f('protected','Korunumlu merdiven')+f('alternative','İki alternatif erişim?',yn)+f('exception','Her konuttan özel holle erişim? · m. 48/5-c',yn)+f('corridor','İki merdivenli koridor (m)')+f('apart','Merdiven aralığı (m)')+splitFields63(f,'',data))+
@@ -15336,6 +15566,7 @@ function evaluateFire(c){
  const blocked=outside||(floor<0?'Bodrum kaçışlarını ayrıca inceleyin. Üst kat sınırları uygulanmadı.':'')
  const notes=blocked||((exempt?'m. 48/1 · Normal merdivenle kaçış istisnası. ':'')+(!known?'m. 48/5 · Esas yüksekliği ve 21,50 / 30,50 / 51,50 m sınırlarına eşitlik durumunu inceleyin. ':'')+'Kat kapasitesi, özel durumlar ve diğer güzergâhlar ayrıca incelenir.')
  const groups=[[],[],[],[],[]]
+ if(fire.scope==='new5')return checks64(c,groups)
  if(fire.scope==='existing')return existingChecks(c,groups)
  let g=0
  const row=(ref,name,detail,state='')=>groups[g].push({ref,name,detail,state})
@@ -15537,7 +15768,13 @@ function auditFire(){
   for(const key of keys)document.querySelector('[data-escape="'+key+'"]').parentElement.hidden=!on
  }
  // Uygulanmayan alanları sakla. Önceki değerler ve ham kontrol sonuçları korunur.
- if(c.fire.scope==='existing'){
+ if(c.fire.scope==='new5'){
+  if(floor!==null)paint64(c)
+  show(['single64'],data.way64==='two')
+  show(['inside64'],data.class64==='flat'&&c.n+c.z>4)
+  show(['exception64'],gapNumber(data.exits64)===1)
+  for(let i=0;i<5;i++)$('escape'+i).querySelector('.aFields').hidden=floor===null
+ }else if(c.fire.scope==='existing'){
   const showOld=(key,on)=>show(['old_'+key],on)
   if(floor<0)showOld('out',data.old_public==='yes')
   for(const k of ['resist','smoke'])showOld(k,data.old_stair==='yes')
@@ -15590,7 +15827,7 @@ function auditFire(){
   panel.querySelector('.fireEdit').hidden=panel.querySelector('.aFields').hidden
   $('fireCount'+i).textContent=fireFull.has(d)?label:[bad&&bad+' ihlal',pending&&pending+' inceleme'].filter(Boolean).join(' · ')||'Açık kontrol yok'
   $('fireOut'+i).innerHTML=items.map(it=>'<div class="aLine fireLine '+(it.name==='İnceleme bekliyor'?'scopeMessage ':'')+it.state+'"><b>'+it.name+'<small>'+(it.ref.startsWith('Ek-')?'':'m. ')+it.ref+'</small></b><strong>'+it.detail+'</strong></div>').join('')
-  return '<button class="box '+(bad?'zBad':pending?'zPending':'')+'" data-land="fireJump'+i+'">'+['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü','Kaçış kapıları'][i]+'<strong>'+title+'</strong>'+(bad&&pending?'<span>'+pending+' inceleme</span>':'')+'</button>'
+  return '<button class="box '+(bad?'zBad':pending?'zPending':'')+'" data-land="fireJump'+i+'">'+(c.fire.scope==='new5'?topics64:fireTopics)[i]+'<strong>'+title+'</strong>'+(bad&&pending?'<span>'+pending+' inceleme</span>':'')+'</button>'
  }).join('')
 }
 document.addEventListener('input',ev=>{
@@ -15608,6 +15845,7 @@ document.addEventListener('input',ev=>{
  const key=ev.target.dataset.escape
  if(step!==12||!key)return
  const {data,fire,store}=fireContext()
+ if(key==='class64'){delete data.raise64;document.querySelector('[data-escape=raise64]').value=''}
  if(key==='scope'&&fire.scope!==ev.target.value)delete fire.part10
  if(key==='floor'){fireEditor=null;store.floor=Number(ev.target.value)}
  else (['scope','adjust','adjusted','part10'].includes(key)?fire:data)[key]=ev.target.value
@@ -17038,7 +17276,7 @@ function collectReview(pairs,cross=crossMode,summary){
      const result=evaluateFire({...ctx,floor:k,data:ctx.fire.floors[k]||{},stair:ctx.a.stairs[k]||{}})
      result.groups.forEach((group,g)=>group.forEach(it=>{
       const missing=it.state==='zPending'&&['Bilgi gerekli','A09 sistem bilgisi eksik'].includes(it.detail)
-      const section=fireTopics[g]
+      const section=(ctx.fire.scope==='new5'?topics64:fireTopics)[g]
       fire(missing?'wait':status(it.state),it.name==='İnceleme bekliyor'?section:it.name,fireRef(it.ref)+' · '+it.detail)
       fireSections.set(items[items.length-1],g)
       findingFields.set(items.at(-1),{fire:it.name,group:g})
@@ -19641,6 +19879,11 @@ function fireTarget(r){
  const c=fireContext(),t=fire||r.title
  if(!c.linked)return {selector:'[data-land="tech-fire"]'}
  if(/A06 kat bilgileri/.test(r.detail))return {selector:'[data-land="stage8"]'}
+ if(c.fire.scope==='new5'&&group!=null){
+  if(/A09 sistem bilgisi/.test(r.detail))return {step:11,need:'system'}
+  if(/^(Mahal |Kat kullanıcı yükü|Kullanım sınıfı|Mesafe sınırları)/.test(t))return {selector:'#calc64'}
+  return {selector:'#escape'+group}
+ }
  if(c.fire.scope==='existing'&&c.fire.part10!=='yes')return {escape:'part10'}
  if(fire==='Bölünmemiş mekân · Kapı aralığı')return {escape:c.fire.scope==='existing'?'old_apartDoors':'apartDoors'}
  if(c.fire.scope==='existing'&&group!=null)return {selector:'#escape'+group}
@@ -20725,7 +20968,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21180,7 +21423,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21199,7 +21442,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.63'
+const mimVersion='1.9.64'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){

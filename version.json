@@ -1,1 +1,1 @@
-{"version": "1.9.63", "sha256": "e38ae1fac20ced3f30b0125b8bc303ca719fcd732c8998a6b69e51fe4f94aa6a", "notes": "A10 · Mevcut bina ve kat bazında kaçış ön kontrolleri."}
+{"version": "1.9.64", "sha256": "4fdfafda2b2eaf2a0c3e0156d5bd69cbadef62e88a1152cb070926313da70d04", "notes": "A10 yeni yapı · Ek-5/A kat kullanıcı yükü, Ek-5/B kaçış mesafeleri ve kapasite."}
