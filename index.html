@@ -847,6 +847,41 @@ body:has(#stageMenu[open]){overflow:hidden}
 .alertItem{display:block}
 .alertItem+.alertItem{border-top:1px solid #91550825;margin-top:6px;padding-top:6px}
 #zCommon:not(:empty){color:#335f5a;background:#edf6f3;border-radius:9px;padding:9px 12px;margin:12px 0}
+.exitDoor{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;border:1px solid #cddedb;border-radius:12px;padding:14px}
+.exitDoor legend{color:#186458;font-weight:700;padding:0 8px}
+.exitDoor small{align-self:center;overflow-wrap:anywhere}
+#escape4{scroll-margin-top:72px}
+#escape4 select{max-width:100%;min-width:0}
+@media(min-width:980px){#fireTiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:540px){.exitDoor{grid-template-columns:minmax(0,1fr)}}
+#fireMode{white-space:normal}
+.fireToolbar,.fireCountBox{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fireToolbar{margin:18px 0 10px;color:#194e47}
+.fireCountBox{font-size:13px;color:#61584e}
+main:not(.fireBrief) .fireEdit,.fireBrief #fireTiles,.fireBrief .fireSource>.zFacts,.fireBrief .fireSupply:not(.zBad):not(.zPending),
+.fireBrief .fireSetup>small,.fireBrief .fireLaw.linked,.fireBrief #fireNote:not(.important),
+.fireBrief .fireSetupFields.completeScope [data-shared=fireScope],
+.fireBrief .firePanel.resolved:not(.editing),.fireBrief .firePanel:not(.editing)>p,
+.fireBrief .firePanel:not(.editing) .aGrid>.aFields,.fireBrief .firePanel .fireLine:not(.zBad,.zPending),
+.fireBrief .firePanel:not(.editing) .scopeMessage{display:none}
+.fireBrief .fireSetupFields.completeScope{grid-template-columns:minmax(0,1fr)}
+.fireBrief #fireNote.important{background:#fff6e1;padding:12px;border-radius:10px;font-size:14px}
+.fireBrief .firePanel:not(.editing) .aGrid{display:block}
+.fireBrief .firePanel:not(.editing)>small{display:none}
+.fireBrief .firePanel:not(.editing){padding:12px 16px;margin:10px 0}
+.fireBrief .firePanel:not(.editing) h2{font-size:17px;margin:0}
+.fireBrief .firePanel:not(.editing) .fireLine{grid-template-columns:minmax(0,1fr) minmax(0,2fr);padding:9px 12px}
+.fireBrief .firePanel:not(.editing) .fireLine small{display:none}
+.fireBrief .firePanel:not(.editing) .line{flex-wrap:wrap}
+.fireBrief .fireSetup,.fireBrief .fireOverview{padding:12px 16px;margin:10px 0}
+.fireBrief .fireSetupFields{margin:8px 0 0}
+.firePanel.editing{border-color:#50897e}
+@media(max-width:620px){
+ .fireBrief .firePanel:not(.editing) .fireLine{grid-template-columns:1fr;gap:4px}
+ .fireBrief .firePanel:not(.editing) .fireLine strong{text-align:left}
+ .fireBrief .firePanel:not(.editing) .line{display:flex;align-items:center}
+ .fireBrief .fireCountBox{flex:1 1 auto}
+}
 #fireTiles strong{font-size:18px;margin-bottom:0}
 #fireTiles span{display:block}
 .fireSource .zFacts{grid-template-columns:1fr 1.3fr .85fr 1fr 1fr;margin-bottom:8px}
@@ -1918,8 +1953,100 @@ main.land:has(.workBack){padding-bottom:90px}
 }
 .a08Page .archRooms small{align-self:center;grid-column:1/-1;color:#365d59;font-weight:600;margin-right:6px}
 
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.52</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.52 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+
+.reviewView,#reviewPending{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.reviewView{justify-content:space-between;margin:12px 0}
+.reviewView button{font-size:14px;white-space:normal}
+#reviewPending .link{color:#78521c;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.reviewBrief :is(.reviewIntro,.reviewLibrary,.reviewScope,.reviewRefs),
+.reviewBrief .reviewCounts button:not([data-result=bad],[data-result=wait]),
+.reviewBrief .reviewTabs :is([data-land=reviewBase],[data-land=reviewFix],[data-land=reviewDelta],[data-land=reviewHistory]){display:none}
+.reviewBrief .reviewCounts{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 8px}
+.reviewBrief .reviewCounts button{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.reviewBrief .reviewCounts button b{font-size:20px}
+.reviewBrief .reviewTools.reviewCompact{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr);margin:8px 0}
+.reviewBrief #reviewSearch{grid-area:1/2}
+.reviewBrief #moreFilters{grid-area:1/3}
+.reviewBrief #filterOptions:not([hidden]){grid-row:2}
+.reviewBrief .reviewFireBar small,.reviewBrief .reviewFireStats b:last-child{display:none}
+.reviewBrief .reviewFire{padding:10px 14px;margin:10px 0}
+.reviewBrief #reviewList article.resultCard{padding:12px 14px;gap:6px 14px}
+.reviewBrief #reviewList .resultBody p{margin:4px 0 0}
+.reviewBrief .reviewTotalLine{margin:12px 0;font-size:14px}
+@media(max-width:700px){
+ .reviewBrief .reviewTools.reviewCompact{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reviewBrief #reviewSearch{grid-area:2/1/3/-1}
+ .reviewBrief #moreFilters{grid-area:1/2}
+ .reviewBrief #filterOptions:not([hidden]){grid-row:3}
+ .reviewBrief .reviewCounts button{padding:8px;flex-wrap:wrap;gap:6px}
+ .reviewBrief #reviewList article.resultCard{padding:12px}
+ .reviewBrief .reviewTabs{display:flex;flex-wrap:wrap}
+ .reviewBrief .reviewTabs button{flex:1 1 94px}
+}
+
+.reportView{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.reportView .btn{white-space:normal;font-size:14px}
+.reportView [data-issue]{flex:1;justify-content:center;color:#a13826;background:#fff}
+.reportView [data-issue=wait]{color:#865209}
+.reportView [aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.reportView [hidden]{display:none}
+@media screen{
+ #reviewReport.reportBrief :is(.reportBasis,.reportPriorities,.reportCards,.reportDocs,#reportStatus,.reviewRefs),
+ .preflight:has(.reportBrief) .reviewTabs :is([data-land=reviewReport],[data-land=reviewFix],[data-land=reviewDelta],[data-land=reviewHistory]){display:none}
+ #reviewReport.reportBrief .reportFilters{grid-template-columns:1fr;margin:8px 0}
+ #reviewReport.reportBrief .reportPart{margin-top:14px}
+ #reviewReport.reportBrief .reportRow{padding:10px 0}
+}
+@media print{
+ #reviewReport.reportBrief :is(.reportBasis,.reportPriorities){display:none!important}
+}
+@media(max-width:650px){
+ .reportView #reportToggle{width:100%}
+ .reportView .btn{padding:8px 5px}
+}
+#lawScope{margin:12px 0;background:white;border:1px solid #c7ddd8;border-radius:14px;overflow-wrap:anywhere}
+#lawScope summary{cursor:pointer;color:#09695e;list-style:none}
+#lawScope summary::-webkit-details-marker{display:none}
+#lawScope>summary,.scopeFilters,.scopeMeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#lawScope>summary{padding:13px 16px;font-size:15px}
+#lawScope>summary strong{flex:1}
+#lawScope>summary span,.scopeFilters,.scopeFilters button{font-size:13px}
+#lawScope[open]>summary>svg:last-child,.scopeRow[open]>summary>svg{transform:rotate(180deg)}
+#scopeBody{border-top:1px solid #dbe6e4;padding:0 16px 14px}
+#scopeBody p{font-size:14px;line-height:1.55;margin:10px 0;color:#415c69}
+.scopeTools{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.scopeTools label{min-width:0;color:#405765;font-size:13px;font-weight:600}
+.scopeTools :is(input,select){display:block;width:100%;min-width:0;border:1px solid #becfce;padding:10px;border-radius:9px;font:inherit;color:#153846;background:white;margin-top:5px}
+.scopeFilters,.scopeMeta{justify-content:space-between;margin:12px 0}
+.scopeFilters label{display:flex;gap:7px;align-items:center}
+#scopeRelated{width:16px;height:16px;accent-color:#08675f;margin:0}
+.scopeMeta{font-size:14px}
+#lawScope small{display:block;font-size:12px;line-height:1.5;color:#526b77}
+.scopeRow{border-top:1px solid #dce6e6}
+.scopeRow>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 72px 20px;gap:12px;align-items:center;padding:12px 0;font-size:14px}
+.scopeRow>summary b{color:#173643;display:block;margin-top:3px}
+.scopeRow>summary:hover b,.scopeRow[open]>summary b{color:#00695d}
+.scopeKind{font-size:12px;font-weight:600;border-radius:7px;padding:5px 8px;background:#edf2f6;color:#435b69}
+.scopeKind.partial,.scopeKind.use{background:#e4f2ee;color:#135e54}
+.scopeKind.expert,.scopeKind.note,.scopeKind.city{background:#fff2d9;color:#855206}
+.scopeKind.missing{background:#ffe9e3;color:#983e27}
+.scopeDetail{background:#f5f9f8;padding:4px 14px 12px;border-radius:10px;margin-bottom:10px;font-size:14px}
+.scopeDetail a,.scopeText summary{display:inline-block;margin:9px 0;color:#00695d;text-decoration:underline}
+.scopeText p{white-space:pre-line;max-height:300px;overflow:auto}
+.scopeHit{padding:11px 0;border-top:1px solid #cededc}
+#scopeMore{margin:8px 0 14px}
+#scopeMore[hidden]{display:none}
+@media(max-width:770px){
+ .scopeTools{grid-template-columns:minmax(0,1fr);gap:8px}
+ .scopeRow>summary{grid-template-columns:minmax(0,1fr) auto 18px;gap:6px}
+ .scopeRow>summary span:first-child{grid-column:1/3}
+ .scopeRow>summary>svg{grid-column:3;grid-row:1/3}
+ .scopeKind{justify-self:start}
+ #lawScope>summary span{display:none}
+ #scopeBody{padding:0 10px 10px}
+}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.57</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.57 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -8988,12 +9115,12 @@ async function importRefs(file){
  }
 }
 const sources=()=>[
- {title:national,area:'Türkiye · Planlı alan',version:'01.07.2026 · Sürüm 24',article:'Madde 23 · Bahçe mesafeleri',detail:'Ayrık nizamlı tek bloklarda genel çekme mesafeleri için ön öneri verir. Uygulama imar planındaki hükümleri ayrıca kontrol edin.',law:national},
+ {title:national,area:'Türkiye · Planlı alan',version:'24.12.2026 · RG 33470',article:'Madde 23 · Bahçe mesafeleri',detail:'Ayrık nizamlı tek bloklarda genel çekme mesafeleri için ön öneri verir. Uygulama imar planındaki hükümleri ayrıca kontrol edin.',law:national},
  {title:lawFields[0][2][1],area:'Türkiye · Plansız alan',version:'17.10.2024 · Sürüm 8',article:'m. 2–5, 19, 46–47, 51–52 ve 63',detail:'Plansız alanlarda konum, kullanım, taban alanı ve yükseklik ön kontrolü. Üst ölçekli planı A02’de doğrulayın.',law:lawFields[0][2][1]},
  ...references]
 const technicalLaws=[
  {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 5 ve 8',detail:'Bina ve parsel otoparklarının düzeni, kullanım türüne göre otopark ihtiyacı.',slug:'otopark-yonetmeligi-7'},
- {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 19, 30–34, 38–41, 46, 48, Ek-5/B, 92, 94, 96',detail:'Kaçış yolları, çıkış kapasitesi, kaçış uzaklığı, merdivenler, yangın suyu ve yağmurlama.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
+ {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 19, 30–34, 38–41, 46–48, Ek-5/B, 92, 94, 96',detail:'Kaçış yolları, çıkış kapasitesi, kaçış uzaklığı, merdivenler, yangın suyu ve yağmurlama.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
  {id:'shelter',name:'Sığınak',title:'Sığınak Yönetmeliği',rg:'25.10.1988 / 19910',version:'07.11.2025',article:'m. 7 ve 8',detail:'Serpinti sığınağı gereken yerler, sığınak özellikleri ve yapım koşulları.',slug:'siginak-yonetmeligi'}
 ]
 function techLink(r){
@@ -10984,7 +11111,7 @@ function lawBox(){
  line(B('library','Kütüphaneden seç','btn','folders'),act('toEdges','Çekmelere git','link','arrow-right'))+'<p id="lawPlace"></p><div id="kmZone"></div>'+linkedSources()+statuteProject()+techProject()+'<div class="fields">'+lawFields.map(zoneField).join('')+'</div>'+
  '<small>Plan kapsamını ve belge sürümünü 01 bölümünde, nizamı üstte belirtin. İl tek başına planı belirlemez.</small>'+
  '<div id="lawInfo" role="status"></div><div id="upOptions"></div>'+
- '<details id="plannedMethod"><summary>Hesap yöntemi ve kaynak</summary>Yan ve arka cephelerde zeminin kısmen veya tamamen altında kalan katları hariç tutun. Zemin üzerinde kalan bodrumları dahil edin. Toplamı 3 m’ye bölün. Kalan 2,50 m’yi aşarsa bir kat eklenir. Farklı cephelerde ilgili kenara özel yükseklik girin. Yençok bu ölçülerin yerine geçmez. Kat bazında kademelenme, özel hükümler ve ana kitleler ayrıca incelenir.<p><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4" target="_blank" rel="noopener">PAİY m.23 · 01.07.2026 · Sürüm 24 ↗</a></p></details>')
+ '<details id="plannedMethod"><summary>Hesap yöntemi ve kaynak</summary>Yan ve arka cephelerde zeminin kısmen veya tamamen altında kalan katları hariç tutun. Zemin üzerinde kalan bodrumları dahil edin. Toplamı 3 m’ye bölün. Kalan 2,50 m’yi aşarsa bir kat eklenir. Farklı cephelerde ilgili kenara özel yükseklik girin. Yençok bu ölçülerin yerine geçmez. Kat bazında kademelenme, özel hükümler ve ana kitleler ayrıca incelenir.<p><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4" target="_blank" rel="noopener">PAİY m.23 · 24.12.2026 · RG 33470 ↗</a></p></details>')
 }
 function setback(side,face){
  const wait=why=>({why})
@@ -11896,7 +12023,7 @@ function capacityPage(){
  ${recap}<div id="capResult" aria-live="polite"></div>${sitePanel()}
  <div class="landgrid section capacity"><div>
  ${floorPanel()}<div id="capBasis"></div>
- ${box('Hesap dayanağı','<p><a target="_blank" rel="noopener" href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4">Planlı Alanlar İmar Yönetmeliği ↗</a> · 01.07.2026</p><p>Madde 4 ve 5/5–6 · Net parsel ve katsayılar<br>Madde 20/2–5 ve 23 · Taban alanı ve yaklaşma sınırları<br>Madde 21–22 · Katlar alanı ve emsal dışı kullanımlar</p><small>Toplam brüt inşaat alanı, emsal dışı alanlar ve ruhsat uygunluğu bu hesapta değerlendirilmez.</small>')}
+ ${box('Hesap dayanağı','<p><a target="_blank" rel="noopener" href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4">Planlı Alanlar İmar Yönetmeliği ↗</a> · 24.12.2026</p><p>Madde 4 ve 5/5–6 · Net parsel ve katsayılar<br>Madde 20/2–5 ve 23 · Taban alanı ve yaklaşma sınırları<br>Madde 21–22 · Katlar alanı ve emsal dışı kullanımlar</p><small>Toplam brüt inşaat alanı, emsal dışı alanlar ve ruhsat uygunluğu bu hesapta değerlendirilmez.</small>')}
  </div><div class="box">
  <h2>Parsel ve çekme sınırları</h2>
  <div id="capPlot"></div>
@@ -13641,6 +13768,169 @@ function fireSource(ctx){
   '<div class="zFacts">'+hazard+fact('Kapalı otopark',garage>=0?t.garage+' m²':'—')+fact('Asansörle alınan araç',Number.isInteger(cars)&&cars>=0?cars:'—')+'</div>'+
   '<p>'+esc(detail)+'</p><small>Kaçış mesafesi A09 sistem seçimine göre hesaplanır. Tesisat tasarımı ayrıca incelenir.</small></details></div>'+(warning?'<p class="needWarn">'+esc(warning)+'</p>':'')+'</section>'
 }
+// BYKHY 47 · Ölçüler seçilen A08 kaydından canlı okunur.
+function exitSources(c){
+ const sources=new Map([['entry',{label:'Bina girişi',door:c.a.entry}]])
+ for(const {u,k} of c.units)if(+k===c.floor)
+  sources.set('bb'+u.id,{label:'BB '+u.id+' '+(u.name||''),door:u.door})
+ return sources
+}
+function exitFields(c,f,yn){
+ const {data:v,floor}=c
+ const sources=exitSources(c)
+ const list=v.exitDoors||[]
+ const scope=(floor<0?f('continues','Normal merdiven bodruma devam ediyor mu?',yn)+(v.continues==='yes'?
+  f('served','Hizmet verilen kat (bodrum dahil)')+f('separation','Zeminde fiziki engel veya uygun yönlendirme var mı?',yn)+f('exception46','Konut için özel durum var mı?',yn):''):'')+f('doorScope','Katta kaçış kapısı',{yes:'Var',none:'Yok · Pafta incelemesi'})
+ if(v.doorScope!=='yes')return scope
+ return scope+(list.length?list:[{}]).map((x,i)=>{
+  const field=(key,label,opts)=>f(key,label,opts,x).replace('data-escape=','data-exit="'+i+'" data-door47=')
+  const src=sources.get(x.src),door=src?.door
+  const options={own:'Ayrı kapı'}
+  for(const [key,item] of sources)options[key]='A08 · '+esc(item.label)
+  const special=['stair','hall'].includes(x.role)
+  return '<fieldset class="exitDoor"><legend>K'+(i+1)+'</legend>'+
+   field('src','Ölçü kaynağı',options)+
+   (x.src==='own'?field('width','Net en (cm)')+field('height','Net yükseklik (cm)')+field('sill','Eşik var mı?',yn):
+    x.src?'<small>'+(src?'A08 · '+esc(door?.width||'—')+' × '+esc(door?.height||'—')+' cm · Eşik '+({yes:'var',no:'yok'}[door?.sill]||'belirsiz'):'Kaynak yok, yeniden seçin.')+'</small>':'')+
+   (x.src==='entry'?'' :field('leaf','Kanat',{single:'Tek',double:'Çift'}))+
+   field('role','Kapı işlevi',{space:'Mekân çıkışı',stair:'Kaçış merdiveni',hall:'Yangın güvenlik holü',corridor:'Kaçış koridoru',other:'Diğer kaçış kapısı'})+
+   field('ordinary','Dönel kapı ve turnike dışında mı?',yn)+
+   field('load','Mekân kullanıcı yükü (kişi)')+field('direction','Kaçış yönüne açılıyor mu?',yn)+
+   field('clear','Kanat geçişi engelliyor mu?',yn)+field('manual','Elle açılabilir ve kilitsiz mi?',yn)+
+   field('ground','Merdivenden tabii zeminde güvenli alana mı?',yn)+
+   field('push','Kaçış yönünde kolsuz açılıyor mu?',yn)+field('force','Açma kuvveti (N)')+
+   (special?field('same','Bu kattaki '+(x.role==='hall'?'hol':'merdiven')+' kaydıyla aynı kapı mı?',yn)+
+    (x.same==='no'?field('minutes','Dayanım (dk)')+field('smoke','Duman sızdırmaz mı?',yn):'')+
+    field('closing','Kendiliğinden kapanıyor mu?',yn)+field('rescue','Görevli dışarıdan girebilir mi?',yn):'')+
+   (list.length>1?'<button type="button" class="link" data-drop47="'+i+'">K'+(i+1)+' kaydını kaldır</button>':'')+'</fieldset>'
+ }).join('')+'<button type="button" class="btn" id="add47">+ Kapı ekle</button>'+
+ f('doorsComplete','Katın tüm kaçış kapıları girildi mi?',yn)
+}
+function exitChecks(c,row,test,wait,people){
+ const v=c.data,doors=v.exitDoors||[],sources=exitSources(c)
+ if(v.doorScope!=='yes'){
+  wait('47','Kaçış kapısı',v.doorScope==='none'?'Kapı yok beyanını paftada doğrulayın.':'Bilgi gerekli')
+  return
+ }
+ if(v.doorsComplete!=='yes'||!doors.length)wait('47','Katın kaçış kapıları','Kapı listesini tamamlayın.')
+ const used=new Set()
+ ;(doors.length?doors:[{}]).forEach((x,i)=>{
+  const label='K'+(i+1)+' · '
+  const num=k=>gapNumber(x[k])
+  const check=(ref,name,value,want,fix)=>{
+   if(!['yes','no'].includes(value))return wait(ref,label+name)
+   row(ref,label+name,value===want?'Sağlandı':fix,value===want?'':'zBad')
+  }
+  const src=sources.get(x.src)
+  const d=x.src==='own'?x:src?.door
+  if(x.src&&x.src!=='own'){
+   if(used.has(x.src))wait('47',label+'Kaynak','Aynı A08 kapısını iki kez saymayın.')
+   used.add(x.src)
+  }
+  if(d)row('47/1',label+'Kaynak',x.src==='own'?'Ayrı kapı':x.src==='entry'?'A08 · Bina girişi':'A08 · BB '+Number(x.src.slice(2)))
+  if(!d)wait('47/1',label+'Ölçü kaynağı','A08 kapısını kontrol edin veya ayrı kapı seçin.')
+  else{
+   const leaf=x.src==='entry'?d.leaf:x.leaf
+   if(!['single','double'].includes(leaf))wait('47/4',label+'Kanat sayısı')
+   test('47/1, 4',label+'Net en',gapNumber(d.width),80,leaf==='single'?120:Infinity,' cm')
+   test('47/1',label+'Net yükseklik',gapNumber(d.height),200,Infinity,' cm')
+   check('47/1','Eşik',d.sill,'no','Eşiği kaldırın.')
+  }
+  if(!x.role)wait('47',label+'Kapı işlevi')
+  check('47/1','Kapı tipi',x.ordinary,'yes','Dönel kapı veya turnike çıkış olamaz.')
+  check('47/2','Serbest geçiş',x.clear,'no','Kanadın geçişi engellemesini önleyin.')
+  check('47/2','Elle açma ve kilit',x.manual,'yes','Elle açılabilmeli ve kilitsiz olmalı.')
+  const load=num('load')
+  if(!(Number.isInteger(load)&&load>0))wait('47/2',label+'Mekân yükü')
+  else if(load>50)check('47/2','Açılış yönü',x.direction,'yes',load+' kişi · 50 aşıldı. Kaçış yönüne açılmalı.')
+  else row('47/2',label+'Mekân yükü',load+' kişi · 50 aşılmadı')
+  if(['hall','stair'].includes(x.role)){
+   const hall=x.role==='hall',prefix=hall?'h':''
+   if(x.same==='yes'&&hall&&(!v.type||v.type==='none'))wait('47/3',label+'Hol kaydı','Hol seçimini doğrulayın.')
+   if(['yes','no'].includes(x.same)){
+    const same=x.same==='yes'
+    // m.34/2 ve 38/3 daha sıkı. Dört kat eşitliğinde de bu şartı gevşetme.
+    test(hall?'47/3 · 34/2':'47/3 · 38/3',label+'Dayanım',same?gapNumber(v[prefix+'door']):num('minutes'),90,Infinity,' dk')
+    check('47/3','Duman sızdırmazlık',same?v[prefix+'smoke']:x.smoke,'yes','Duman sızdırmaz kapı sağlayın.')
+   }else wait('47/3',label+'Dayanım kaynağı')
+   check('47/3','Kendiliğinden kapanma',x.closing,'yes','Kendiliğinden kapanma düzeneği gerekli.')
+   check('47/3','Görevli erişimi',x.rescue,'yes','Görevlinin dışarıdan girişini sağlayın.')
+  }
+  const path=['stair','hall','corridor'].includes(x.role)
+  if(x.ground==='yes'||path&&people>100){
+   check('47/5','Kolsuz çıkış',x.push,'yes','Kaçış yönünde kol kullanmadan açılmalı.')
+   if(x.direction==='no'&&!(load>50))row('47/5',label+'Yön çelişkisi','Kaçış yönüne açılmalı.','zBad')
+  }else if(x.ground!=='no'||path&&!people)wait('47/5',label+'Zemin çıkışı veya kat yükü')
+  test('47/6',label+'Açma kuvveti',num('force')>0?num('force'):NaN,0,110,' N')
+ })
+}
+function exitRefresh(i){
+ drawLand(false)
+ const target=document.querySelector('[data-exit="'+i+'"]')||$('escape4')
+ target?.scrollIntoView({block:'nearest'})
+}
+document.addEventListener('click',ev=>{
+ if(step!==12||!ev.target.matches('#add47,[data-drop47]'))return
+ const v=fireContext().data
+ const doors=v.exitDoors??=[{}]
+ if(ev.target.id==='add47')doors.push({})
+ else if(doors.length>1&&confirm('Bu kapı kaydı kaldırılsın mı?'))doors.splice(+ev.target.dataset.drop47,1)
+ else return
+ v.doorsComplete=''
+ exitRefresh(doors.length-1)
+})
+const exitExamples=new WeakSet()
+function exitDemo(){
+ const prior=sampleMode?real:{d,sel}
+ startParcelExample()
+ real=prior
+ exitExamples.add(d)
+ openFire()
+ const c=fireContext()
+ Object.assign(c.a.entry,{leaf:'double',wide:'100',sill:'yes'})
+ Object.assign(c.data,{people:'51',doorScope:'yes',doorsComplete:'yes',exitDoors:[{src:'entry',role:'space',ordinary:'yes',load:'51',direction:'no',clear:'no',manual:'yes',ground:'no',force:'115'}]})
+ drawLand()
+ requestAnimationFrame(()=>$('escape4')?.scrollIntoView())
+}
+
+// A10 görünüm tercihleri proje verisine ve rapor hesaplarına girmez.
+const fireFull=new WeakSet()
+let fireEditor=null
+function setFirePanel(i){
+ const c=fireContext()
+ fireEditor=i===null?null:{owner:c.fire,floor:c.floor,i:Number(i)}
+ paintFireMode(c)
+}
+function paintFireMode(c){
+ const full=fireFull.has(d),main=$('floorFocus').closest('main')
+ main.classList.toggle('fireBrief',!full)
+ const toggle=$('fireMode')
+ toggle.textContent=full?'Sadece sorunları göster':'Tüm kontrolleri aç'
+ toggle.setAttribute('aria-expanded',String(full))
+ for(const panel of main.querySelectorAll('.firePanel')){
+  const editing=fireEditor?.owner===c.fire&&fireEditor.floor===c.floor&&fireEditor.i===Number(panel.dataset.firePanel)
+  panel.classList.toggle('editing',editing)
+  const button=panel.querySelector('.fireEdit')
+  button.setAttribute('aria-expanded',String(full||editing))
+  button.textContent=editing?'Kapat':'Düzenle'
+ }
+}
+document.addEventListener('click',ev=>{
+ const button=ev.target.closest('#fireMode,.fireEdit')
+ if(!button||step!==12)return
+ if(button.id==='fireMode'){
+  if(fireFull.has(d))fireFull.delete(d)
+  else fireFull.add(d)
+  fireEditor=null
+  auditFire()
+ }else{
+  const panel=button.closest('.firePanel')
+  setFirePanel(panel.classList.contains('editing')?null:panel.dataset.firePanel)
+  const target=panel.getClientRects().length?panel:$('fireMode')
+  target.scrollIntoView({block:panel.classList.contains('editing')?'start':'nearest'})
+  if(target!==panel)target.focus({preventScroll:true})
+ }
+})
 function firePage(){
  const ctx=fireContext()
  if(!ctx)return '<h1>Yangın Güvenliği</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
@@ -13651,9 +13941,9 @@ function firePage(){
   return '<label class="field">'+label+(opts?'<select'+attr+'>'+(key==='floor'?'':'<option value="">Seçin</option>')+(key==='floor'?opts:Object.entries(opts)).map(([v,s])=>'<option value="'+v+'" '+(obj[key]===v?'selected':'')+'>'+s+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[key])+'">')+'</label>'
  }
  const b=(k,l,o)=>f(k,l,o,fire)
- const card=(i,title,help,fields)=>'<section class="box aCard" id="escape'+i+'">'+
+ const card=(i,title,help,fields)=>'<section class="box aCard firePanel" data-fire-panel="'+i+'" id="escape'+i+'">'+
   (fireReturn?.group===i?act('returnReview','A11’e dön','link returnReview','arrow-left'):'')+
-  '<small>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</small>'+line('<h2>'+title+'</h2>','<b id="fireCount'+i+'"></b>')+'<p>'+help+'</p><div class="aGrid"><div class="aFields">'+fields+'</div><div class="aResults" id="fireOut'+i+'" aria-live="polite"></div></div></section>'
+  '<small>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</small>'+line('<h2>'+title+'</h2>','<span class="fireCountBox"><b id="fireCount'+i+'"></b><button type="button" class="link fireEdit" aria-controls="fireGrid'+i+'">Düzenle</button></span>')+'<p>'+help+'</p><div class="aGrid" id="fireGrid'+i+'"><div class="aFields">'+fields+'</div><div class="aResults" id="fireOut'+i+'" aria-live="polite"></div></div></section>'
  const common=data.source==='common'
  const floors=Object.keys(schedule).map(Number).sort((a,b)=>a-b)
  const selectFloor=floors.length>1?f('floor','İncelenen kat',floors.map(k=>[String(k),fireFloorName(k)]),{floor:String(floor)}):''
@@ -13672,11 +13962,11 @@ function firePage(){
  '<section class="box aCard fireSetup" id="floorFocus">'+
  '<div class="fireHead"><h2>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</h2>'+act('scanBack','Tüm katlara dön ↑','link')+'</div>'+
  '<small>A06 · '+(n||'—')+' kat + '+(z??'—')+' bodrum · Bina yüksekliği '+zFmt(h)+(floor===null?'':' · A07 · '+units.filter(v=>+v.k===floor).length+' bölüm')+'</small>'+
- '<div class="fireSetupFields">'+selectFloor+sharedData('fireScope','<div class="aFields">'+scope+'</div>',!confirmed)+
+ '<div class="fireSetupFields'+(confirmed&&fire.scope!=='other'?' completeScope':'')+'">'+selectFloor+sharedData('fireScope','<div class="aFields">'+scope+'</div>',!confirmed)+
  (floor<0?f('basement','Farklı kullanımlı bodrumda ortak merdiven?',yn):'')+'</div>'+
  (floor===null?act('stage8','A06’da kat bilgilerini tamamla','link'):'')+
- '<div class="fireLaw">'+law.title+' · '+technicalAction(law)+'</div></section>'+
- '<div class="needTiles" id="fireTiles"></div><p id="fireNote"></p>'+
+ '<div class="fireLaw'+(linked?' linked':'')+'">'+law.title+' · '+technicalAction(law)+'</div></section>'+
+ '<div class="fireToolbar"><strong id="fireBriefCount" aria-live="polite"></strong><button class="btn" type="button" id="fireMode"></button></div><div class="needTiles" id="fireTiles"></div><p id="fireNote"></p>'+
  card(0,'Kaçış mesafeleri','En uzun yürüyüş mesafelerini girin. Ortak yolu daire kapısından ölçün. Çıkmaz yoksa 0 girin.',
  f('inside','Daire içi (m)')+f('way','Ortak yol',{one:'Tek yön',two:'İki yön'})+f('path','Ortak yol (m)')+f('dead','Çıkmaz koridor (m)')+f('access','Merdivene veya açık alana doğrudan erişim?',yn))+
  card(1,'Çıkış ve merdiven sayısı','Kat kullanıcı yükünü Ek-5/A’ya göre belirleyin. Sığınak kişi sayısı ayrı hesaplanır. Tek merdivenin eni otomatik gelir.',
@@ -13687,6 +13977,7 @@ function firePage(){
  f('length','Sahanlık boyu (cm)')+f('steps','Kolda basamak adedi')+f('head','Baş kurtarma (cm)')+f('rise','Sahanlık kot farkı (cm)')+protection(false))+
  card(3,'Yangın güvenlik holü','Holle korunan merdiven sayısını ve incelenen tek holün ölçülerini girin. Genel holde kaçış yönünü, acil durum asansörü önünde en dar boyutu ölçün.',
  (floor<0?stairCount:'')+f('halls','Hollü merdiven')+f('type','İncelenen hol',{normal:'Genel hol',lift:'Acil durum asansörü önü',none:'Hol yok'})+f('area','Alan (m²)')+f('side','Boyut (m)')+protection(true)+f('finish','Yanıcı malzeme yok?',yn))+
+ card(4,'Kaçış yolu kapıları','BYKHY m. 47 · Net eni 90° açık kanattan ölçün. Mekân yükünü kat toplamından ayrı girin. A08 ölçülerini kaynak ekranında düzenleyin.',exitFields(ctx,f,yn)+act('stage10','A08 kapılarını aç','link'))+
  '<small id="notice"></small>'
 }
 function evaluateFire(c){
@@ -13701,7 +13992,7 @@ function evaluateFire(c){
  const outside=!linked?'Güncel yangın yönetmeliğini bağlayın.':!Number.isInteger(n)||n<1||n>250||!Number.isInteger(z)||z<0||z>100?'A06 kat bilgilerini tamamlayın.':!home||!['flat','house'].includes(fire.scope)?'Yeni ve yalnız konut kullanımlı yapı kapsamını doğrulayın.':floor===null||!n||z===null?'A06 kat bilgilerini tamamlayın.':''
  const blocked=outside||(floor<0?'Bodrum kaçışlarını ayrıca inceleyin. Üst kat sınırları uygulanmadı.':'')
  const notes=blocked||((exempt?'m. 48/1 · Normal merdivenle kaçış istisnası. ':'')+(!known?'m. 48/5 · Esas yüksekliği ve 21,50 / 30,50 / 51,50 m sınırlarına eşitlik durumunu inceleyin. ':'')+'Kat kapasitesi, özel durumlar ve diğer güzergâhlar ayrıca incelenir.')
- const groups=[[],[],[],[]]
+ const groups=[[],[],[],[],[]]
  let g=0
  const row=(ref,name,detail,state='')=>groups[g].push({ref,name,detail,state})
  const wait=(ref,name,detail='Bilgi gerekli')=>row(ref,name,detail,'zPending')
@@ -13806,6 +14097,24 @@ function evaluateFire(c){
    yes('34/2','Yanmaz yüzeyler','finish')
   }else row('34','Hol ölçüsü','Hol beyan edilmedi')
  }
+ if(!outside){
+  g=4
+  if(floor<0){
+   if(v.continues==='yes'){
+    checkBasement()
+   }else if(v.continues!=='no')wait('46/2','Bodrum merdiveni')
+   function checkBasement(){
+    yes('46/2-b','Zeminde engel veya yönlendirme','separation')
+    const count=int('served')
+    if(!(count>0)||count>n+z)wait('46/2-a','Hizmet verilen katlar','Bodrum dahil merdivenin hizmet verdiği katları doğrulayın.')
+    else if(count>4&&v.basement!=='yes'){
+     if(v.exception46==='no')test('46/2-a','Bodrum giriş holü',halls,1,Infinity)
+     else wait('46/2-a','Bodrum giriş holü','Konut istisnası ve holü paftada doğrulayın.')
+    }
+   }
+  }
+  exitChecks(c,row,test,wait,people)
+ }
  groups.forEach(items=>{
   if(blocked&&!items.length)items.push({name:'İnceleme bekliyor',ref:'48',detail:blocked,state:'zPending'})
  })
@@ -13905,24 +14214,49 @@ function auditFire(){
   const width=common?c.stair.width:c.data.source==='own'?c.data.width:null
   $('singleWidth').textContent='Tek merdiven · '+(common?'A08 · ':'')+(gapNumber(width)>0?width+' cm':'Kol eni bekleniyor')
  }
- $('fireNote').textContent=notes
+ const open=groups.flat().filter(it=>it.state&&it.name!=='İnceleme bekliyor')
+ const errors=open.filter(it=>it.state==='zBad').length
+ const pending=open.length-errors
+ const blocked=groups.some(group=>group.some(it=>it.name==='İnceleme bekliyor'))
+ const info=$('fireNote')
+ info.textContent=notes
+ info.classList.toggle('important',blocked||!known&&!exempt)
+ const counts=[errors&&errors+' ihlal',pending&&pending+' inceleme'].filter(Boolean).join(' · ')
+ $('fireBriefCount').textContent=c.id+' · '+fireFloorName(floor)+' · '+(counts||(blocked?'İnceleme gerekli':'Açık kontrol yok'))
+ paintFireMode(c)
  scanFire(c,result)
  $('fireTiles').innerHTML=groups.map((items,i)=>{
   const bad=items.filter(it=>it.state==='zBad').length,pending=items.filter(it=>it.state==='zPending').length
   const title=bad?bad+' ihlal':pending?pending+' inceleme':'0 ihlal'
   const label=bad+' ihlal · '+pending+' inceleme'
-  $('fireCount'+i).textContent=label
-  $('fireOut'+i).innerHTML=items.map(it=>'<div class="aLine fireLine '+it.state+'"><b>'+it.name+'<small>'+(it.ref.startsWith('Ek-')?'':'m. ')+it.ref+'</small></b><strong>'+it.detail+'</strong></div>').join('')
-  return '<button class="box '+(bad?'zBad':pending?'zPending':'')+'" data-land="fireJump'+i+'">'+['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü'][i]+'<strong>'+title+'</strong>'+(bad&&pending?'<span>'+pending+' inceleme</span>':'')+'</button>'
+  const panel=$('escape'+i)
+  const issues=items.filter(it=>it.state&&it.name!=='İnceleme bekliyor')
+  panel.classList.toggle('resolved',!issues.length)
+  panel.querySelector('.fireEdit').hidden=panel.querySelector('.aFields').hidden
+  $('fireCount'+i).textContent=fireFull.has(d)?label:[bad&&bad+' ihlal',pending&&pending+' inceleme'].filter(Boolean).join(' · ')||'Açık kontrol yok'
+  $('fireOut'+i).innerHTML=items.map(it=>'<div class="aLine fireLine '+(it.name==='İnceleme bekliyor'?'scopeMessage ':'')+it.state+'"><b>'+it.name+'<small>'+(it.ref.startsWith('Ek-')?'':'m. ')+it.ref+'</small></b><strong>'+it.detail+'</strong></div>').join('')
+  return '<button class="box '+(bad?'zBad':pending?'zPending':'')+'" data-land="fireJump'+i+'">'+['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü','Kaçış kapıları'][i]+'<strong>'+title+'</strong>'+(bad&&pending?'<span>'+pending+' inceleme</span>':'')+'</button>'
  }).join('')
 }
 document.addEventListener('input',ev=>{
+ const {exit,door47}=ev.target.dataset
+ if(step===12&&door47){
+  const v=fireContext().data
+  const item=(v.exitDoors??=[{}])[+exit]
+  if(!item)return
+  item[door47]=ev.target.value
+  if(['src','role','same'].includes(door47))exitRefresh(exit)
+  else auditFire()
+  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+  return
+ }
  const key=ev.target.dataset.escape
  if(step!==12||!key)return
  const {data,fire,store}=fireContext()
- if(key==='floor')store.floor=Number(ev.target.value)
+ if(key==='floor'){fireEditor=null;store.floor=Number(ev.target.value)}
  else (['scope','adjust','adjusted'].includes(key)?fire:data)[key]=ev.target.value
- if(['floor','source','adjust'].includes(key))drawLand(false)
+ if(key==='doorScope'||key==='continues')exitRefresh(0)
+ else if(['floor','source','adjust'].includes(key))drawLand(false)
  else auditFire()
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
@@ -15364,7 +15698,10 @@ function collectReview(pairs,cross=crossMode,summary){
  }finally{reviewModel=null;d=original}
 }
 function openFinding(r){
- const group=fireSections.get(r)
+ // Pafta kayıtları tek bir kontrol yerine birden fazla satırı temsil edebilir.
+ const focusRow=r.stage===10&&r.rows?.length?
+  (r.rows.find(x=>x.state==='bad')||r.rows.find(x=>['wait','review'].includes(x.state))||r.rows[0]):r
+ const group=fireSections.get(focusRow)
  if(r.stage===10&&group!==undefined){
   if($('filterFire'))fireReturn={owner:permitOwner(),group,filters:reviewSelection()}
  }
@@ -15389,7 +15726,10 @@ function openFinding(r){
  }
  drawLand()
  if(target)$('kmExterior')?.scrollIntoView({block:'start'})
- if(step===12&&group!==undefined&&$('escape'+group))$('escape'+group).scrollIntoView({block:'start'})
+ if(step===12&&group!==undefined&&$('escape'+group)){
+  setFirePanel(group)
+  $('escape'+group).scrollIntoView({block:'start'})
+ }
 }
 // A11.3 · Kaynak bilgisi puanlamadan sonra oluşturulur. Proje alanları URL olamaz.
 function reviewCatalog(){
@@ -15548,6 +15888,10 @@ let reviewDocs,reviewRefs
 let sheetMode=false
 const sheetStates={wait:'Teyit bekliyor',bad:'Pafta farkı',review:'Yeniden incele',ok:'Teyit edildi',skip:'Kapsam dışı'}
 function sheetTopic(r){
+ if(r.stage===10&&fireSections.get(r)===4){
+  if(r.title==='Kaçış kapısı'&&r.detail==='m. 47 · Bilgi gerekli'||r.title==='Bodrum merdiveni'||r.title==='İnceleme bekliyor'||r.title==='Kaçış kapıları')return
+  return ['Yangın tahliye planı · Kapılar','Kapı konumu, net ölçü, eşik, açılış ve varsa bodrum ayrımını paftada doğrulayın.']
+ }
  const t=r.title
  if(t.startsWith('Karaman · '))return ['Karaman · '+t.split(' · ').slice(2).join(' · '),'Pafta ve proje ölçülerini ilgili yerel plan maddesiyle karşılaştırın.']
  switch(r.stage){
@@ -15738,6 +16082,7 @@ function fixAction(r){
  if(r.state==='wait')return r.stage===11?'İlgili ruhsat belgesini veya beyanını doğrulayıp eksik kaydı tamamlayın.':
   'Eksik bilgiyi '+reviewCode(r.stage)+' kaynağında doğrulayıp girin.'
  if(r.stage===10){
+  if(fireSections.get(r)===4)return 'Kaçış kapısını ve güzergâhı paftada kontrol edin. '+r.detail
   if(/Hol alanı|Kaçış yönü|En dar boyut/.test(r.title))return 'Güvenlik holünü planda ölçün. Net ölçüleri ve hol düzenini sınırla karşılaştırın.'
   if(/Tek yön|Daire içi|Çıkmaz|Çift yön/.test(r.title))return 'Kaçış hattını yeniden ölçün. Çıkış yerlerini ve güzergâhı sınır değere göre düzenleyin.'
   return 'Yangın planındaki ölçü ve sistem seçimini kontrol edin. İlgili kaçış koşulunu sağlayacak şekilde projeyi düzeltin.'
@@ -15776,7 +16121,7 @@ function fixPage(entries,heading){
 // A11.7 · Karşılaştırma bilgileri hesap satırlarına yazılmaz.
 let deltaMode=false
 const fireSections=new WeakMap()
-const fireTopics=['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü']
+const fireTopics=['Kaçış mesafesi','Çıkış sayısı','Merdiven','Güvenlik holü','Kaçış kapıları']
 const deltaLabels={fixed:'Giderilen',ongoing:'Devam eden',new:'Yeni oluşan',unknown:'Doğrulanamayan'}
 function deltaRows(sets){
  const seen=new Map()
@@ -16066,7 +16411,10 @@ function reportPage(){
  }).join('')
  if(fixMode)return fixPage(entries,heading)
  return '<section id="reviewReport">'+heading+reportBuilding(summary.basis)+
-  '<p>Aynı ölçü birden fazla bölümde sayılabilir. Bu rapor resmî uygunluk kararı vermez.</p>'+
+  '<p>Aynı ölçü birden fazla bölümde sayılabilir. Bu rapor resmî uygunluk kararı vermez. Kontrol edilmeyen hükümler ve bekleyen teyitler uygun sayılmaz.</p>'+scopePanel()+
+  '<div class="reportView noprint"><button type="button" class="btn" id="reportToggle"></button>'+
+  '<button type="button" class="btn" data-issue="bad">Hatalar <b></b></button>'+
+  '<button type="button" class="btn" data-issue="wait">Eksik bilgi <b></b></button></div>'+
   '<div class="reportCards">'+cards.join('')+'</div>'+reportPriorities(sets)+
   '<p class="briefSources"><b>Kaynaklar</b> · '+docs.map(id=>esc(reviewDocs[id].name)+(reviewDocs[id].active?'':' (bağlı değil)')).join(' · ')+'</p>'+
   '<section class="reportDocs"><h2><button type="button" class="link noprint" id="docSwitch" aria-controls="docList" aria-expanded="false">Mevzuat ve kaynaklar ('+docs.length+') '+I('chevron-down')+'</button><span class="printSource">Mevzuat ve kaynaklar</span></h2><div id="docList" hidden>'+sources+'</div></section>'+
@@ -16152,6 +16500,21 @@ function prepareReportGroups(list){
 function bindReportFilters(group='',selection){
  const report=$('reviewReport'),scope=$('reportScope'),print=$('reportPrint')
  const status=$('reportStatus'),find=$('reportFind')
+ const toggle=$('reportToggle')
+ let brief=!!toggle&&!selection
+ const issues=report.querySelectorAll('[data-issue]')
+ if(brief)scope.value='filtered'
+ if(toggle)toggle.onclick=()=>{
+  brief=!brief
+  dropSelection()
+  group=status.value=''
+  scope.value=brief?'filtered':'all'
+  refresh()
+ }
+ for(const button of issues)button.onclick=()=>{
+  status.value=status.value===button.dataset.issue?'':button.dataset.issue
+  refresh()
+ }
  const docs=$('docSwitch')
  if(docs)docs.onclick=()=>{
   $('docList').hidden=!$('docList').hidden
@@ -16185,6 +16548,7 @@ function bindReportFilters(group='',selection){
   button.onclick=()=>editSheet(i,()=>{
    const state=status.value,term=find.value,output=scope.value
    drawLand(false,selection)
+   if(!brief&&!selection&&toggle)$('reportToggle').click()
    if(group&&!selection)document.querySelector('[data-report-group="'+group+'"]').click()
    $('reportStatus').value=state
    $('reportFind').value=term
@@ -16217,14 +16581,24 @@ function bindReportFilters(group='',selection){
  const cards=report.querySelectorAll('[data-report-group]')
  function refresh(){
   const query=find.value.trim(),term=query.toLocaleLowerCase('tr')
-  const active=!!(group||status.value||term)
+  const active=!!(brief||group||status.value||term)
+  const counts={bad:0,wait:0}
+  if(toggle){
+   report.classList.toggle('reportBrief',brief)
+   toggle.textContent=brief?'Tüm raporu aç':'Sadece hataları ve eksikleri göster'
+   toggle.setAttribute('aria-expanded',String(!brief))
+  }
   report.dataset.group=group
   let n=0
   const cited=new Set()
   for(const row of list){
    const {el,part,state,text}=row
    const match=fixMode||deltaMode?(!status.value||el.dataset.type===status.value):status.value==='open'?!['ok','skip'].includes(state):!status.value||status.value===state
-   const show=match&&(!group||group===part)&&(!selection||row.selected)&&text.includes(term)
+   // Pafta bölümünde wait, eksik veri değil çizim teyididir.
+   const relevant=!brief||state==='bad'||(state==='wait'&&part!=='2')
+   const included=relevant&&(!group||group===part)&&(!selection||row.selected)&&text.includes(term)
+   if(brief&&included)counts[state]++
+   const show=match&&included
    row.visible=show
    el.classList.toggle('reportHidden',!show)
    if(show){
@@ -16232,13 +16606,19 @@ function bindReportFilters(group='',selection){
     if(docs)for(const ref of reviewRefs[el.dataset.index])cited.add(ref.id)
    }
   }
+  for(const button of issues){
+   const key=button.dataset.issue
+   button.hidden=!brief
+   button.querySelector('b').textContent=counts[key]
+   button.setAttribute('aria-pressed',String(status.value===key))
+  }
   if(!active&&scope.value==='filtered')scope.value='all'
   const filtered=scope.value==='filtered',summary=scope.value==='summary'
   report.dataset.scope=scope.value
   scope.options[2].disabled=!active
   scope.options[2].textContent=active?'Filtrelenen · '+n:'Filtrelenen kayıtlar'
   print.disabled=filtered&&!n
-  clear.hidden=!active||summary
+  clear.hidden=summary||(brief?!term&&!status.value:!active)
   for(const {el,rows,count} of parts){
    const shown=rows.filter(row=>row.visible).length
    el.classList.toggle('reportHidden',!shown&&(rows.length>0||active))
@@ -16248,20 +16628,29 @@ function bindReportFilters(group='',selection){
   if(docs)for(const doc of $('docList').children)doc.classList.toggle('uncited',!cited.has(doc.dataset.doc))
   const topics=regroup?regroup():n
   const current=[...cards].find(card=>card.dataset.reportGroup===group)
-  const criteria=[current?.querySelector('strong').textContent,selection?.caption,status.value&&status.selectedOptions[0].textContent].filter(Boolean)
+  const criteria=[brief?(status.value==='bad'?'Hatalar':status.value==='wait'?'Eksik bilgiler':'Hatalar ve eksik bilgiler'):'',current?.querySelector('strong').textContent,selection?.caption,!brief&&status.value&&status.selectedOptions[0].textContent].filter(Boolean)
   if(query)criteria.push('Arama “'+query+'”')
   $('outputCaption').textContent=filtered?'Filtreli çıktı · '+n+' / '+total+' kayıt · '+criteria.join(' · '):
    summary?'Kısa özet · '+total+' kayıt':allLabel+' · '+total+' kayıt'
-  $('reportTotal').textContent=(!n&&active?'Bu filtrelere uyan kayıt yok.':(active?n+' / ':'')+total+' kayıt'+(topics<n?' · '+topics+' başlık':''))+
+  $('reportTotal').textContent=brief?
+   (n?n+' kayıt'+(topics<n?' · '+topics+' başlık':''):term||status.value?'Bu filtreye uyan kayıt yok.':'Hata veya eksik bilgi bulunmadı. Diğer incelemeler için tüm raporu açın.'):
+   (!n&&active?'Bu filtrelere uyan kayıt yok.':(active?n+' / ':'')+total+' kayıt'+(topics<n?' · '+topics+' başlık':''))+
    (active?' · '+(filtered?(n?'Çıktı yalnızca bu kayıtları içerir.':'Çıktı için filtreleri değiştirin.'):'Çıktı tüm kayıtları içerir.'):'')
  }
  for(const el of [status,find])el.oninput=refresh
- scope.onchange=refresh
+ scope.onchange=()=>{
+  if(brief&&scope.value!=='filtered'){
+   brief=false
+   status.value=''
+  }
+  refresh()
+ }
  clear.onclick=()=>{
   group=status.value=find.value=''
   dropSelection()
   refresh()
-  status.focus()
+  if(brief)issues[0].focus()
+  else status.focus()
  }
  for(const b of cards)b.onclick=()=>{
   group=group===b.dataset.reportGroup?'':b.dataset.reportGroup
@@ -16322,7 +16711,427 @@ function reviewFireSummary(){
   (unknown?'<p>'+unknown+' blokta kat bilgisi eksik. Tarama tamamlanmadı.</p>':'')+
   '<details id="reviewFloors"><summary>Blok ve katları incele</summary>'+rows+'<small>Bir katı seçerek A10’daki ilgili kontrolü açın. Eksik veriler uygunluk sayılmaz.</small></details></section>'
 }
+// A11 görünüm tercihi yalnız açık projede geçerlidir.
+const reviewFull=new WeakSet()
 let fireReturn=null
+// Mevzuat dizini. Ana başlık, alt koşul ve projedeki ölçüm ayrı tutulur.
+const scopeHeadings={
+ "plan": [
+  "Amaç",
+  "Kapsam",
+  "Dayanak",
+  "Tanımlar",
+  "Genel İlkeler",
+  "Parsel büyüklükleri",
+  "İfraz ve tevhit",
+  "Parsele ilişkin hükümler",
+  "Yol genişliklerine göre bina kat adetleri",
+  "Binalara kot verilmesine ilişkin esaslar",
+  "Yoldan kotlandırma",
+  "Tabii zeminden kotlandırma",
+  "Köşe başı parsellerde kotlandırma",
+  "İki yola bakan ara parsellerde kotlandırma",
+  "Bahçe tesviyelerine ilişkin esaslar",
+  "Ön bahçelerin tesviyesi",
+  "Yan bahçelerin tesviyesi",
+  "Arka bahçelerin tesviyesi",
+  "Parsel kullanım fonksiyonlarına göre yapılaşma koşulları",
+  "Taban alanı",
+  "Katlar alanı",
+  "Katlar alanı hesabına dâhil edilmeyen kullanımlar",
+  "Bahçe mesafeleri",
+  "Bir parselde birden fazla bina yapılması",
+  "Eksik katlı bina yapılması",
+  "Yapılaşmada idarenin yükümlülükleri",
+  "Yapı ünite fonksiyonlarına göre yapılaşma koşulları",
+  "Kat yükseklikleri",
+  "Yapı piyesleri ve ölçüleri",
+  "Bina girişleri ve rampaları",
+  "Merdivenler",
+  "Işıklıklar ve hava bacaları",
+  "Bacalar",
+  "Asansörler",
+  "Akaryakıt servis istasyonları",
+  "Su depoları",
+  "Fosseptikler",
+  "Korkuluklar",
+  "Kapı ve pencereler",
+  "Çatılar",
+  "Çıkmalar",
+  "Saçaklar",
+  "Bahçe duvarları",
+  "Kapıcı dairesi, bekçi odası ve kontrol kulübeleri",
+  "Portikler",
+  "Fırınlar",
+  "Pasajlar ve alışveriş merkezleri",
+  "Tuvaletler",
+  "Çay ocakları",
+  "Yığma, ahşap ve kâgir yapılarda aranan şartlar",
+  "Bodrumlar"
+ ],
+ "parking": [
+  "Amaç ve kapsam",
+  "Dayanak",
+  "Tanımlar",
+  "Genel esaslar",
+  "Bina ve parsel otoparklarının düzenlenme esasları",
+  "Bölge ve genel otoparkların düzenlenme esasları",
+  "Park et-devam et otoparklarının düzenlenme esasları",
+  "Otopark aranması gereken kullanımlar ve miktarları",
+  "Beş yıllık imar programları",
+  "Yapı ruhsatı ve kullanma izinlerinin verilmesi",
+  "Otoparkların amacı dışında kullanılamayacağı",
+  "Otopark bedelinin tespit, tahakkuk ve tahsili",
+  "Otopark hesabından yapılacak harcamalar",
+  "Yürürlükten kaldırılan mevzuat",
+  "Sorumlu idare",
+  "Yürürlük",
+  "Yürütme"
+ ],
+ "shelter": [
+  "Amaç",
+  "Kapsam",
+  "Yasal dayanak",
+  "Sığınak",
+  "Kullanacaklara göre sığınak çeşitleri",
+  "Kullanım amacına göre sığınak çeşitleri",
+  "Serpinti sığınaklarının yapılacakları yer, tesis ve yapılar",
+  "Serpinti sığınaklarının özellikleri ve yapılışları",
+  "Sığınakların kimler tarafından yaptırılacağı",
+  "Gerektiğinde genel sığınak olarak kullanılacak yerler",
+  "Sığınakların bakımı, muhafazası ve denetimi",
+  "Sığınak alanlarının kayıt edilmesi",
+  "Sığınakların tapuya tescili",
+  "Yapı ruhsat ve kullanma izinlerinin verilmesi",
+  "Genel sığınak alanlarına ilişkin hususlar",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Sorumlu makam",
+  "Görüş alma",
+  "Cezai hüküm",
+  "Yürürlükten kaldırma",
+  "Yürürlük",
+  "Yürütme"
+ ],
+ "fire": [
+  "Amaç",
+  "Kapsam",
+  "Dayanak",
+  "Tanımlar",
+  "İlkeler",
+  "Görev, yetki ve sorumluluk",
+  "Genel sorumluluklar ve yasaklar",
+  "Kullanım sınıfları",
+  "Konutlar",
+  "Konaklama amaçlı binalar",
+  "Kurumsal binalar",
+  "Büro binaları",
+  "Ticaret amaçlı binalar",
+  "Endüstriyel yapılar",
+  "Toplanma amaçlı binalar",
+  "Depolama amaçlı tesisler",
+  "Yüksek tehlikeli yerler",
+  "Karışık kullanım amaçlı binalar",
+  "Bina tehlike sınıflandırması",
+  "Binanın inşası",
+  "Binaların yerleşimi",
+  "Binaya ulaşım yolları",
+  "Bina taşıyıcı sistemi stabilitesi",
+  "Yangın kompartımanları",
+  "Yangın duvarları",
+  "Döşemeler",
+  "Cepheler",
+  "Çatılar",
+  "Binalarda kullanılacak yapı malzemeleri",
+  "Kaçış güvenliği esasları",
+  "Kaçış Yolları",
+  "Çıkış kapasitesi ve kaçış uzaklığı",
+  "Kaçış yolu sayısı ve genişliği",
+  "Yangın güvenlik holü",
+  "Kaçış yolları gerekleri",
+  "Korunumlu iç kaçış koridorları ve geçitler",
+  "Dış kaçış geçitleri",
+  "Kaçış merdivenleri",
+  "Acil çıkış zorunluluğu",
+  "Kaçış merdiveni yuvalarının yeri ve düzenlenmesi",
+  "Kaçış merdiveni özellikleri",
+  "Dış kaçış merdivenleri",
+  "Dairesel merdiven",
+  "Kaçış rampaları",
+  "Kaçış merdiveni havalandırması",
+  "Bodrum kat kaçış merdivenleri",
+  "Kaçış yolu kapıları",
+  "Konutlar",
+  "Sağlık yapıları",
+  "Oteller, moteller ve yatakhaneler",
+  "Toplanma amaçlı binalar"
+ ],
+ "rural": [
+  "Amaç",
+  "Kapsam",
+  "Çevre düzeni planı kapsamında kalan alanlar",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Parsel büyüklükleri ve bina cepheleri",
+  "Bahçe Mesafeleri",
+  "İfraz",
+  "Başlık doğrulanacak",
+  "Parselde Birden Fazla Yapı Yapılıp Yapılamayacağı",
+  "Yapı Yerinin Tayini",
+  "Bina Derinlikleri",
+  "Bina Yükseklikleri",
+  "Binalara Kot Verilmesi",
+  "Bazı Yapılarda Aranacak Şartlar",
+  "Çıkmalar",
+  "Işıklıklar ve Hava Bacaları",
+  "Konutlarda bulunması gereken piyesler ve koridorlar",
+  "İç Yükseklikler",
+  "Pencereler",
+  "Kapılar",
+  "Merdivenler",
+  "Bacalar",
+  "Kapalı Çarşılar ve Pasajlar",
+  "Sıhhi Tesisler",
+  "Bodrumlar",
+  "Bahçe Duvarları",
+  "Şantiye Binaları",
+  "Yapı Ruhsat İşleri",
+  "Kamuya Ait Yapı ve Tesisler",
+  "Proje Değişiklikleri",
+  "Sanayi Yapıları",
+  "Esaslı Tamirler",
+  "Adi Tamir",
+  "İskele kurulması",
+  "Köy ve mezraların yerleşik alanı ve civarı ile kırsal yerleşik alanlar ve civarının tespiti",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak",
+  "Bina Cephe ve İstikametleri",
+  "Komşu Mesafeleri",
+  "Binalara Kot Verilmesi",
+  "Yapı Şartları",
+  "Başlık doğrulanacak",
+  "Başlık doğrulanacak"
+ ]
+}
+const scopeKinds={partial:'Kısmi kontrol',use:'Kullanıma bağlı',missing:'Henüz kontrol edilmiyor',city:'Belediye teyidi',expert:'Pafta / uzman',note:'Belge / koşul',pending:'Tarama bekliyor'}
+const scopeNames={plan:'Planlı Alanlar · PAİY',karaman:'Karaman Merkez',fire:'Yangın · BYKHY',shelter:'Sığınak',parking:'Otopark',statute:'3194 İmar Kanunu',rural:'Plansız Alanlar',access:'Erişilebilirlik'}
+function scopeCatalog(){
+ const rows=[]
+ function add(doc,no,title,kind='pending',note='',source=null){
+  rows.push({doc,no:String(no),title,kind,note,source,hits:[]})
+ }
+ // Kapsam metni yalnız uygulamada bulunan işlemi anlatır.
+ const checks={
+  plan:{
+   4:'A06 kot ve yükseklik tanımları ile A09 alan hesabında kullanılan tanımlar.',
+   5:'A02–A04 oturum ve emsal hesabı. Özel plan kararları ayrıca incelenir.',
+   20:'A02–A05 taban alanı ile izin verilen oturumun karşılaştırılması.',
+   21:'A02–A05 emsale esas alan sınırı ve A11 karşılaştırması.',
+   22:'Beyan edilen alanlar hesapta kullanılır. Her istisnanın dayanağını ve düşümünü paftadan doğrulayın.',
+   23:'A02 bahçe mesafesi önerisi ve A05 yerleşim denetimi. Özel plan hükümlerini kontrol edin.',
+   24:'A05 bloklar arası açıklık. İstisnaları ve yapı düzenini paftadan doğrulayın.',
+   28:'A06 kullanım türü, kat ve net yükseklik. Sanayi asma katı gibi özel durumlar ayrıca incelenir.',
+   29:'A07 piyes alanı ve dar kenar. Doğal aydınlatma ve havalandırma ayrıca incelenir.',
+   30:'A08 giriş ve rampa ölçüleri. Sahanlık ve kesintisiz erişim için pafta gerekir.',
+   31:'A08 merdiven ölçüleri. A10 kaçış merdiveninin koşullarını ayrıca denetler.',
+   34:'A08 asansör ihtiyacı ve ölçüleri. Özel kullanım koşulları için uzman teyidi alın.',
+   36:'A09 konut su deposu. Yerel koşullar ve tesisat tasarımı ayrıca incelenir.',
+   39:'A08 giriş ve bölüm kapılarının ölçüleri. Görseldeki pencereler bu ölçümleri karşılamaz.'
+  },
+  fire:{
+   19:'A09 yangın suyu hesabında tehlike sınıfı beyanı.',
+   32:'A10 konutta çıkış kapasitesi ve kaçış uzaklığı. Kullanıcı yükünü teyit edin.',
+   33:'A10 çıkış sayısı ve genişlikleri. Güzergâhı paftayla karşılaştırın.',
+   34:'A10 yangın güvenlik holü ve kapı koşulları.',
+   38:'A10 kaçış merdiveni ve kapı kontrolleri.',
+   39:'A10 konutlarda gerekli çıkış sayısının ön kontrolü.',
+   40:'A10 kaçış merdiveninin yerleşimine ilişkin kontroller. Konumu paftadan doğrulayın.',
+   41:'A10 kaçış merdiveni ölçüleri ve A08 ile genişlik karşılaştırması.',
+   46:'A10 m. 46/2 kapsamında zeminde yönlendirme veya engel ve hol ön kontrolü. Bodrumun diğer koşulları açık.',
+   47:'A08 ve A10 kapı eni, yüksekliği, eşik, açılma yönü ve donanım. Yeni konut kapsamı. Mekân yükünü ve kapı beyanlarını doğrulayın.',
+   48:'A10 konut koşulları. Karma kullanım ve mevcut binalar ayrıca incelenir.'
+  },
+  parking:{5:'A03 yerleşim ve park yeri ölçüleri. A09 erişim ve kapasite. Manevrayı paftada doğrulayın.',8:'A09 konut brüt alanından ihtiyaç hesabı. Karma kullanım ve yerel kararlar ayrıca incelenir.'},
+  shelter:{7:'A09 yalnız konutta bağımsız bölüm sayısına göre ihtiyaç. Karma kullanımlar ayrıca incelenir.',8:'A09 kişi sayısı ve ayrılan net alan. Sığınağın net yüksekliği, havalandırması ve donanımı ayrıca incelenir.'},
+  rural:{19:'A02 yerleşik alan oturum kontrolü. Parsel ve derinlik koşulları idareyle incelenir.',51:'Köy yerleşik alanında kullanım ve taban alanı ön kontrolü.'}
+ }
+ for(const [doc,topics] of Object.entries(scopeHeadings)){
+  topics.forEach((title,i)=>{
+   const n=i+1,info=checks[doc]?.[n]
+   if(doc==='fire'&&n===18)add(doc,n,title,'missing','A10 konut kontrolleri karma kullanımlı yapının tamamını değerlendirmez. Her kullanımın koşullarını ayrıca inceleyin.')
+   else if(doc==='plan'&&n===32)add(doc,n,title,'missing','Oda ile ışıklık bağlantısı, ortak ışıklık ölçüleri, doğrudan ışık ve hava alma koşullarını paftadan inceleyin.')
+   else if(doc==='plan'&&[40,41,42].includes(n))add(doc,n,title,'expert','A08’deki Karaman yerel kontrolü bu ulusal maddenin bütün koşullarını kapsamaz.')
+   else if(doc==='plan'&&n>=10&&n<=14)add(doc,n,title,'expert','A06 kot referansını gösterir. Yol, tabii zemin ve seçilen kotun paftayla uyumunu inceleyin.')
+   else if(doc==='rural'&&[2,3,4,5,20,46,47].includes(n))add(doc,n,title,'city','A02 için yerleşim sınırı, üst ölçekli kararlar ve yapılaşma koşullarını idareyle teyit edin.')
+   else add(doc,n,title,info?'partial':'pending',info)
+  })
+ }
+ for(const [doc,no,title,note] of [
+  ['rural',52,'Köy yerleşik alanı','Kat ve yükseklik ön kontrolü.'],
+  ['rural',63,'İskân dışı alan','Seçilen kullanım için alan ve kat sınırları.'],
+  ['parking','Ek-1','Otopark miktarları','A09 konut birimlerinin brüt alanından araç ihtiyacı.'],
+  ['fire','Ek-5/A','Kullanıcı yükü','A10 kullanıcı yükü beyanını ve kullanım türünü doğrulayın.'],
+  ['fire','Ek-5/B','Kaçış uzaklığı','A10 kullanım ve yağmurlama durumuna göre mesafe karşılaştırması.'],
+  ['fire',92,'Yangın suyu','A09 yangın suyu ön hesabı. Tesisat projesi ayrıca incelenir.'],
+  ['fire',94,'Yangın dolapları','A09–A10 ortak sistem ön kontrolü. Tesisat projesi ayrıca incelenir.'],
+  ['fire',96,'Yağmurlama','A09 ve A10 sistem ve ihtiyaç karşılaştırması.'],
+  ['fire','Ek-8','Su ihtiyacı','A09 yangın suyu kapasitesi ön kontrolü.']
+ ])add(doc,no,title,'partial',note)
+ // Ayrı gösterilen alt koşullar ana başlığın sonucunu devralmaz.
+ for(const [doc,no,title,note] of [
+  ['shelter','8/a','Sığınağın net yüksekliği','A06 kat yüksekliği yerine sığınağın bitmiş net yüksekliğini ölçün.'],
+  ['shelter','7/b–c','Konut dışı ve karma kullanım','Kullanım türüne göre zorunluluğu ayrıca inceleyin.'],
+  ['parking','5/1-j','Elektrikli araç şarj yerleri','Ruhsat kapsamı, zorunlu yer sayısı ve donanımlı yerleri karşılaştırın.'],
+  ['fire','46/1','Bodrum katların kaçış koşulları','Bodrum kaçış düzenini ayrıca kontrol edin. Zemindeki yönlendirme kontrolü tek başına yeterli olmaz.']
+ ])add(doc,no,title,'missing',note)
+ add('access','TS 9111','Bina içinde erişilebilir güzergâh','expert','A08 rampa ölçülerinin yanında sahanlık, koruma ve kesintisiz erişimi paftadan doğrulayın.')
+ add('access','TS 12576','Bina dışından girişe erişim','expert','A03 ve A09 park yeri, transfer alanı ve giriş bağlantısını inceleyin. Standartların tam metin taraması bekliyor.')
+ for(const s of statuteIndex){
+  const n=Number(s.label.replace(/^Madde /,''))
+  const info=permitTitles[n]||({35:'Ön bahçede kazı',36:'Sığınak ve personel konutu',37:'Otopark'})[n]
+  add('statute',n?String(n):s.label,s.topic,info?'partial':'pending',info?'3194 · '+info+' için beyan ve proje ön kontrolü. Belgelerin geçerliliğini idareyle teyit edin.':'',s)
+ }
+ for(const x of kmIndex){
+  const kind=({'Kısmi ölçü kontrolü':'partial','Kullanıma bağlı kontrol':'use','Koşul veya belge hatırlatması':'note'})[kmCoverage(x.id)]||'expert'
+  const city=['Y3','Y4','Y5','Y6','Y7','Y10','Y13','Y17','Y19','Y23','Y24','Y25','Y26','Y27','Y29','Y30','Y36','Y41','G31'].includes(x.id)
+  const note=x.id==='Y17'?'Tevhit, kullanım kararı ve ifraz hattını belediye ile teyit edin.':
+   ['Y29','Y30'].includes(x.id)?'Otomatik indirim uygulanmaz. Belediye kararını ve koşulları inceleyin.':
+   kind==='partial'?'Yalnız tanımlı ölçüler karşılaştırılır. Diğer bentleri ayrıca inceleyin.':
+   kind==='use'?'A02 kullanım kararının paftayla eşleştiğini doğrulayın.':'A02’de plan paftası ile birlikte inceleyin.'
+  add('karaman',x.id,kmShort(x),kind,note,x)
+  rows[rows.length-1].city=city
+ }
+ return rows
+}
+// A11 temel sonuçları kaynaklaştırılır. A12 pafta ve çapraz satırları ikinci kez sayılmaz.
+function scopeMatch(ref){
+ if(ref.id==='karaman'){
+  const m=ref.ref.match(/^(Genel|Yapılaşma|Kentsel çalışma) ([\d., –]+)/)
+  if(!m)return []
+  const result=new Set()
+  for(const part of m[2].split(',')){
+   const [start,end]=part.trim().split('–').map(n=>parseInt(n,10))
+   for(let n=start;n<45&&n<=(end||start);n++)result.add(m[1][0]+n)
+  }
+  return [...result]
+ }
+ if(ref.ref.startsWith('Ek-'))return [ref.ref]
+ // Kanun m. 23/1-b ve 2 aynı maddenin fıkralarıdır. m. 28 gibi ek atıfları reviewReferences ayrı verir.
+ if(ref.id==='statute'&&ref.ref.includes('/'))return [String(parseInt(ref.ref,10))]
+ const keys=[]
+ for(const part of ref.ref.split(/, | ve /)){
+  const m=part.match(/^(\d+)(?:–(\d+))?/)
+  if(!m)continue
+  // 34/1, 4 gibi ikinci fıkraları yeni bir madde sayma.
+  if(keys.length&&ref.ref.startsWith('34/1, 4')&&part==='4')continue
+  const from=Number(m[1]),end=m[2]?Number(m[2]):from
+  for(let n=from;n<=end&&n<500;n++)keys.push(String(n))
+ }
+ return keys
+}
+function scopePanel(){
+ return '<details id="lawScope" class="noprint"><summary>'+I('files')+'<strong>Mevzuat kapsamı</strong><span>Madde ara</span>'+I('chevron-down')+'</summary><div id="scopeBody"></div></details>'
+}
+function bindLawScope(count){
+ const panel=$('lawScope')
+ if(!panel)return
+ const body=$('scopeBody')
+ function setup(){
+  if(!panel.open||body.childElementCount)return
+  const rows=scopeCatalog(),map=new Map(rows.map(r=>[r.doc+':'+r.no,r]))
+  for(let i=0;i<count;i++){
+   for(const ref of reviewRefs[i]){
+    for(const no of scopeMatch(ref)){
+     const r=map.get(ref.id+':'+no)
+     if(r&&!r.hits.includes(i)){
+      r.hits.push(i)
+      if(r.doc==='karaman'&&reviewItems[i].title.includes('Belediye teyidi'))r.city=true
+     }
+    }
+   }
+  }
+  const docs={...reviewDocs,karaman:{...kmDoc,active:kmOn()}}
+  const opt=(set,all)=>'<option value="">'+all+'</option>'+Object.entries(set).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')
+  body.innerHTML='<p>Bu dizin programın hangi koşulları denetlediğini gösterir. Atıf yapılan maddelerin tüm bentleri denetlenmiş olmayabilir.</p>'+
+   '<div class="scopeTools"><label>Madde veya konu<input type="search" id="scopeTerm" placeholder="Örn. Y17, 8/a, kaçış"></label>'+
+   '<label>Kaynak<select id="scopeDoc">'+opt(scopeNames,'Tüm kaynaklar')+'</select></label>'+
+   '<label>Kontrol kapsamı<select id="scopeKind">'+opt(scopeKinds,'Tüm durumlar')+'</select></label></div>'+
+   '<div class="scopeFilters"><label><input type="checkbox" id="scopeRelated"> Yalnız bu projede atıf yapılanlar</label><button type="button" class="link" id="scopeClear">Temizle</button></div>'+
+   '<div class="scopeMeta"><b id="scopeCount" role="status"></b><small id="scopeVersion"></small></div>'+
+   '<div id="scopeList"></div><button type="button" class="btn" id="scopeMore">Daha fazla göster</button>'+
+   '<small>Atıflar filtrelenmemiş A11 aşama sonuçlarından gelir. Çapraz kontroller ve pafta teyitleri ayrıca incelenir. Tarama bekleyen başlıklarda kapsam kesinleşmemiştir. Dizin tüm mevzuatı içermez. Güncel metni, ekleri ve yürürlük tarihini resmî kaynaktan doğrulayın.</small>'
+  const term=$('scopeTerm'),doc=$('scopeDoc'),kind=$('scopeKind'),related=$('scopeRelated'),more=$('scopeMore')
+  const label=r=>r.doc==='karaman'?r.no+' · '+r.source.title:/^\d/.test(r.no)?'m. '+r.no:r.no
+  const title=r=>scopeNames[r.doc]+' · '+label(r)
+  for(const r of rows)r.search=kmFold([title(r),r.title,r.note,r.source?.lines?.join(' '),docs[r.doc]?.title].join(' '))
+  function detail(r){
+   const src=docs[r.doc]
+   const reference=r.doc==='statute'?statuteLink(r.source.page,'Kanunu aç · s. '+r.source.page+' ↗'):
+    r.doc==='karaman'?'<details class="scopeText"><summary>Plan notunu oku · '+kmPageRef(r.source)+'</summary><p>'+esc(r.source.lines.join('\n'))+'</p></details>':
+    src?.slug?techLink(src):''
+   const hits=r.hits.map(i=>{
+    const item=reviewItems[i]
+    const cite=reviewRefs[i].filter(x=>x.id===r.doc&&scopeMatch(x).includes(r.no)).map(x=>referenceLabel(x,reviewDocs))
+    const path=[reviewCode(item.stage),resultPlace(item),...cite,reviewStates[item.state]].filter(Boolean).join(' · ')
+    return '<div class="scopeHit"><small>'+esc(path)+'</small><b>'+esc(findingTitle(item))+'</b><p>'+esc(item.detail)+'</p>'+
+     '<button type="button" class="link" data-scope-hit="'+i+'">İlgili aşamayı aç '+I('arrow-right')+'</button></div>'
+   }).join('')
+   return '<div class="scopeDetail"><p>'+esc(r.note||'Bu başlığın otomasyon kapsamı doğrulanmadı. Projeye uygulanabilirliğini ve alt bentlerini inceleyin.')+'</p>'+
+    (src?'<small>'+esc(src.version)+' · '+(src.active?'Kaynak projeye bağlı':'Kaynak projeye bağlı değil')+'</small>':'')+reference+
+    (hits||'<small>Bu başlığa ait A11 atfı yok. Uygunluk sonucu çıkarılamaz.</small>')+'</div>'
+  }
+  let matches=[],shown=0
+  function next(){
+   const page=matches.slice(shown,shown+8)
+   page.forEach(r=>{
+    const el=document.createElement('details')
+    el.className='scopeRow'
+    el.innerHTML='<summary><span><small>'+esc(title(r))+'</small><b>'+esc(r.title)+'</b></span>'+
+     '<span class="scopeKind '+r.kind+'">'+scopeKinds[r.kind]+(r.city?' · Belediye teyidi':'')+'</span><small>'+(r.hits.length?r.hits.length+' atıf':'Atıf yok')+'</small>'+I('chevron-down')+'</summary>'
+    el.ontoggle=()=>{if(el.open&&!el.querySelector('.scopeDetail'))el.insertAdjacentHTML('beforeend',detail(r))}
+    $('scopeList').append(el)
+   })
+   shown+=page.length
+   more.hidden=shown>=matches.length
+   $('scopeCount').textContent=matches.length?shown+' / '+matches.length+' başlık':'Eşleşen başlık yok'
+  }
+  function update(){
+   const words=kmFold(term.value.trim()).replace(/\b(?:madde|m\.)\s*(?=\d)/g,'').split(/\s+/)
+   matches=rows.filter(r=>(!doc.value||r.doc===doc.value)&&(!kind.value||r.kind===kind.value||kind.value==='city'&&r.city)&&(!related.checked||r.hits.length)&&
+    words.every(w=>/^(?:[gyk]?\d+)(?:\/\S+)?$/.test(w)?(kmFold(r.no)===w||w==='3194'&&r.doc==='statute'||r.no.endsWith(' '+w)):r.search.includes(w)))
+   const rank=r=>r.hits.some(i=>reviewItems[i].state==='bad')?0:r.hits.length?1:r.kind==='missing'?2:3
+   if(!doc.value)matches.sort((a,b)=>rank(a)-rank(b))
+   const src=docs[doc.value]
+   $('scopeVersion').textContent=(src?src.version+' · '+(src.active?'Projeye bağlı':'Bağlı değil'):'Başlık sayısı uygunluk oranı vermez.')+
+    (['plan','fire','rural'].includes(doc.value)?' Dizin m. 51 sonrası için yalnız seçili başlıkları içerir.':'')
+   shown=0
+   $('scopeList').replaceChildren()
+   next()
+  }
+  term.oninput=doc.onchange=kind.onchange=related.onchange=update
+  more.onclick=next
+  $('scopeClear').onclick=()=>{term.value=doc.value=kind.value='';related.checked=false;update();term.focus()}
+  body.onclick=e=>{
+   const button=e.target.closest('[data-scope-hit]')
+   if(button)openFinding(reviewItems[Number(button.dataset.scopeHit)])
+  }
+  update()
+ }
+ panel.ontoggle=setup
+ if(new URLSearchParams(location.search).get('kapsam')==='1'&&!scopePreviewOpened){
+  scopePreviewOpened=true
+  panel.open=true
+  setup()
+ }
+}
+let scopePreviewOpened=false
 function reviewPage(){
  reviewDocs=reviewCatalog()
  if(reportMode)return '<section class="preflight">'+reviewTabs()+reportPage()+'</section>'
@@ -16338,10 +17147,10 @@ function reviewPage(){
  const base=!sheetMode&&!crossMode
  return '<section class="preflight"><div class="cap">A11 · '+esc(d.title)+' / '+alt+'</div>'+
  line('<h1>Ön Kontrol</h1>',sampleMode?'':act('reviewDemo','Örneği incele','btn'))+
- reviewTabs()+(base?reviewFireSummary():'')+
+ reviewTabs()+(base?scopePanel()+'<div class="reviewView"><button type="button" id="reviewToggle" class="btn" aria-controls="reviewList"></button><span id="reviewPending"></span></div>'+reviewFireSummary():'')+
  (sheetMode?'<p>Çizimi açıp proje değerleriyle karşılaştırın. Teyitler elle girilir. Hesap sonuçları ve ruhsat durumu değişmez.</p>'+
  '<small id="sheetInfo" role="status"></small>'+
- (!d.building?'<p>Pafta listesi için önce bir yerleşim seçin.</p>'+act('stage6','A04 · Alternatifler','btn'):''):crossMode?'<p>Seçili alternatifte iki aşamanın verilerini karşılaştırın. İnceleme gerektiren beyan farkları tek başına ihlal sayılmaz.</p>':'<p>Sayılar kontrol kayıtlarını gösterir. Plan teyidi bekleyen sonuçlar ön hesaptır. Resmî uygunluk kararı verilmez.</p>')+
+ (!d.building?'<p>Pafta listesi için önce bir yerleşim seçin.</p>'+act('stage6','A04 · Alternatifler','btn'):''):crossMode?'<p>Seçili alternatifte iki aşamanın verilerini karşılaştırın. İnceleme gerektiren beyan farkları tek başına ihlal sayılmaz.</p>':'<p class="reviewIntro">Sayılar kontrol kayıtlarını gösterir. Plan teyidi bekleyen sonuçlar ön hesaptır. Resmî uygunluk kararı verilmez.</p>')+
  '<div class="reviewCounts'+(sheetMode?' sheetCounts':'')+'">'+counts.map(([s,n])=>'<button type="button" data-result="'+s+'"><b>'+n+'</b>'+states[s]+'</button>').join('')+'</div>'+
  '<div class="reviewTools'+(base?' reviewCompact':'')+'">'+
  (base?'<div class="reviewScope"><button type="button" data-result="open">Açık işler</button><button type="button" data-result="all">Tüm kayıtlar</button></div>':
@@ -16392,20 +17201,22 @@ function reviewCard(indices,states){
 }
 // Filtreler yalnız bu A11 → A10 → A11 geçişi boyunca tutulur. Proje kaydına eklenmez.
 function reviewSelection(){
- return {status:document.querySelector('[data-result][aria-pressed=true]').dataset.result,
+ return {status:document.querySelector('[data-result][aria-pressed=true]')?.dataset.result||'issues',
   phase:$('reviewStage').value,blockId:$('reviewBlock').value,source:$('reviewSource').value,
   term:$('reviewSearch').value,more:!$('filterOptions').hidden,floors:$('reviewFloors').open}
 }
 function showReview(saved){
  const states=sheetMode?sheetStates:crossMode?crossStates:reviewStates
  const base=!!$('moreFilters')
+ const brief=()=>base&&!reviewFull.has(d)
+ const initial=()=>brief()?'issues':'open'
  const mode=$('reviewMode')||{value:'open'},stage=$('reviewStage'),block=$('reviewBlock'),search=$('reviewSearch'),filter=$('reviewSource')
  const buttons=document.querySelectorAll('[data-result]')
  function expand(on){
   $('filterOptions').hidden=!on
   $('moreFilters').setAttribute('aria-expanded',String(on))
  }
- function setFilters({status='open',phase='',blockId='',source='',term='',more=false,floors=false}={}){
+ function setFilters({status=initial(),phase='',blockId='',source='',term='',more=false,floors=false}={}){
   mode.value=status
   stage.value=phase
   block.value=blockId
@@ -16417,7 +17228,11 @@ function showReview(saved){
  }
  function refresh(){
   if(base){
-   $('clearReview').hidden=!(stage.value||block.value||filter.value||search.value||mode.value!=='open')
+   const toggle=$('reviewToggle')
+   toggle.closest('.preflight').classList.toggle('reviewBrief',brief())
+   toggle.setAttribute('aria-expanded',String(!brief()))
+   toggle.textContent=brief()?'Tüm kontrolleri aç':'Sadece hataları ve eksikleri göster'
+   $('clearReview').hidden=!(stage.value||block.value||filter.value||search.value||mode.value!==initial())
    const selected=[block.value,filter.value&&reviewDocs[filter.value].name].filter(Boolean)
    $('moreFilters').innerHTML=esc(selected.join(' · ')||'Blok ve kaynak')+I('chevron-down')
   }
@@ -16432,7 +17247,8 @@ function showReview(saved){
    if(filter.value&&!refs.some(x=>x.id===filter.value))return
    if(term&&![resultPath(r),findingTitle(r),r.detail,...(sheetMode?[r.memo,...r.evidence]:[]),...refs.map(x=>referenceLabel(x,reviewDocs)+' '+reviewDocs[x.id].title)].join(' ').toLocaleLowerCase('tr').includes(term))return
    counts[r.state]++
-   if(mode.value==='open'?['ok','skip'].includes(r.state):mode.value!=='all'&&mode.value!==r.state)return
+   if(mode.value==='issues'?!['bad','wait'].includes(r.state):
+      mode.value==='open'?['ok','skip'].includes(r.state):mode.value!=='all'&&mode.value!==r.state)return
    const group=groups.get(r.state)
    const key=mode.value==='all'&&!sheetMode?i:resultKey(i)
    if(!group.has(key))group.set(key,[])
@@ -16440,13 +17256,26 @@ function showReview(saved){
    total++
   })
   if(base)document.querySelectorAll('.reviewCounts button').forEach(b=>b.querySelector('b').textContent=counts[b.dataset.result])
+  if(base){
+   const pending=$('reviewPending')
+   pending.replaceChildren()
+   if(brief())for(const [state,label] of [['review','inceleme bekliyor'],['none','kontrol edilmedi']]){
+    if(!counts[state])continue
+    const button=document.createElement('button')
+    button.type='button'
+    button.className='link'
+    button.textContent=counts[state]+' '+label
+    button.onclick=()=>switchView(state)
+    pending.append(button)
+   }
+  }
   const list=[...groups.values()].flatMap(group=>[...group.values()])
   $('reviewTotal').textContent=total+' kayıt'+(list.length<total?' · '+list.length+' başlıkta toplandı':'')
   const send=$('reportResults')
   send.hidden=!total
   send.onclick=()=>{
    const part=sheetMode?'2':crossMode?'1':'0'
-   const caption=[mode.value==='open'?'Açık işler':states[mode.value],
+   const caption=[mode.value==='issues'?'Hatalar ve eksik bilgiler':mode.value==='open'?'Açık işler':states[mode.value],
     ...[stage,block,filter].filter(el=>el.value).map(el=>el.selectedOptions[0].textContent),
     term&&'“'+search.value.trim()+'”'].filter(Boolean).join(' · ')||'Tüm kayıtlar'
    deltaMode=fixMode=sheetMode=crossMode=false
@@ -16454,20 +17283,29 @@ function showReview(saved){
    drawLand(true,{part,indices:new Set(list.flat()),caption})
   }
   $('reviewList').innerHTML=list.map(indices=>reviewCard(indices,states)).join('')||
-   '<p class="emptyResults">'+(mode.value==='open'&&!term&&!block.value&&!stage.value&&!filter.value?'Açık iş yok.':'Bu filtrelerde kayıt bulunamadı.')+'</p>'
+   '<p class="emptyResults">'+(mode.value==='issues'?'Bu seçimde hata veya eksik bilgi yok.':mode.value==='open'&&!term&&!block.value&&!stage.value&&!filter.value?'Açık iş yok.':'Bu filtrelerde kayıt bulunamadı.')+'</p>'
  }
  buttons.forEach(b=>b.onclick=()=>{
   const key=b.dataset.result
-  mode.value=key===mode.value&&key!=='all'?'open':key
+  mode.value=key===mode.value&&key!=='all'?initial():key
   refresh()
  })
  for(const el of [stage,block,filter,search])el.oninput=refresh
  if(!base){mode.oninput=refresh;refresh();return}
+ function switchView(status){
+  if(brief())reviewFull.add(d)
+  else reviewFull.delete(d)
+  mode.value=status
+  refresh()
+  $('reviewToggle').focus({preventScroll:true})
+ }
+ $('reviewToggle').onclick=()=>switchView(brief()?'all':'issues')
  $('moreFilters').onclick=()=>expand($('filterOptions').hidden)
  $('clearReview').onclick=()=>setFilters()
  if($('filterFire')){
   $('filterFire').onclick=()=>{
    const bad=reviewItems.some(r=>r.stage===10&&r.state==='bad')
+   if(!bad&&brief())reviewFull.add(d)
    setFilters({phase:'10',status:bad?'bad':'all'})
    document.querySelector('.reviewCounts').scrollIntoView({block:'start'})
   }
@@ -17414,6 +18252,7 @@ function fireTarget(r){
  const c=fireContext(),t=fire||r.title
  if(!c.linked)return {selector:'[data-land="tech-fire"]'}
  if(/A06 kat bilgileri/.test(r.detail))return {selector:'[data-land="stage8"]'}
+ if(group===4)return {selector:'#escape4'}
  if(fire==='İnceleme bekliyor')return {escape:r.floor<0?'basement':'scope'}
  if(/A09 sistem bilgisi|A09 yangın sistemi|A09 sistem seçimi/.test(r.detail))return {step:11,need:'system'}
  if(/Yükseklik aralığı|yükseklik|Hol zorunluluğu/.test(t)){
@@ -17698,6 +18537,8 @@ function openWork({r,p}){
   const field=fields.find(k=>target[k]!=null)
   const attr=field?'[data-'+field+'="'+CSS.escape(String(target[field]))+'"]':''
   let el=pick(attr)||pick(target.selector)||pick(target.fallback)
+  if(step===12&&el?.closest('.firePanel'))setFirePanel(el.closest('.firePanel').dataset.firePanel)
+  if(step===12&&el?.closest('.fireLaw,.fireSetupFields,.fireSource')&&!el.getClientRects().length){fireFull.add(d);auditFire()}
   if(target.law&&el)el=[...el.querySelectorAll('.lawRow,#kxCity p')].find(x=>x.textContent.includes(target.law))||el
   if(el?.matches('[data-permit]')&&!pick(attr))el=[...root().querySelectorAll('[data-permit]')].find(x=>!x.value)||el
   const room=el?.closest('.rmRow')
@@ -17870,6 +18711,7 @@ function drawLand(scroll=true,reviewFilters){
  const keepScene=document.querySelector('.sceneFold[open]')
 overviewTab=-1
 if(overviewHash())history.replaceState(history.state,'',location.pathname+location.search)
+if(step!==12)fireEditor=null
 if(fireReturn&&(step!==12||fireReturn.owner!==permitOwner()))fireReturn=null
 workOpen=true
 $('mimBar').append($('mimOpen'))
@@ -17878,7 +18720,11 @@ if(back&&back.origin===d&&back.stage===step&&!reportMode)document.querySelector(
 if(keepScene&&document.querySelector('.sceneFold'))document.querySelector('.sceneFold').open=true
 if(step===4){if(edges.length)selectEdge(0);bindPlanCard();zoneUpdate()}
 else if(step===5){orbitSetup();refreshCapacity()}
-else if(step===14)reportMode?showReport(reviewFilters):showReview(reviewFilters)
+else if(step===14){
+ if(reportMode)showReport(reviewFilters)
+ else showReview(reviewFilters)
+ if($('lawScope'))bindLawScope(reviewItems.filter(r=>!r.rows&&!r.left).length)
+}
 else if(step===13)renderPermit()
 else if(step===12)auditFire()
 else if(step===11)auditNeeds()
@@ -17888,7 +18734,7 @@ else if(step===8){if(d.building)auditLevels(true)}
 else if(step===7){if(d.building)auditBlocks()}
 else if(step===6)compareSetup()
 else if(step>1)update()
-if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?'#a10':step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
+if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?(sampleMode&&exitExamples.has(d)?'#a10-kapi-ornek':'#a10'):step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
 document.querySelectorAll(step===8?'.zPage .sharedData':'main.land .sharedData').forEach(updateShared)
 saveStatus()
 if(scroll)window.scrollTo(0,0)
@@ -18486,6 +19332,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 }
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
+if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -18820,10 +19667,11 @@ if(k.startsWith('inspect_')){
  if(key==='null'){step=8;drawLand();return}
  roomContext().store.floor=Number(key)
  drawLand(false)
+ setFirePanel(group===''?null:group)
  $(group===''?'floorFocus':'escape'+group).scrollIntoView({block:'start'})
  return
 }
-if(k.startsWith('fireJump')){$('escape'+j).scrollIntoView({block:'start'});return}
+if(k.startsWith('fireJump')){setFirePanel(j);$('escape'+j).scrollIntoView({block:'start'});return}
 if(/^permit2[0-367]$/.test(k)&&step===13){
  permitArticle=Number(k.slice(6));drawLand(false)
  const tile=$('permitTile'+permitArticle)
@@ -18836,6 +19684,7 @@ if(k==='takeDelta'||k==='saveRevision'){saveRevision(k==='takeDelta');return}
 if((fixMode||deltaMode)&&step===14&&k.startsWith('reportRow-')){
  const index=Number(k.slice(10))
  deltaMode=fixMode=false;drawLand(false)
+ $('reportToggle').click()
  const target=document.querySelector('.reportRow[data-index="'+index+'"]')
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'center'})}
  return
@@ -18923,6 +19772,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 }
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
+if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -18941,7 +19791,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.52'
+const mimVersion='1.9.57'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
