@@ -1554,6 +1554,16 @@ ygds-model{display:block;margin:12px 0;min-width:0;container:viewer / inline-siz
 .sceneInfo p{font-size:12px;margin:6px 0 12px}
 .sceneDialog{width:min(96vw,1320px);max-height:96dvh;padding:14px;overscroll-behavior:contain}
 .sceneDialog .sceneStage canvas{height:min(120vw,calc(90dvh - 104px));min-height:245px}
+.facadeBar:not([hidden]){display:flex;align-items:center;gap:2px;margin-top:9px}
+.facadeBar button[data-view]{background:#eef5f3;color:#215751;border-radius:7px;padding:7px 10px;line-height:1.25;font-size:12px;min-height:32px}
+.facadeBar button[aria-pressed=true]{background:#156e62;color:white}
+.facadeBar button[data-view=flip]{background:transparent;margin-left:auto;padding-inline:4px}
+.facadeBar button[data-view]:hover{box-shadow:inset 0 0 0 1px #58968c}
+.facadeInfo{border-top:none}
+.facadeInfo ul{margin:3px 0 10px;padding-left:18px;line-height:1.7}
+.facadeBar:not([hidden]):has([data-view=detail][aria-pressed=true])~.sceneKey:after{content:'Pencereler ve yerleşim temsili';font-size:11px;color:#685122}
+@container viewer (max-width:300px){.facadeBar button[data-view]{font-size:11px;padding-inline:6px}}
+@media print{.facadeBar{display:none!important}}
 body:has(.sceneDialog[open]){overflow:hidden}
 @container viewer (max-width:235px){.scenePanel .sceneTools button[data-camera]{width:30px}}
 @media print{.sceneTools,.sceneBadge,.scenePanel button[data-camera],.sceneFold{display:none!important}}
@@ -1640,8 +1650,8 @@ body:has(.sceneDialog[open]){overflow:hidden}
  body:has(#dlg[open] .projectNav){overflow:hidden}
 }
 @media print{.projectShell{display:block}.projectBody{width:100%}}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.42</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.42 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.44</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.44 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -10032,8 +10042,22 @@ function kmFloorRules(ctx){
    add('Yapılaşma '+(two?'20':'21')+' · Ticari zemin',!(h>0)?'wait':h>limit?'bad':caution?'review':'ok',result+'. '+(caution?'PAİY 28/1 genel sınırı 5,50 m aşılıyor. Plan hükmünün uygulanmasını idareden teyit edin.':'Asma kat izni ayrı değerlendirilir.'))
   }
   if(one&&ground==='shop'&&mezz!=='yes'){
-   add('Yapılaşma 21 · Ticari zemin',mezz!=='no'||!(h>0)?'wait':'review',
-    mezz!=='no'?'Asma kat durumunu seçin.':'Asma katsız zemin '+zFmt(h)+'. 6,00 m hükmü yalnız asma katlı dükkân içindir. PAİY 28/1 ve paftayı kontrol edin.')
+   const title='Yapılaşma 21 · Ticari zemin'
+   if(mezz!=='no'||!(h>0))add(title,'wait',mezz!=='no'?'Asma kat durumunu seçin.':'Geçerli bir zemin kat yüksekliği girin.')
+   else{
+    const [limit,article]=zLimit(e,0,n)
+    const confirmed=d.planState==='Aykırı hüküm bulunmadığı teyit edildi'
+    const rule='Asma katsız zemin '+zFmt(h)+'. 6,00 m hükmü yalnız asma katlı dükkân içindir.'
+    if(!generalPlanApplies()||!limit){
+     const why=d.planState==='Özel hüküm var / incelenecek'||d.special?.trim()||d.localLaw?.trim()?'Özel veya yerel hüküm var.':d.linkedPlan&&!confirmed?'Bağlı plan notu teyitsiz.':'Mevzuat ve kat bilgilerini kontrol edin.'
+     note(title,rule+' '+why+' Genel sınır uygulanmadı. A02’de paftayı ve plan notunu inceleyin.')
+    }else{
+     const delta=h-limit,over=delta>1e-8
+     const result=Math.abs(delta)<=1e-8?'Tam sınırda':zFmt(Math.abs(delta))+(over?' aşım':' pay')
+     const plan=confirmed?'A02 · Aykırı hüküm bulunmadığı kullanıcı tarafından teyit edildi.':'A02 · Plan notu teyidi bekleniyor. Paftada ve plan notlarında farklı bir sınır olup olmadığını kontrol edin.'
+     add(title,over?'bad':confirmed?'ok':'review',rule+' PAİY 28/1-'+article+' · En çok '+zFmt(limit)+' · '+result+'. '+plan)
+    }
+   }
   }
   if(one){
    const road=val('roads')===1?pos('road'):NaN,front=ctx.m?levelFront(ctx):NaN
@@ -10506,6 +10530,7 @@ function kmOuterForm(ctx,edges,v){
 }
 function kmOuterPaint(ctx,form=false){
  if(!$('kmExterior')||!kmOn())return
+ refreshParcelScene(ctx.m)
  const {a,units}=ctx,v=kmView(ctx),group=v.page
  const {rows,edges}=kmOuterChecks(ctx)
  if(!edges[v.roof])v.roof=0
@@ -12161,7 +12186,7 @@ function archPage(){
  }).join('')
  return '<div class="cap">A08 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Mimari Tasarım</h1>',tag('Ölçü kontrolü','amber'))+
  statuteNote('Ek Madde 1','Erişilebilirlik için ilgili TSE standardına uyumu ayrıca inceleyin.')+
- archSource(ctx)+
+ archSource(ctx)+sceneDisclosure()+
  (canShowArchitecture(ctx)?'<div class="levelDemo">Zemin merdiveni, asansör, giriş rampası ve seçili dairenin kapıları'+act('archExample','Örnek ölçüleri uygula','btn')+'</div>':
   archSamples.has(a)?'<div class="levelDemo">Örnek ölçülerle başlatıldı. Üst kat merdivenlerini ve kaçış hesabını ayrıca kontrol edin.</div>':'')+
  '<section class="box aCard archSetup"><div class="aFields">'+
@@ -12196,6 +12221,7 @@ function rampRiseCm(r,e){
 function auditArch(collect){
  const ctx=archContext()
  if(!ctx)return
+ if(!collect&&!kmOn())refreshParcelScene(ctx.m)
  const {n,z,stair:s,schedule,floor,e,doors,units,above}=ctx
  const a={...ctx.design,scope:ctx.scope}
  const confirmed=d.planState==='Aykırı hüküm bulunmadığı teyit edildi'
@@ -13819,13 +13845,13 @@ document.addEventListener('input',event=>{
 // Tek bloklu A05 örneği ile önceki iki bloklu #a06 örneğini ayrı tut.
 const levelSampleRoutes=/^#a06-([abc])(-ornek)?$/
 const levelSamples=new WeakSet()
-const kmTickRoutes=/^#a06-karaman-tick([12])-ornek$/
+const kmTickRoutes=/^#a06-karaman-tick(1-asmasiz|1|2)-ornek$/
 const kmTickSamples=new WeakMap()
 function kmTickDemo(route){
  const project=sampleMode?real:null
  startParcelExample()
  if(project)real=project
- const code=kmTickRoutes.exec(route)[1],one=code==='1',use='TİCK('+code+')'
+ const code=kmTickRoutes.exec(route)[1],one=code!=='2',use=one?'TİCK(1)':'TİCK(2)'
  Object.assign(d,{title:'Karaman · '+use+' örneği',il:'Karaman',ilce:'Merkez',admin:'Karaman Belediyesi',plan:kmDoc.title,use,
   roads:'1',road:'12',side0:'A–B / Ön',planFront:'5',planSide:'3',gapsInPlan:'Evet',height:'16',visibleH:'16',commonH:'16'})
  d.kmScope=kmScope()
@@ -13833,6 +13859,7 @@ function kmTickDemo(route){
  const block=d.building.variants[0].blocks[0]
  block.elevation={...exampleHeights(),roadOK:'yes',zone:'mixed',kmGround:'shop',mezz:'yes',h0:one?'6':'4,01',
   u1:'trade',u2:one?'trade':'living',u3:one?'trade':'living'}
+ if(code==='1-asmasiz')Object.assign(block.elevation,{mezz:'no',h0:'4,50',u1:'living',u2:'living',u3:'living'})
  kmTickSamples.set(d,route)
  step=8
  drawLand()
@@ -13841,9 +13868,9 @@ function kmTickDemo(route){
 function kmTickPanel(){
  const use=kmUseCode()
  if(!use.startsWith('TİCK'))return ''
- const links=sampleMode&&kmTickSamples.has(d)?'<div class="kmActions">'+[1,2].map(i=>'<a href="#a06-karaman-tick'+i+'-ornek">TİCK('+i+') örneği</a>').join('')+'</div>':''
+ const links=sampleMode&&kmTickSamples.has(d)?'<div class="kmActions">'+[1,2].map(i=>'<a href="#a06-karaman-tick'+i+'-ornek">TİCK('+i+') örneği</a>').join('')+'<a href="#a06-karaman-tick1-asmasiz-ornek">Asma katsız örnek</a></div>':''
  return '<div id="kmTick" style="scroll-margin-top:90px"><h2>A06 · '+use+' · Kat kullanımları</h2>'+links+
-  '<small>A02 izinli kullanım · Plan notları s. 7 ve 12</small><div class="kmActions">'+act('kmZPlan','Zemin ve asma kat','link')+act('kmZHeight','Zemin yüksekliği','link')+act('kmZUpper','Üst katlar','link')+'</div></div>'
+  '<small>A02 izinli kullanım · Plan notları s. 7 ve 12</small><div class="kmActions">'+act('kmZPlan','Zemin ve asma kat','link')+act('kmZHeight','Zemin yüksekliği','link')+act('kmZUpper','Üst katlar','link')+(use==='TİCK(1)'?act('kmZCheck','A02 · Plan notu durumu','link'):'')+'</div></div>'
 }
 function levelRoute(){
  const model=d.building,v=model?.variants[model.selected]
@@ -14046,7 +14073,7 @@ function auditLevels(rebuild,collect){
  }
  const num=k=>zVal(e[k]),finite=Number.isFinite
  const confirmed=d.planState==='Aykırı hüküm bulunmadığı teyit edildi'
- const supported=d.law===national&&d.scope==='Planlı alan'&&!d.localLaw?.trim()&&!d.special?.trim()&&d.planState!=='Özel hüküm var / incelenecek'&&(!d.linkedPlan||confirmed)
+ const supported=generalPlanApplies()
  const normal=supported&&e.zone!=='special'
  const warnings=[],datum=num('datum'),ground=num('ground'),roof=num('roof')
  const diff=(v,limit,kind='max')=>{
@@ -14855,7 +14882,11 @@ function reviewReferences(r,catalog,rural){
   const parts=['plan','fire','parking','shelter'].includes(id)?value.split(/ · (?:m\. )?|, (?=\d+\/)| ve (?=24\/)/):[value]
   for(const ref of parts)if(!refs.some(x=>x.id===id&&x.ref===ref))refs.push({id,ref})
  }
- if(t.startsWith('Karaman · ')&&catalog.karaman){cite('karaman',t.split(' · ')[1]);return refs}
+ if(t.startsWith('Karaman · ')&&catalog.karaman){
+  cite('karaman',t.split(' · ')[1])
+  if(n===6&&t.includes('Yapılaşma 21 · Ticari zemin')&&catalog.plan.active)cite('plan',v.match(/PAİY (28\/1-[ab])/u)?.[1])
+  return refs
+ }
  const law=ref=>cite('statute',ref)
  const paiy=ref=>{if(catalog.plan.active)cite('plan',ref)}
  const fire=ref=>cite('fire',ref)
@@ -16054,15 +16085,95 @@ function refreshParcelScene(model,c=model?.c){
  const host=document.querySelector('#content ygds-model')
  if(host)host.update(parcelScene(model,c))
 }
+// Yalnız görüntü katmanı. A08 kayıtları okunur, hesap modeline varsayım eklenmez.
+function facadeData(block,rect,levels,n,edges,notes){
+ const a=block.architecture||{},id=block.id,local=kmOn(),top=local?a.kmTop||{}:{}
+ const [, ,w,d]=rect,front=edges.find(e=>e.road)?.face??0
+ const entry=a.entry||{},cm=x=>gapNumber(x)/100
+ const positive=x=>Number.isFinite(x)&&x>0?x:0
+ const door={width:positive(cm(entry.width)),height:positive(cm(entry.height)),double:entry.leaf==='double',show:entry.present!=='no'}
+ const projections=[],facts=[]
+ const balconyDoors=new Map()
+ for(const [i,f] of Object.entries(block.rooms?.byFloor||{})){
+  const widths=(f.units||[]).filter(u=>u.kind!=='common').map(u=>positive(cm(u.door?.balcony))).filter(Boolean)
+  if(widths.length)balconyDoors.set(Number(i),Math.max(...widths))
+ }
+ if(door.show)facts.push(door.width&&door.height?'Giriş kapısı · '+fmt(door.width*100)+' × '+fmt(door.height*100)+' cm':'Giriş kapısının eksik ölçüleri temsili.')
+ if(local)for(const x of kmProjectionList(a)){
+  if(!['open','closed','french'].includes(x.type))continue
+  const edge=edges.find(e=>e.key===x.edge),french=x.type==='french'
+  const level=french?(n>1?1:0):gapNumber(x.level),depth=french?0:positive(gapNumber(x.depth))
+  const kind={open:'Açık balkon',closed:'Kapalı çıkma',french:'Fransız balkon'}[x.type]
+  if(!levels.some(l=>l.i===level)||!french&&(!edge||!depth)){
+   facts.push(kind+' · Kat, cephe veya derinlik doğrulanamadığı için çizilmedi.')
+   continue
+  }
+  const face=french?front:edge.face
+  const opening=x.type==='open'?balconyDoors.get(level):0
+  projections.push({type:x.type,level,depth,face,opening,guard:positive(cm(x.guard)),parapet:positive(cm(x.parapet))})
+  facts.push(french?'Fransız balkon · Konum temsili.':kind+' · '+edge.name+' · '+fireFloorName(level)+' · '+gapMetric(depth)+(opening?' · Kattaki en geniş balkon kapısı '+fmt(opening*100)+' cm':''))
+ }
+ const eaves=[0,0,0,0]
+ if(local)for(const edge of edges){
+  const r=kmRoofFace(a,edge.key),v=positive(cm(r.eave))
+  if(v){eaves[edge.face]=Math.max(eaves[edge.face],v);facts.push(edge.name+' saçağı · '+fmt(v*100)+' cm')}
+ }
+ const slots=Object.entries(block.rooms?.byFloor||{}).filter(([key])=>levels.some(l=>l.i===Number(key)))
+ const terraces=local?slots.flatMap(([,f])=>(f.units||[]).filter(u=>u.kind!=='common').map(u=>u.kmTerrace).filter(Boolean)):[]
+ const area=terraces.filter(x=>['roof','both'].includes(x.has)).reduce((s,x)=>s+positive(gapNumber(x.open)),0)
+ const yard=terraces.filter(x=>['ground','both'].includes(x.has)).reduce((s,x)=>s+positive(gapNumber(x.balconies)),0)
+ const rail=terraces.find(x=>['roof','both'].includes(x.has)&&gapNumber(x.open)>0)
+ if(area)facts.push('Açık çatı terası · '+unit(area)+' · Yerleşim temsili.')
+ if(yard)facts.push('Balkon ve zemin terası · '+unit(yard)+' toplam. Ayrı kontur verilmediği için dağıtılmadı.')
+ const deck=area<=w*d?area/d:0
+ if(area>w*d)facts.push('Teras alanı oturumu aşıyor. Teras konturu çizilmedi.')
+ const style=top.style,types={hip:'Kırma',gable:'Beşik',both:'Ön ve arkaya akıntılı beşik',vault:'Tonoz'}
+ const slope=gapNumber(a.kmSlope),pitch=local?positive(slope):0,ridge=local?positive(gapNumber(a.kmRidge)):0
+ const roofWidth=w-deck,alongX=style==='both'?front%2===0:roofWidth>=d
+ const run=(alongX?d+eaves[0]+eaves[2]:roofWidth+eaves[3]+(deck?0:eaves[1]))/2
+ const complete=levels.some(l=>l.i===n-1)&&n>0
+ const rise=complete&&types[style]&&roofWidth>0&&!(slope<=0)?(pitch?run*pitch/100:ridge):0
+ if(rise){
+  facts.push(types[style]+' çatı'+(pitch?' · %'+fmt(pitch):'')+' · Görsel yükselti '+gapMetric(rise))
+  if(ridge&&Math.abs(ridge-rise)>.01)facts.push('Beyan edilen mahya '+gapMetric(ridge)+'. Görselde eğim ve temsili çatı açıklığı esas alındı.')
+ }else facts.push('Eğimli çatı geometrisi belirlenemedi. Üst yüzey şematik.')
+ const roof={style,alongX,rise,eaves,deck:complete?deck:0,tile:local&&a.kmRoof==='tile',guard:positive(cm(rail?.guard)),complete}
+ if(!complete&&n)notes.push(id+' · Üst kot eksik olduğu için çatı çizilmedi.')
+ return {front,door,projections,roof,facts}
+}
+function sceneSurroundings(model,edges){
+ const site=model?.site
+ const roads=edges.filter(e=>e.road)
+ let bays=[]
+ // A09 deneme cepleri yalnız eşleşen örnek oturumunda çizilir.
+ if(fourHomeActive()&&model?.i===0&&model.blocks.length===1&&gardenSiteMatches(site)){
+  const b=model.blocks[0],gate=gapNumber(trialGates.get(d)??'3,50')
+  if(site.x===3&&b.architecture?.scope==='res'&&b.architecture.entry&&b.architecture.ramp&&b.elevation?.method==='road'&&generalPlanApplies()){
+   bays=protectedTrial(site,gate,b.architecture,b.elevation).bays
+  }else if(site.x!==3)bays=gardenTrial(site,0,gate).bays
+ }
+ return {roads,bays}
+}
+function facadeReadout(s){
+ const list=s.blocks.filter(b=>b.facade).map(b=>'<strong>'+esc(b.id)+'</strong><ul>'+b.facade.facts.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>').join('')
+ if(!list)return ''
+ return '<details class="sceneInfo facadeInfo"><summary>3B detayların kaynağı '+I('chevron-down')+'</summary>'+list+
+  '<p>A08 kayıtları kullanılır. Pencere düzeni, kapı konumu, cephe renkleri, çıkma genişlikleri, teras biçimi ve peyzaj temsilidir. Düzensiz kenarlar en yakın cephe yönüyle eşlenir. Yol, cephe boyunca şerit olarak gösterilir.'+
+  (s.bays.length?' Park cepleri A09 bahçe denemesidir, kesin park yeri değildir.':'')+
+  ' Görsel kabuller hesaplara ve mevzuat kontrollerine girmez.</p></details>'
+}
 function parcelScene(model,c){
  const p=c?.geo.p
  if(!p)return null
  // A02 halkaları ilk köşeye, A05 konumları çevreleyen kutunun sol altına görelidir.
  const parcel=p.map(([x,y])=>[x-p[0][0],y-p[0][1]])
  const [ox,oy]=siteBounds(parcel),valid=Number.isFinite
- const edges=parcelEdges(c.geo).list.map(({name},i)=>{
+ const direction=Math.sign(signedSiteArea(parcel))
+ const edges=parcelEdges(c.geo).list.map(({name,key},i)=>{
   const [x,y]=parcel[i],[u,v]=parcel[(i+1)%p.length]
-  return {name,length:Math.hypot(x-u,y-v),gap:c.siteGaps[i]}
+  const dx=(u-x)*direction,dy=(v-y)*direction
+  const face=Math.abs(dx)>=Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)
+  return {name,key,face,i,road:['Ön','Yol'].includes(d[key+'Side']),length:Math.hypot(x-u,y-v),gap:c.siteGaps[i]}
  })
  const notes=[]
  if(!model)notes.push('Bina için A04’te bir alternatif seçin.')
@@ -16089,12 +16200,13 @@ function parcelScene(model,c){
   if(z===null)notes.push(id+' · A06 bodrum sayısı belirsiz.')
   if(!valid(datum))notes.push(id+' · A06 referans kotu eksik.')
   if(n&&valid(top)&&valid(zVal(e.roof))&&Math.abs(top-zVal(e.roof))>.005)notes.push(id+' · Saçak beyanı farklı. Model kat kotlarını kullanır.')
-  return {id,name:b.name,rect,datum,ground,top:n?top:NaN,levels,built,n,z}
+  const facade=rect&&built.length?facadeData(b,rect,built,n,edges,notes):null
+  return {id,name:b.name,rect,datum,ground,top:n?top:NaN,levels,built,n,z,facade}
  })
  const datums=blocks.map(b=>b.datum).filter(valid),grounds=blocks.map(b=>b.ground).filter(valid)
  // Sadece gösterim orijini. Kotlar birbirlerine göre değişmez.
  const origin=datums.length?Math.min(...datums):grounds.length?Math.min(...grounds):0
- return {parcel,edges,rings:c.rings,area:c.geo.area,blocks,origin,notes,alt:model?'ABC'[model.i]:''}
+ return {parcel,edges,...sceneSurroundings(model,edges),rings:c.rings,area:c.geo.area,blocks,origin,notes,alt:model?'ABC'[model.i]:''}
 }
 function sceneReadout(s){
  const rows=s.blocks.map(b=>{
@@ -16124,9 +16236,16 @@ function drawParcelScene(canvas,scene,cam){
  const C=Math.cos(a),S=Math.sin(a),V=Math.sin(t),U=Math.cos(t)
  const raw=([x,y],z=0)=>[x*C-y*S,-(x*S+y*C)*V-z*U]
  const box=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+ const details=cam.details
  const limits=parcel.map(q=>raw(q))
  for(const b of blocks){
   const first=b.built[0],last=b.built.at(-1)
+  if(details&&b.facade){
+   const [x,y,w,h]=b.rect,{roof,projections}=b.facade
+   const ext=roof.eaves.slice()
+   for(const v of projections)ext[v.face]=Math.max(ext[v.face],v.depth)
+   for(const q of box([x-ext[3],y-ext[0],w+ext[1]+ext[3],h+ext[0]+ext[2]]))limits.push(raw(q,last.high-origin+roof.rise))
+  }
   for(const q of box(b.rect))limits.push(raw(q),raw(q,first?first.low-origin:0),raw(q,last?last.high-origin:0))
  }
  const [L,B,R,T]=siteBounds(limits)
@@ -16169,9 +16288,262 @@ function drawParcelScene(canvas,scene,cam){
   line(project([x-r,y+v]),project([x+r,y+v]),color,.7)
   line(project([x+v,y-r]),project([x+v,y+r]),color,.7)
  }
+ function drawRoads(){
+  const sign=Math.sign(signedSiteArea(parcel))
+  for(const edge of scene.roads){
+   const [x,y]=parcel[edge.i],[u,v]=parcel[(edge.i+1)%parcel.length],len=edge.length
+   const road=(s,k)=>project([x+(u-x)*s+sign*(v-y)*k/len,y+(v-y)*s-sign*(u-x)*k/len])
+   const band=(l,r,color)=>poly([road(0,l),road(1,l),road(1,r),road(0,r)],color)
+   const width=Math.min(3.6,len*.16)
+   band(0,width,'#263f46');band(0,width*.19,'#90aaa3')
+   line(road(0,width),road(1,width),'#92b1ac',.8)
+   ctx.setLineDash([8,6]);line(road(0,width*.61),road(1,width*.61),'#f7f6da98',1.1);ctx.setLineDash([])
+  }
+ }
+ function drawGarden(){
+  const pad=(r,fill,stroke)=>poly(box(r).map(p=>project(p)),fill,stroke)
+  for(const [j,r] of scene.bays.entries()){
+   pad(r,'#47696d','#f5f4dc')
+   const [x,y,w,h]=r
+   if(scale*w>24)tagAt('P'+(j+1),...project([x+w/2,y+h/2]))
+   pad([x+.28,y+h-.45,w-.56,.18],'#dfbb6a')
+   for(let j=1;j<=4;j++)line(project([x+.1,y+j*.42]),project([x+.55,y+j*.42+.3]),'#e4f0e8',.75)
+  }
+  if(!axisRectangle(parcel,siteBounds(parcel))||!blocks.length)return
+  const candidates=[],exclusions=blocks.map(b=>b.rect).concat(scene.bays)
+  for(const b of blocks){
+   const f=b.facade
+   if(!f||!f.door.show)continue
+   const [x,y,w,h]=b.rect,mid=entryAxis(b,f.front),size=Math.min(2.2,(f.door.width||1.5)+.4)
+   const path=[[x+mid-size/2,ymin,size,y-ymin],[x+w,y+mid-size/2,xmax-x-w,size],
+    [x+w-mid-size/2,y+h,size,ymax-y-h],[xmin,y+h-mid-size/2,x-xmin,size]][f.front]
+   if(path[2]<=0||path[3]<=0)continue
+   const [a,bottom,dx,dy]=path
+   if(exclusions.some(([p,q,r,s])=>Math.min(p+r,a+dx)-Math.max(a,p)>1e-5&&Math.min(bottom+dy,q+s)-Math.max(bottom,q)>1e-5))continue
+   exclusions.push(path)
+   pad(path,'#b6c5ae')
+   const across=f.front%2===1,count=Math.min(45,Math.ceil((across?dx:dy)/.65))
+   for(let j=1;j<count;j++){
+    const u=across?dx*j/count:0,v=across?0:dy*j/count
+    line(project([a+u,bottom+v]),project([a+(across?u:dx),bottom+(across?dy:v)]),'#68867d',.65)
+   }
+  }
+  // Temsili ağaçlar yalnız parsel içindeki boş köşe şeritlerinde.
+  if(xmax-xmin<9||ymax-ymin<9)return
+  for(const x of [xmin+1.55,xmax-1.55])for(const y of [ymin+1.7,ymax-1.7]){
+   if(exclusions.some(([a,b,w,h])=>x>a-1.5&&x<a+w+1.5&&y>b-1.5&&y<b+h+1.5))continue
+   candidates.push([x,y])
+  }
+  for(const p of candidates){
+   const [x,y]=project(p),[u,v]=project(p,1.7)
+   ctx.beginPath();ctx.ellipse(x+scale*.45,y,scale*1.4,scale*.7*V,-.12,0,Math.PI*2)
+   ctx.fillStyle='#164d457a';ctx.fill()
+   line([x,y],[u,v],'#725437',Math.max(1,scale*.16))
+   for(const [i,j,r,col] of [[0,0,1.05,'#225847'],[.27,-.14,.79,'#4d9765'],[-.34,-.29,.7,'#82b46b'],[-.18,-.55,.47,'#acd087']]){
+    ctx.beginPath();ctx.arc(u+i*scale,v+j*scale,r*scale,0,2*Math.PI);ctx.fillStyle=col;ctx.fill()
+   }
+  }
+ }
+ function entryAxis(b,i){
+  const span=b.rect[i%2?3:2]
+  return scene.bays.length&&i===0&&span===20?8.5:span/2
+ }
+ // Her cephede yatay konum, yükseklik ve duvardan uzaklık metre cinsinden.
+ function drawFacade(b,base,visible,top,labels){
+  const {door,front,projections,roof}=b.facade
+  const [x,y,w,h]=b.rect
+  const faces=base.map(([a,b],i)=>{
+   const [u,v]=base[(i+1)%4],width=Math.hypot(u-a,v-b),dx=(u-a)/width,dy=(v-b)/width
+   return {width,at:(s,z,t=0)=>project([a+s*dx+t*dy,b+s*dy-t*dx],z)}
+  })
+  function surface(at,l,r,z,t,fill,offset=0,stroke){
+   poly([at(l,z,offset),at(r,z,offset),at(r,t,offset),at(l,t,offset)],fill,stroke,.7)
+  }
+  function glass(at,l,r,z,t,d,panes,bright){
+   const frame=Math.min(.095,(r-l)*.1,(t-z)*.1)
+   surface(at,l,r,z,t,'#17383e',d)
+   const gradient=ctx.createLinearGradient(...at(l,t,d),...at(l,z,d))
+   gradient.addColorStop(0,bright?'#488899':'#204755')
+   gradient.addColorStop(.28,bright?'#7ab2b9':'#46808a')
+   gradient.addColorStop(.31,bright?'#457887':'#32606f')
+   gradient.addColorStop(1,'#1a3c4a')
+   surface(at,l+frame,r-frame,z+frame,t-frame,gradient,d)
+   surface(at,l+frame,l+(r-l)*.24,z+frame,t-frame,'#d5f6e929',d)
+   for(let j=1;j<panes;j++){
+    const s=l+(r-l)*j/panes
+    surface(at,s-.032,s+.032,z,t,'#182f36',d)
+   }
+   line(at(l,z,d),at(r,z,d),'#f3efe2',.8)
+  }
+  function rail(at,l,r,z,height,d,baseHeight=0){
+   if(baseHeight)surface(at,l,r,z,z+baseHeight,'#d9dacf',d)
+   if(height<=baseHeight)return
+   surface(at,l,r,z+baseHeight,z+height,'#6db7b696',d)
+   const count=Math.min(20,Math.ceil((r-l)/1.25))
+   for(let j=0;j<=count;j++){
+    const s=l+(r-l)*j/count
+    line(at(s,z+baseHeight,d),at(s,z+height,d),'#e8faf5',.75)
+   }
+   line(at(l,z+height,d),at(r,z+height,d),'#183e45',1.45)
+   line(at(l,z+height,d),at(r,z+height,d),'#e0eee5',.6)
+  }
+  function wall(i,level){
+   const {at,width}=faces[i],lit=i%2===0,z=level.low-origin,t=level.high-origin,H=t-z
+   const below=level.i<0
+   const fill=(l,r,low,high,color)=>surface(at,l,r,low,high,color)
+   fill(0,width,z,t,below?'#9c6446':lit?'#efece0':'#98b3b0')
+   if(below||H*scale*U<3){
+    line(at(0,t),at(width,t),below?'#fac98c':'#618b89',1)
+    return
+   }
+   const axis=entryAxis(b,i),entry=i===front&&door.show&&level.i===0
+   const span=Math.min(width*.88,door.width||1.5)
+   const count=Math.min(24,Math.max(1,Math.round(width/3)))
+   const step=width/count
+   fill(0,width,t-H*.2,t,'#274e501c')
+   fill(0,width,t-H*.09,t,'#21414b38')
+   fill(0,width,z,z+H*.075,lit?'#ffffff':'#c7dbd6')
+   fill(0,width,z+H*.075,z+H*.106,'#3e5857')
+   for(let k=0;k<count;k++){
+    const center=(k+.5)*step,s=step*(k%3===0?.33:.292)
+    const accent=k===Math.floor(count*.5)
+    if(accent&&count>=3){
+     fill(k*step,(k+1)*step,z,t,lit?'#b57043':'#966342')
+     for(let j=0;j<12;j++){
+      const p=(k+j/12)*step
+      line(at(p,z),at(p,t),'#60382186',.7)
+     }
+    }
+    if(projections.some(v=>v.face===i&&v.level===level.i&&v.type!=='closed')&&Math.abs(center-width/2)<s+.8)continue
+    if(entry&&Math.abs(center-axis)<s+span/2+.15)continue
+    const l=center-s,r=center+s
+    const bottom=z+Math.min(.74,H*.23),head=z+Math.min(2.55,H*.825)
+    fill(l-.06,r+.1,bottom-.08,head+.08,lit?'#617674':'#4e7175')
+    glass(at,l,r,bottom,head,0,s>.65?2:1,lit)
+    fill(l-.1,r+.1,bottom-.1,bottom,lit?'#fffef4':'#d0e4e0')
+   }
+   if(entry){
+    const l=Math.max(.03,axis-span/2),r=Math.min(width-.03,l+span),head=z+Math.min(door.height||2.1,H*.96)
+    fill(Math.max(0,l-.22),Math.min(width,r+.22),z,head+.1,'#643c26')
+    glass(at,l,r,z,head,0,door.double?2:1,lit)
+    const handle=door.double?axis-.08:r-.16
+    line(at(handle,z+.76),at(handle,z+1.21),'#ffd592',1.5)
+    poly([at(l-.3,head+.08),at(r+.3,head+.08),at(r+.3,head+.08,.67),at(l-.3,head+.08,.67)],'#305355','#bfcfca',.7)
+   }
+  }
+  function ledge(i,level,v,j,total){
+   const {at,width}=faces[i],z=level.low-origin,t=level.high-origin,H=t-z
+   const center=width*(j+1)/(total+1),half=Math.min(2.45,width*.38/(total+1)*1.7)
+   const L=center-half,R=center+half,D=v.depth
+   const side=at(R,z,D)[0]>at(R,z)[0]?R:L
+   const sideAt=(s,h)=>at(side,h,s)
+   if(v.type==='closed'){
+    surface(sideAt,0,D,z,t,'#7d9998')
+    surface(at,L,R,z,t,'#f5eee0',D)
+    glass(at,L+.12,R-.12,z+H*.22,t-H*.14,D,3,true)
+    if(D>.65)glass(sideAt,.12,D-.12,z+H*.22,t-H*.14,0,1,false)
+    poly([at(L,t),at(R,t),at(R,t,D),at(L,t,D)],'#aac1ba','#e2eee6',.7)
+   }else{
+    const doorWidth=Math.min(half,(v.opening||1.5)/2)
+    glass(at,center-doorWidth,center+doorWidth,z,t-H*.17,0,2,true)
+    if(D){
+     poly([at(L,z),at(R,z),at(R,z,D),at(L,z,D)],'#b8c8c2','#f6faf0',1)
+     surface(sideAt,0,D,z-.18,z,'#94afaa')
+     surface(at,L,R,z-.18,z,'#f9f5df',D)
+     for(const edge of [L,R])rail((s,h)=>at(edge,h,s),0,D,z,v.guard||1.05,0,v.parapet)
+    }
+    rail(at,L,R,z,v.guard||1.05,D,v.parapet)
+   }
+  }
+  function extensions(i){
+   for(const lev of b.built){
+    const group=projections.filter(v=>v.face===i&&v.level===lev.i)
+    group.forEach((v,j)=>ledge(i,lev,v,j,group.length))
+   }
+  }
+  for(let i=0;i<4;i++)if(!visible.includes(i))extensions(i)
+  const start=b.built[0].low-origin
+  for(const i of visible){
+   const {at,width}=faces[i]
+   if(start>Math.max(0,b.datum-origin))surface(at,0,width,Math.max(0,b.datum-origin),start,'#778e89')
+   for(const level of b.built)wall(i,level)
+   if(b.built[0].i<0&&Number.isFinite(b.datum)){
+    ctx.setLineDash([4,3]);line(at(0,b.datum-origin),at(width,b.datum-origin),'#faffc3',1.5);ctx.setLineDash([])
+   }
+  }
+  visible.forEach(extensions)
+  poly(base.map(q=>project(q,top)),'#cedbd2','#f4f5df',1)
+  if(roof.complete)drawRoof(roof,top,x,y,w,h,visible,rail)
+  const [u,v]=project([x+(w-roof.deck)/2,y+h/2],top+roof.rise)
+  labels.push([b.id,u,v-(roof.rise?21:10)])
+ }
+ function drawRoof(roof,z,x,y,w,h,visible,rail){
+  const {deck,eaves,rise,style,alongX,tile}=roof
+  if(deck>0){
+   const left=x+w-deck
+   poly(box([left,y,deck,h]).map(p=>project(p,z)),'#cf9d74')
+   const num=Math.min(60,Math.ceil(deck/.3))
+   for(let j=0;j<num;j++){
+    const a=left+j*deck/num
+    line(project([a,y],z),project([a,y+h],z),'#8856339c',.55)
+   }
+   const guard=roof.guard||1.05
+   for(const Y of [y,y+h])rail((s,t)=>project([left+s,Y],t),0,deck,z,guard,0)
+   rail((s,t)=>project([x+w,y+s],t),0,h,z,guard,0)
+  }
+  if(w<=deck)return
+  const left=x-eaves[3],right=x+w-deck+(deck?0:eaves[1]),near=y-eaves[0],far=y+h+eaves[2]
+  const rim=[[left,near],[right,near],[right,far],[left,far]]
+  const floor=rim.map(q=>project(q,z))
+  for(const i of visible){
+   const j=(i+1)%4
+   poly([floor[i],floor[j],project(rim[j],z-.16),project(rim[i],z-.16)],'#4d615f')
+  }
+  poly(floor,'#d9e3d9','#f3fff0',.9)
+  if(!rise)return
+  const long=alongX?right-left:far-near,short=alongX?far-near:right-left
+  const pt=(u,v,r)=>project(alongX?[left+u,near+v]:[left+v,near+u],z+r)
+  const endView=alongX?S:C,sideView=alongX?C:S
+  const red=tile?['#ae5237','#793b2c','#c7704a']:['#527176','#28434c','#72969b']
+  const mix=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]
+  function plane(p,q,r,s,color){
+   poly([p,q,r,s],color,color,.65)
+   if(style==='vault'||Math.min(long,short)*scale<26)return
+   const rows=Math.min(42,Math.ceil(short/.68))
+   for(let i=1;i<rows;i++)line(mix(p,s,i/rows),mix(q,r,i/rows),'#401c183e',.65)
+   const cols=Math.min(90,Math.ceil(long/.31))
+   for(let i=1;i<cols;i++)line(mix(p,q,i/cols),mix(s,r,i/cols),'#fff3d82b',.5)
+   line(s,r,'#ffdbb3aa',1.3)
+  }
+  const nearEnd=endView>=0?0:long
+  if(style==='vault'){
+   const steps=24
+   const arch=(u,j)=>pt(u,short*(1-Math.cos(Math.PI*j/steps))/2,rise*Math.sin(Math.PI*j/steps))
+   for(let i=0;i<steps;i++){
+    const j=sideView>0?steps-1-i:i
+    plane(arch(0,j),arch(long,j),arch(long,j+1),arch(0,j+1),j%2?red[0]:red[2])
+   }
+   poly(Array.from({length:steps+1},(_,j)=>arch(nearEnd,j)),'#d0dcd6','#f5ebda',.8)
+   return
+  }
+  const inset=style==='hip'?Math.min(short,long)/2:0
+  const A=pt(inset,short/2,rise),B=pt(long-inset,short/2,rise)
+  function end(u){
+   const peak=u?B:A
+   const p=pt(u,0,0),q=pt(u,short,0)
+   if(inset)plane(p,q,peak,peak,u===nearEnd?red[1]:red[0])
+   else poly([p,q,peak],'#dedbc9','#f9f1df',.7)
+  }
+  end(long-nearEnd)
+  for(const v of sideView>0?[short,0]:[0,short])plane(pt(0,v,0),pt(long,v,0),B,A,v?red[0]:red[2])
+  end(nearEnd)
+  line(A,B,'#f6d2b1',1.3)
+ }
  const ground=parcel.map(q=>project(q))
+ if(details)drawRoads()
  poly(ground.map(([x,y])=>[x,y+5]),'#092b30','#3b7473')
  poly(ground,'#487f72cc','#d4f4e9',1.4)
+ if(details)drawGarden()
  ctx.save();trace(ground);ctx.clip()
  for(const b of blocks){
   const h=b.built.length?Math.max(0,b.built.at(-1).high-origin):0
@@ -16223,6 +16595,7 @@ function drawParcelScene(canvas,scene,cam){
    line(at(0,high),at(1,high),'#f2fff4',.7)
   }
   const visible=[C>0?0:2,S>0?3:1]
+  if(details&&b.facade){drawFacade(b,base,visible,top,labels);continue}
   const start=b.built[0]?.low-origin
   if(start>Math.max(0,b.datum-origin))
    for(const i of visible)face(i,Math.max(0,b.datum-origin),start,false,true)
@@ -16253,7 +16626,7 @@ function drawParcelScene(canvas,scene,cam){
 }
 class ParcelViewer extends HTMLElement{
  connectedCallback(){
-  this.cam={yaw:31,tilt:29,zoom:1,dx:0,dy:0}
+  this.cam={details:true,yaw:31,tilt:29,zoom:1,dx:0,dy:0}
   this.observer=new ResizeObserver(()=>this.paint())
  }
  disconnectedCallback(){
@@ -16277,9 +16650,10 @@ class ParcelViewer extends HTMLElement{
   root.querySelector('.sceneName').textContent=s.alt?'Alternatif '+s.alt:'Parsel'
   root.querySelector('.sceneKey').innerHTML='<span>Parsel</span>'+(s.rings.length?'<span class="insetKey">Çekme sınırı</span>':'')+
    (s.blocks.some(b=>b.built.some(l=>l.i<0))?'<span class="belowKey">Bodrum</span>':'')
+  root.querySelector('.facadeBar').hidden=!s.blocks.some(b=>b.facade)
   const readout=root.querySelector('.sceneData')
   const opened=[...readout.querySelectorAll('details')].map(el=>el.open)
-  readout.innerHTML=(s.notes.length?'<div class="sceneNote">'+s.notes.map(esc).join('<br>')+'</div>':'')+sceneReadout(s)
+  readout.innerHTML=(s.notes.length?'<div class="sceneNote">'+s.notes.map(esc).join('<br>')+'</div>':'')+sceneReadout(s)+facadeReadout(s)
   readout.querySelectorAll('details').forEach((el,i)=>el.open=!!opened[i])
   this.paint()
  }
@@ -16288,7 +16662,7 @@ class ParcelViewer extends HTMLElement{
   this.innerHTML='<div class="scenePanel"><div class="sceneStage"><canvas tabindex="0" role="img" aria-label="3B bina ve parsel. Sürükleyin veya yön tuşlarıyla döndürün. Artı ve eksi ile yakınlaştırın."></canvas>'+
    '<div class="sceneBadge">'+I('box')+'<b class="sceneName"></b></div>'+button('expand','Büyük görünüm',I('scan'))+
    '<div class="sceneTools">'+button('left','Sola döndür','↶')+button('right','Sağa döndür','↷')+button('out','Uzaklaştır','−')+button('in','Yakınlaştır','+')+button('fit','Başlangıç görünümü',I('focus'))+button('plan','Üstten görünüm',I('map'))+
-   '</div></div><div class="sceneKey"></div><div class="sceneData"></div></div><dialog class="sceneDialog" aria-label="3B bina ve parsel"></dialog>'
+   '</div></div><div class="facadeBar"><button type="button" data-view="detail" aria-pressed="true">Cephe</button><button type="button" data-view="mass" aria-pressed="false">Kütle</button><button type="button" data-view="flip">Karşı cephe ↻</button></div><div class="sceneKey"></div><div class="sceneData"></div></div><dialog class="sceneDialog" aria-label="3B bina ve parsel"></dialog>'
   const panel=this.querySelector('.scenePanel'),dialog=this.querySelector('dialog'),expand=panel.querySelector('[data-camera=expand]')
   const canvas=this.canvas=panel.querySelector('canvas'),cam=this.cam,points=new Map()
   const change=(dx=0,dy=0,factor=1)=>{
@@ -16309,6 +16683,14 @@ class ParcelViewer extends HTMLElement{
    plan:()=>{if(cam.tilt===90)return actions.fit();Object.assign(cam,{yaw:0,tilt:90,zoom:1,dx:0,dy:0});this.paint()},
    expand:()=>{if(dialog.open)return dialog.close();dialog.append(panel);resizeButton(true);dialog.showModal();this.paint()}}
   panel.onclick=e=>{
+   const view=e.target.closest('[data-view]')?.dataset.view
+   if(view){
+    if(view==='flip')return change(180)
+    cam.details=view==='detail'
+    for(const el of panel.querySelectorAll('[data-view][aria-pressed]'))el.setAttribute('aria-pressed',String(el.dataset.view===view))
+    this.paint()
+    return
+   }
    const key=e.target.closest('[data-camera]')?.dataset.camera
    if(key){e.preventDefault();actions[key]()}
   }
@@ -17219,6 +17601,22 @@ if(k==='libExport'){exportRefs();return}
 if(k==='libImport'){$('refFile').click();return}
 if(k==='libAdd'){libAdd();return}
 if(/^kmDemo[0-3]$/.test(k)&&sampleMode&&step===4&&d.kmExample){openGardenExample(j);return}
+if(k==='kmZCheck'&&step===8){
+ goToStep(4)
+ const field=document.querySelector('[data-key="planState"]')
+ if(field){
+  for(let el=field.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
+  field.parentElement.insertAdjacentHTML('afterend','<div class="kmActions">'+act('kmZReturn','A06 · Ticari zemine dön','link')+'</div>')
+  field.focus({preventScroll:true})
+  field.scrollIntoView({block:'center'})
+ }
+ return
+}
+if(k==='kmZReturn'&&step===4){
+ goToStep(8)
+ $('kmTick')?.scrollIntoView({block:'start'})
+ return
+}
 if(['kmZPlan','kmZHeight','kmZUpper'].includes(k)&&step===8){
  const field=document.querySelector('[data-z="'+({kmZPlan:'kmGround',kmZHeight:'h0',kmZUpper:'u1'})[k]+'"]')||document.querySelector('[data-z=zone]')
  if(field){
@@ -17544,7 +17942,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.42'
+const mimVersion='1.9.44'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
