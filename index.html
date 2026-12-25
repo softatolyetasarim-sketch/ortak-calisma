@@ -1795,6 +1795,10 @@ main.land:has(.workBack){padding-bottom:90px}
 .a06Page .zCheck .line{margin:0}
 .a06Page #zReport .alert{margin:10px 0 0;padding:10px 12px;font-size:13px;line-height:1.5}
 .a06Page .zList{margin:14px 0}
+.a06Page .zJump{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;width:100%;border:1px solid #e7cea1;background:#fff8eb;color:#774611;text-align:left;border-radius:9px;padding:10px 12px;margin:8px 0;font:inherit;font-size:13px;cursor:pointer}
+.a06Page .zJump strong{color:#08645d}
+.a06Page .zJump:hover{border-color:#997542}
+.a06Page [data-z]{scroll-margin-block:100px}
 .a06Page #zCommon:not(:empty){margin:10px 0 6px}
 .a06Page .zRow{padding:8px 0;gap:8px;align-items:center}
 .a06Page .zRow:last-child{padding-bottom:0}
@@ -1894,8 +1898,28 @@ main.land:has(.workBack){padding-bottom:90px}
  .a07Page .zSource .link{font-size:13px}
 }
 
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.50</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.50 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+.a08Page .aCard{padding:clamp(12px,1.4vw,20px);margin:12px 0}
+.a08Page .aCard p{margin:7px 0;font-size:13px}
+.a08Page .archDoor{padding:10px 0}
+.a08Page .archDoor details{margin-top:5px}
+.a08Page .archSetup .aNav{margin-top:8px}
+.a08Page .archSetup .aNav button{padding:10px;gap:3px}
+.a08Page .archRooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.a08Page .archRooms button{border:1px solid #cce2dd;background:#fff;color:#145f55;min-height:34px;font-size:13px;padding:5px 10px;border-radius:8px;white-space:normal;text-align:left}
+.a08Page .archRooms button:hover,.a08Page .archRooms button:focus-visible{background:#def2eb}
+.a08Page [hidden]{display:none!important}
+.doorMeasures{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px}
+.doorMeasures .field{min-width:0;font-size:13px}
+@media(max-width:520px){
+ .a08Page .archRooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .doorMeasures{grid-template-columns:1fr 1fr}
+ .doorMeasures .field{margin:4px 0}
+ .doorMeasures .field:last-child{grid-column:1/-1}
+}
+.a08Page .archRooms small{align-self:center;grid-column:1/-1;color:#365d59;font-weight:600;margin-right:6px}
+
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.52</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.52 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -12277,6 +12301,47 @@ function archFields(obj,prefix){
   return '<label class="field">'+label+(choices?'<select'+attr+'><option value="">Seçin</option>'+Object.entries(choices).map(([v,t])=>'<option value="'+v+'" '+(obj[k]===v?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>':'<input'+attr+' inputmode="decimal" maxlength="12" placeholder="—" value="'+esc(obj[k])+'">')+'</label>'
  }
 }
+function focusRoomDoor(i){
+ const panel=document.querySelector('[data-door="'+i+'"] details')
+ if(!panel)return
+ panel.open=true
+ const fields=[...panel.querySelectorAll('[data-arch]')].filter(el=>!el.parentElement.hidden)
+ const target=fields.find(el=>!el.value)||fields[0]
+ target?.focus({preventScroll:true})
+ panel.scrollIntoView({block:'center'})
+}
+function sameDoorDialog(){
+ const {bb,doors}=archContext()
+ if(!bb||!doors.some(emptyRoomDoor))return
+ const source=doorSource(doors),v=source?.data||{}
+ const measure=(k,t)=>'<label class="field">'+t+'<input name="'+k+'" required inputmode="decimal" value="'+esc(v[k]||'')+'"></label>'
+ const dialog=copyDialog('doorBatch','Ortak kapı ölçüsü',
+  (source?'<p>Başlangıç ölçüsü · '+esc(source.name)+'</p>':'')+
+  '<div class="doorMeasures">'+measure('width','Net en (cm)')+measure('height','Yükseklik (cm)')+
+  '<label class="field">Eşik<select required name="sill"><option value="">Seçin</option><option value="no">Yok</option><option value="yes">Var</option></select></label></div>'+
+  '<p>Yalnız seçtiğiniz boş kapılara uygulanır. Sonrasında her birini ayrı düzenleyebilirsiniz.</p>'+
+  '<div class="grossTargets">'+doors.map((door,i)=>emptyRoomDoor(door)?'<label class="grossOption"><input type="checkbox" name="target" value="'+i+'"><span>'+esc(door.name)+'</span></label>':'').join('')+'</div>',
+  'Uygula','<small>A07 · '+esc(roomLabel(bb))+'</small>')
+ const form=dialog.querySelector('form'),fields=form.elements,submit=form.querySelector('[type=submit]')
+ fields.sill.value=v.sill||''
+ const refresh=()=>{
+  for(const field of [fields.width,fields.height])field.setCustomValidity(gapNumber(field.value)>0?'':'Pozitif bir ölçü girin.')
+  submit.disabled=!form.querySelector('input:checked')
+ }
+ form.oninput=refresh
+ refresh()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const current=archContext()
+  const ids=new FormData(form).getAll('target').map(Number)
+  if(!ids.length||current?.bb!==bb||!ids.every(i=>current.doors[i]?.item===doors[i].item&&emptyRoomDoor(current.doors[i])))return
+  for(const i of ids)Object.assign(current.doors[i].data,{present:'yes',width:fields.width.value.trim(),height:fields.height.value.trim(),sill:fields.sill.value})
+  dialog.close()
+  drawLand(false)
+  document.querySelector('[data-door="'+ids[0]+'"] summary')?.focus()
+  if(!sampleMode)$('notice').textContent=ids.length+' mahal kapısı güncellendi.'
+ }
+}
 function archSource(ctx){
  const {schedule,floor,group,bb}=ctx
  const fact=(title,v,cls='')=>'<div class="'+cls+'"><small>'+title+'</small><b>'+v+'</b></div>'
@@ -12292,7 +12357,9 @@ function archSource(ctx){
    (bb?nav('unit','A07 · Seçili kayıt',group.units.map(u=>[u.id,roomLabel(u)]),bb.id,'archUnit'):fact('A07 · Seçili kayıt','Bu katta kayıt yok','archUnit'))+
    fact('Kat yüksekliği',zFmt(schedule[floor].h))+fact('Mahaller · Net alan',bb?bb.items.length+' mahal · '+roomNetText(bb):'—')+'</div>'+
    '<div class="levelContext"><span>A06 · '+zFmt(f.low)+' → '+zFmt(f.high)+'</span><span>Net yükseklik · '+zFmt(f.clear)+'</span>'+
-   '<span>A07 · Kayıt girilen kat '+used+' / '+floors.length+'</span></div>')+'</section>'
+   '<span>A07 · Kayıt girilen kat '+used+' / '+floors.length+'</span></div>'+
+   (bb?.items.length?'<nav class="archRooms" aria-label="Mahal kapısına git"><small>Kapı ölçülerine git</small>'+ctx.doors.map(({item,name},i)=>item?
+    act('roomJump'+i,esc(name)+(gapNumber(item.area)>0?' · '+gapNumber(item.area).toLocaleString('tr-TR',{maximumFractionDigits:4})+' m²':''),'btn'):'').join('')+'</nav>':''))+'</section>'
 }
 function updateDoorPanel(panel){
  const field=k=>panel.querySelector('[data-arch$=".'+k+'"]')
@@ -12307,7 +12374,7 @@ function updateDoorPanel(panel){
  }
  if(field('balcony'))info.push('Balkon '+size('balcony')+' cm')
  panel.querySelector('summary small').textContent=absent?'Mahal kapısı':field('present')&&!value('present')?'Kapı varlığını belirtin':'Net geçiş · en × yükseklik'
- panel.querySelector('summary b').textContent=absent?'Kapı yok':info.join(' · ')
+ panel.querySelector('summary b').textContent=absent?'Kapı yok':field('present')&&!value('width')&&!value('height')&&!value('sill')?'Ölçü gir':info.join(' · ')
 }
 function archDoors(ctx,fields){
  const {doors,bb}=ctx
@@ -12323,11 +12390,12 @@ function archDoors(ctx,fields){
    (entry&&(!(gapNumber(v.corridor)>0)||!v.leaf||v.leaf==='double'&&!(gapNumber(v.wide)>0)))||
    (kind==='unit'&&ctx.n>3&&ctx.n<10&&!(gapNumber(v.balcony)>0)))
   return '<article class="aGrid archDoor" data-door="'+i+'"><div><h3>'+esc(name)+'</h3><small class="archRoomInfo">'+esc(info)+'</small>'+
-   sharedData('archDoor',fields(inputs)+(room?'<button type="button" hidden class="link archReuse" data-land="reuseDoor'+i+'"></button>':''),incomplete)+
+   sharedData('archDoor',fields(inputs)+(room?'<button type="button" hidden class="link archReuse" data-land="reuseDoor'+i+'"></button>':''),incomplete&&!emptyRoomDoor({kind,data:v}))+
    '</div><div class="aResults" id="doorStatus'+i+'" aria-live="polite"></div></article>'
  }).join('')
  return '<section class="box aCard" id="ac3">'+line('<h2>Kapılar</h2>','<b id="sum3"></b>')+
   '<p>Net kapı ölçüleri cm cinsindedir. A07’deki mahal ölçüleri bilgi amaçlıdır.</p>'+
+  '<button type="button" class="btn" data-land="sameDoors" id="sameDoors" hidden>Birden fazla kapıya ölçü gir</button>'+
   '<div id="out3"><div id="doorNotes" class="aResults" aria-live="polite"></div>'+rows+'</div></section>'
 }
 // Yalnız seçili kayıttaki boş mahal kapılarına, kullanıcı seçerse bağımsız bir kopya ver.
@@ -12338,6 +12406,7 @@ function doorSource(doors){
  return doors.find(({kind,data:v})=>kind==='room'&&v.present==='yes'&&gapNumber(v.width)>0&&gapNumber(v.height)>0&&['yes','no'].includes(v.sill))
 }
 function offerDoorCopy(doors){
+ if($('sameDoors'))$('sameDoors').hidden=!doors.some(emptyRoomDoor)
  const source=doorSource(doors)
  for(const button of document.querySelectorAll('.archReuse')){
   button.hidden=!source||!emptyRoomDoor(doors[+button.closest('.archDoor').dataset.door])
@@ -12441,7 +12510,7 @@ function archPage(){
   const l=archFields(v,'lift'+i)
   return '<div class="aSub">'+line('<b>Asansör '+(i+1)+'</b>',act('delLift'+i,'Kaldır'))+fields(l('x','Kabin eni')+l('y','Derinlik')+l('gate','Net kapı')+l('door','Kapı tipi',{slide:'Sürgülü',out:'Dışa açılır'})+l('hall','Sahanlık')+l('stretcher','Sedye tipi',yn)+(kmOn()?l('kmWidth','Net kuyu eni (cm)')+l('kmDepth','Net kuyu derinliği (cm)'):''))+'</div>'
  }).join('')
- return '<div class="cap">A08 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Mimari Tasarım</h1>',tag('Ölçü kontrolü','amber'))+
+ return '<div class="a08Page"><div class="cap">A08 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Mimari Tasarım</h1>',tag('A07 · Otomatik aktarım'))+
  statuteNote('Ek Madde 1','Erişilebilirlik için ilgili TSE standardına uyumu ayrıca inceleyin.')+
  archSource(ctx)+sceneDisclosure()+
  (canShowArchitecture(ctx)?'<div class="levelDemo">Zemin merdiveni, asansör, giriş rampası ve seçili dairenin kapıları'+act('archExample','Örnek ölçüleri uygula','btn')+'</div>':
@@ -12462,7 +12531,7 @@ function archPage(){
  card(2,'Giriş rampası','Blok girişi · Yatay uzunluğa düz sahanlıkları dahil etmeyin.',fields(r('origin','Kot farkı',{datum:'Zemin − ±0,00',manual:'Yerinde ölçüm'})+(a.ramp.origin==='manual'?r('rise','Yükseklik farkı'):'')+r('run','Yatay uzunluk')+r('width','Net genişlik')+r('rail1','Üst küpeşte')+r('rail2','Alt küpeşte')+r('diameter','Küpeşte çapı (mm)'))+'<div id="rampMath" class="archCalc"></div>') +
  archDoors(ctx,fields)+
  '<p><a target="_blank" rel="noopener" href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4">Planlı Alanlar İmar Yönetmeliği · m. 30, 31, 34, 39 ↗</a></p>'+
- '<small id="notice"></small>'
+ '<small id="notice"></small></div>'
 }
 // A08 ve A09 rampanın aynı ölçüm kaynağını kullanır.
 function generalPlanApplies(){
@@ -14425,6 +14494,21 @@ function levelCalculations(ctx,{floors,top,datum,ground,target,sub,height}){
    'Kotlar ve yükseklikler örnek değerlerle gösteriliyor.'
  }
 }
+// Yalnız A06 görünümü. Ortak ölçü için tek düzenleme noktası göster.
+function firstLevelIssue({e},floors){
+ const issue=(key,label)=>({key,label:label+(e[key]?.trim()?' geçersiz':' eksik')})
+ if(!Number.isFinite(zVal(e.ground)))return issue('ground','Zemin döşeme üst kotu')
+ if(!Number.isFinite(zVal(e.datum)))return issue('datum','Proje referans kotu')
+ if(e.method==='road'&&generalPlanApplies()){
+  if(!Number.isFinite(zVal(e.roadA)))return issue('roadA','Sol köşede yol kotu')
+  if(!Number.isFinite(zVal(e.roadB)))return issue('roadB','Sağ köşede yol kotu')
+ }
+ for(const [index,{h,clear}] of Object.entries(floors)){
+  const i=Number(index)
+  if(!(h>0))return i>=0&&!e['h'+i]?.trim()?issue('typical','Tip kat yüksekliği'):issue('h'+i,fireFloorName(i)+' · Kat yüksekliği')
+  if(!(clear>0))return i>=0&&!e['c'+i]?.trim()?issue('clear','Tip net iç yükseklik'):issue('c'+i,fireFloorName(i)+' · Net iç yükseklik')
+ }
+}
 function auditLevels(rebuild,collect){
  const ctx=levelData(),{m,e,n,z}=ctx
  if(!collect)refreshParcelScene(m)
@@ -14469,7 +14553,10 @@ function auditLevels(rebuild,collect){
  if(supported&&e.method==='road'){
   target=Math.max(num('roadA'),num('roadB'))+.18
   ref='m. 11/1–2'
-  if(e.roadOK!=='yes')warnings.push('Yol veya onaylı kırmızı kot teyidi bekleniyor (m. 11/3–4).')
+  if(e.roadOK!=='yes'){
+   const note='Yol veya onaylı kırmızı kot teyidi bekleniyor (m. 11/3–4).'
+   warnings.push(collect?note:note+' <button type="button" class="link" data-z-go="roadOK">Yol kotunu incele →</button>')
+  }
   if(ground-Math.min(num('roadA'),num('roadB'))-.18>=3.5-1e-8)warnings.push('Kademelendirmeyi inceleyin (m. 11/5–6).')
  }else if(supported&&e.method==='terrain'){
   const mean=[1,2,3,4].reduce((sum,i)=>sum+num('corner'+i),0)/4
@@ -14491,12 +14578,13 @@ function auditLevels(rebuild,collect){
   const netRule=!normal||!e.zone||(!i&&['shop','mixed'].includes(e.zone)&&e.mezz!=='no')||(basement||e.zone==='mixed'&&i>0)&&!['living','other','trade','empty','garage'].includes(use)?null:
    basement&&use!=='living'?[2.2,use==='garage'?6:5]:[2.6,4]
   const errors=[],notes=[]
-  if(!(h>0)||!(clear>0)||!finite(low)||!finite(high))notes.push('Ölçü eksik veya geçersiz')
+  const incomplete=!(h>0)||!(clear>0)||!finite(low)||!finite(high)
+  if(incomplete)notes.push('Ölçü eksik veya geçersiz')
   if(clear>h&&h>0)errors.push('Net yükseklik katı aşıyor')
-  if(max&&h>max+1e-8)errors.push(diff(h,max))
-  if(netRule&&clear>0&&clear<netRule[0]-1e-8)errors.push(diff(clear,netRule[0],'min'))
+  if(max&&h>max+1e-8)errors.push((collect?'':'Kat yüksekliği · ')+diff(h,max))
+  if(netRule&&clear>0&&clear<netRule[0]-1e-8)errors.push((collect?'':'Net yükseklik · ')+diff(clear,netRule[0],'min'))
   if(e['s'+i]?.trim()&&!finite(fixed))notes.push('Sabit kot geçersiz')
-  if(Math.abs(fixed-high)>1e-8)errors.push(diff(fixed,high,'equal'))
+  if(Math.abs(fixed-high)>1e-8)errors.push((collect?'':'Sabit üst kot · ')+diff(fixed,high,'equal'))
   if(!max&&!basement)notes.push('Kat sınırı incelenmeli')
   if(!netRule||basement&&use==='garage')notes.push('Net yükseklik için inceleme')
   if(errors.length)failed++
@@ -14507,9 +14595,17 @@ function auditLevels(rebuild,collect){
    collect(errors.length?'bad':notes.length?'review':'ok',fireFloorName(i),zFmt(low)+' → '+zFmt(high)+' · '+([...errors,...notes].join(' · ')||'Sınırlar içinde'),{z:field+i})
    continue
   }
-  row.querySelector('.zResult').innerHTML='<b>'+zFmt(low)+' → '+zFmt(high)+'</b><small>'+
+  if(incomplete){
+   const missing=[]
+   if(!(h>0))missing.push('Kat yüksekliği')
+   if(!(clear>0))missing.push('Net iç yükseklik')
+   notes[0]=missing.length?missing.join(' ve ')+' eksik veya geçersiz':!finite(ground)?'Zemin kotu bekleniyor':(basement?'Üst':'Alt')+' kat kotu bekleniyor'
+  }
+  if(notes[0]==='Zemin kotu bekleniyor')notes.shift()
+  const range=finite(ground)?zFmt(low)+' → '+zFmt(high):'—'
+  row.querySelector('.zResult').innerHTML='<b>'+range+'</b><small>'+
    [max?'Kat ≤ '+zFmt(max)+' · 28/1-'+article:'',netRule?'Net ≥ '+zFmt(netRule[0])+' · 28/'+netRule[1]:''].filter(Boolean).join(' / ')+'</small>'+
-   '<strong class="'+(errors.length?'zRed':notes.length?'zAmber':'')+'">'+([...errors,...notes].join(' · ')||'Sınırlar içinde')+'</strong>'
+   '<strong class="'+(errors.length?'zRed':notes.length?'zAmber':'')+'">'+([...errors,...notes].join(' · ')||(incomplete?'':'Sınırlar içinde'))+'</strong>'
  }
  const sub=ground-datum
  const height=n&&top>datum?top-datum:NaN
@@ -14537,9 +14633,20 @@ function auditLevels(rebuild,collect){
  const heading=line('<h2>Kot kontrolü</h2>',tag(status.join(' · ')||(warnings.length?'Teyit bekliyor':'Ölçüler sınırlar içinde'),status.length||warnings.length?'amber':''))
  const limits=[...$('zRows').querySelectorAll('.zResult small')]
  const common=limits.length>1&&limits[0].textContent&&limits.every(el=>el.textContent===limits[0].textContent)
- $('zCommon').textContent=common?'Tüm katlar · '+limits[0].textContent:''
+ $('zCommon').textContent=[common?'Tüm katlar · '+limits[0].textContent:'',!finite(ground)&&nodes.length?'Kat kotları için zemin döşeme üst kotunu girin.':''].filter(Boolean).join(' · ')
  if(common)limits.forEach(el=>el.remove())
- $('zReport').innerHTML=heading+report
+ const issue=firstLevelIssue(ctx,floors)
+ const jump=issue?'<button type="button" class="zJump"><span>'+esc(issue.label)+'</span><strong>Alana git →</strong></button>':''
+ $('zReport').innerHTML=heading+jump+report
+ for(const btn of $('zReport').querySelectorAll('.zJump,[data-z-go]'))btn.onclick=()=>{
+  const key=btn.dataset.zGo||issue?.key
+  const field=document.querySelector('.a06Page [data-z="'+key+'"]')
+  if(!field)return
+  const panel=field.closest('details')
+  if(panel)panel.open=true
+  field.focus({preventScroll:true})
+  field.scrollIntoView({block:'center'})
+ }
 }
 document.addEventListener('input',event=>{
  const key=event.target.dataset.z
@@ -18620,6 +18727,8 @@ if(step===10&&k==='reuseStair'){
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
  return
 }
+if(step===10&&k.startsWith('roomJump'))return focusRoomDoor(+k.slice(8))
+if(step===10&&k==='sameDoors')return sameDoorDialog()
 if(step===10&&k.startsWith('reuseDoor')){
  const {doors}=archContext(),i=+k.slice(9),source=doorSource(doors)
  if(!source||!emptyRoomDoor(doors[i]))return
@@ -18832,7 +18941,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.50'
+const mimVersion='1.9.52'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){

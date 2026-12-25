@@ -1,1 +1,1 @@
-{"version": "1.9.50", "sha256": "d5e8e2c859bcf6565f3f15929944ec8a065a5699b0262308c5971a08afa320f6", "notes": "A07 · A06 kat ve kot özeti, mahal ölçülerini doğrudan düzenleme ve boş kata aktarım."}
+{"version": "1.9.52", "sha256": "eba258d060a9df12ef4a2354d0d41c1b79a1d4b2e9e819dad8309751245f03ab", "notes": "A08 · A07 mahal özeti, kapıya doğrudan geçiş ve seçili boş kapılara tek seferde ölçü girişi. A06 · Eksik ölçüye geçiş ve kot uyarıları."}
