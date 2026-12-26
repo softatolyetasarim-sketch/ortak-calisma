@@ -1,1 +1,1 @@
-{"version": "1.9.75", "sha256": "ae9f7da64c92f7723b0133c62df48d7c262ef5fe2cdc15d91851844720955c0f", "notes": "A11 ve A12 · Kat kullanımı, erişim, otopark, sığınak, yangın ve ruhsat bilgilerinin karşılaştırılması."}
+{"version": "1.9.76", "sha256": "bc11eb0a01a739aa11492b42d31f2d35f092fdd3a70245153b9e74cdabf91991", "notes": "A02 · Teyit notu özel hükümden ayrıldı. Mevcut notlar onayla taşınabilir. A11 ve A12 mimari çapraz kontrolleri korundu."}

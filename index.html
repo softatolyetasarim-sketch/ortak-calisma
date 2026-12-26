@@ -2216,8 +2216,12 @@ main.land:has(.workBack){padding-bottom:90px}
 #filter75{display:flex;align-items:center;justify-content:center;background:#e2f4ef;color:#075f56;border:1px solid #aad6cd;margin:12px 0;padding:10px 16px;white-space:normal;max-width:100%}
 #filter75:hover{background:#c9ede3}
 @media print{#filter75{display:none!important}}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.75</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.75 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+.zone [data-key="zoningMemo"]{width:100%;min-width:0;resize:vertical;font:inherit;padding:9px;border:1px solid #bdcfcb;border-radius:8px;background:white;color:inherit}
+.zone .fields:has([data-key="special"]){grid-template-columns:1fr;margin-top:14px}
+#memoTransfer{margin-top:6px}
+#memoDialog p{overflow-wrap:anywhere}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.76</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.76 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -12502,6 +12506,42 @@ function parcelLevelSource(){
  const detail=[ref,Number.isFinite(dz)&&'Kot farkı '+unit(dz,'m'),Number.isFinite(s)&&'Eğim %'+fmt(s)].filter(Boolean).join(' · ')
  return '<small class="sourceFact" id="parcelLevelSource">A01 · '+esc(detail)+'. Ölçüm tarifini imar belgesinden doğrulayın.</small>'
 }
+// Teyit notu yalnızca proje kaydında tutulur. Plan kaynağı veya hüküm değildir.
+function zoneConfirmation(fields){
+ const [rule,check]=fields
+ return '<div class="fields">'+zoneField(check)+
+  '<label class="field">Teyit notu (isteğe bağlı)<textarea data-key="zoningMemo" rows="2" maxlength="1200" placeholder="Örn. Belediyeden yanıt bekleniyor">'+esc(d.zoningMemo)+'</textarea></label></div>'+
+  '<small>Notunuz hesapları ve plan teyidini değiştirmez.</small>'+
+  '<div class="fields">'+zoneField([rule[0],'Özel hüküm · çatı, çıkma, koruma vb.','Yalnız projeyi etkileyen hükmü yazın'])+'</div>'+
+  '<small>Özel hüküm girildiğinde genel yönetmeliğe dayalı otomatik çekme önerileri durur.</small>'+
+  '<div id="memoTransfer" hidden>'+act('moveZoneMemo','Teyit notuna taşı','link')+'</div>'
+}
+function moveZoneMemo(){
+ const rule=d.special
+ if(!rule?.trim())return
+ const memo=[d.zoningMemo,rule].filter(Boolean).join('\n')
+ const field=document.querySelector('[data-key="zoningMemo"]')
+ if(memo.length>field.maxLength){
+  field.focus()
+  field.setCustomValidity('Taşımak için mevcut notu kısaltın. İki metin de korundu.')
+  field.reportValidity()
+  field.setCustomValidity('')
+  return
+ }
+ const dialog=copyDialog('memoDialog','Teyit notuna taşınsın mı?',
+  '<p>'+esc(rule)+'</p><p>Yalnızca bu metin özel hüküm içermiyorsa taşıyın. Metin mevcut nota eklenir ve özel hüküm alanı boşalır. Diğer koşullar elveriyorsa otomatik öneriler geri gelir.</p>','Taşı')
+ dialog.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  dialog.close()
+  d.zoningMemo=field.value=memo
+  d.special=document.querySelector('[data-key="special"]').value=''
+  $('saveResult').textContent=''
+  zoneUpdate()
+  saveStatus()
+  $('notice').textContent='Metin teyit notuna taşındı.'
+  field.focus()
+ }
+}
 function zoning(){
  return `<div class="cap">A02 &nbsp; / &nbsp; ${esc(d.title)}</div>
  ${line('<h1>İmar koşulları</h1>','')}
@@ -12509,7 +12549,7 @@ function zoning(){
  <small id="notice" role="status"></small>${act('toSummary','İmar özetini gör','link mobileSummary')}
  <div class="landgrid section zone"><div>${lawBox()}
  ${zoningGroups.map(([title,fields],i)=>box('<span class="znum">0'+(i+1)+'</span>'+title,
- i===0?planFields(fields):i===3?'<div id="basisAll"></div>'+edgeForm(fields):'<div class="fields">'+fields.filter(([k])=>!planFieldsOnCard.includes(k)).map(zoneField).join('')+'</div>'+(i===2?parcelLevelSource():''))).join('')}
+ i===0?planFields(fields):i===4?zoneConfirmation(fields):i===3?'<div id="basisAll"></div>'+edgeForm(fields):'<div class="fields">'+fields.filter(([k])=>!planFieldsOnCard.includes(k)).map(zoneField).join('')+'</div>'+(i===2?parcelLevelSource():''))).join('')}
  <small id="saveResult" role="status"></small></div>
  <div class="sticky box" id="zoneSummary" tabindex="-1">${line('<h2>İmar özeti</h2>',tag('Ön çalışma'))}<div id="zlive" aria-live="polite"></div>
  </div></div>`
@@ -12552,6 +12592,7 @@ function areaLimits(c){
  return cells?'<div class="areaLimits">'+cells+'</div>':''
 }
 function zoneUpdate(){
+ $('memoTransfer').hidden=!d.special?.trim()
  updateLaw()
  document.querySelector('[data-key="taks"]').disabled=d.baseType==='Planda TAKS verilmemiş'
  const c=capacity(),rural=c.rural
@@ -24477,6 +24518,7 @@ if(k==='title'){e.target.setCustomValidity('');return}
 if($('notice'))$('notice').textContent='Kaydedilmemiş değişiklikler'
 if(step===5){if(siteKeys.includes(k))storeSite();refreshCapacity(siteKeys.includes(k));return}
 if(step===4){
+ if(k==='zoningMemo'){$('saveResult').textContent='';return}
  $('planResult').textContent=''
  if((k==='taks'||k==='far')&&d[k].trim()){
   const type=k==='taks'?'baseType':'farType'
@@ -24509,6 +24551,7 @@ if(k==='stages'||k==='closeStages'){
  else{menu.showModal();(menu.querySelector('[aria-current]')||menu.querySelector('section button')).focus()}
  return
 }
+if(step===4&&k==='moveZoneMemo')return moveZoneMemo()
 if(k==='toLaw'||k==='toEdges'){document.querySelector(k==='toLaw'?'.zone section:first-child':'.zone section:nth-child(5)').scrollIntoView();return}
 if(k.startsWith('auto')){
  const i=Number(k.slice(4))
@@ -24890,7 +24933,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.75'
+const mimVersion='1.9.76'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
