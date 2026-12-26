@@ -2187,8 +2187,33 @@ main.land:has(.workBack){padding-bottom:90px}
 #wayResults73 .wait{background:#fff9e8;color:#714d09}
 #wayResults73 strong{display:block;margin-bottom:5px}
 #wayResults73 div+div{margin-top:5px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.73</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.73 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+#pending74{margin:15px 0;padding:16px;border:1px solid #ebd4ad;border-radius:14px;background:#fffbf2;color:#273d46}
+#pending74 h2{margin:0;color:#794411;font-size:17px;line-height:1.4}
+#pending74 p{margin:4px 0 12px;font-size:13px;line-height:1.45;color:#655846}
+.groups74{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px}
+.topic74{background:white;border:1px solid #eee4d1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 12px;font-size:14px;break-inside:avoid}
+.topic74 small{display:block;color:#85521c;font-weight:600;margin-bottom:3px}
+.topic74 button{border:1px solid #b8d8d2;border-radius:8px;background:#f1faf7;color:#075f56;padding:7px 9px;font-size:13px;font-weight:600;min-height:36px;cursor:pointer}
+.topic74 button:hover{background:#def1eb}
+.topic74 div+div{display:flex;gap:5px;flex-wrap:wrap}
+@media print{
+ #pending74{display:block!important;padding:6pt;margin:6pt 0;break-inside:avoid}
+ #pending74 .groups74{grid-template-columns:1fr 1fr;gap:3pt}
+ #pending74 .topic74{font-size:9pt;padding:3pt}
+ #pending74 button{display:inline!important;border:none;padding:0;min-height:0;font-size:9pt}
+ #pending74 button span{display:none}
+}
+.topic74 button svg{vertical-align:middle;width:14px;height:14px}
+@media(max-width:540px){
+ #pending74{padding:10px}
+ .topic74{padding:8px;gap:5px;font-size:13px}
+ .topic74 button{padding:6px 9px}
+ .topic74 button svg{display:none}
+ .topic74>div:first-child{flex:1;min-width:100px}
+}
+@media print{#pending74 button svg{display:none}}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.74</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.74 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -14278,11 +14303,80 @@ function paBind(){
   root.scrollIntoView({block:'start'})
  }
 }
-function paPending(){
- if(!paEnabled())return ''
- const blocks=d.building?.variants?.[d.building.selected]?.blocks||[]
- const todo=blocks.filter(b=>!b.architecture?.paiy).map(b=>b.id)
- return todo.length?'<p class="paPending">PAİY · A08 ek kontrolleri başlatılmadı · '+esc(todo.join(', '))+'. Eksik inceleme uygunluk anlamına gelmez.</p>':''
+// Aktif alternatifin incelemelerini yalnızca oku. Ayrıntı formunu açmak incelemeyi başlatmaz.
+function pending74(){
+ const owner=permitOwner(),blocks=owner.blocks||[],list=[]
+ function add(key,title,stage,target,block=null,reason=''){
+  list.push({key,title,stage,target,block,reason})
+ }
+ const link=(key,title)=>add(key,title,0,key,null,'Kaynak bağlı değil')
+ if(!d.law3194)link('statute','3194 · İmar Kanunu')
+ else if(!owner.permit?.audit71)add('permit','3194 · Ek kontroller',13,'audit71')
+ if(d.law3194&&upActive()){
+  const rural=unplannedRules(pos('net'))
+  if(rural&&!rural.note&&!ruralAnswers(rural).key)add('rural','Plansız alan · Ek inceleme',13,'rural70')
+  else if(rural?.note)add('ruralScope','Plansız alan · Yerleşim bilgisi',13,'permitTile20',null,'Kapsam bekliyor')
+ }
+ if(!blocks.length)return list
+ if(!linked68())link('parking','Otopark')
+ else if(!owner.parking68?.active)add('park','Otopark · Ayrıntılı hesap',11,'parking68')
+ const shelter=linked69(),fire=technicalLaws.some(r=>r.id==='fire'&&d.technical?.fire===r.version)
+ if(!shelter)link('shelter','Sığınak')
+ if(!fire)link('fire','Yangın güvenliği')
+ for(const b of blocks){
+  const a=b.architecture||{},f=b.escape||{},id=b.id
+  if(paEnabled()&&!a.paiy)add('plan','PAİY · Ek kontroller',10,'paBlock',id)
+  if(!a.access73)add('access','Kesintisiz erişim',10,'access73',id)
+  if(shelter&&!b.needs?.refuge69?.active)add('refuge','Sığınak · Ayrıntılı inceleme',11,'refuge69',id)
+  if(!f.buildingRules)add('building','Kullanım ve bina koşulları',12,'building62',id)
+  if(!fire)continue
+  const mode=profile67({fire:f})
+  if(!mode)add('scope','Yangın · Bina kapsamı',12,'floorFocus',id,'Kapsam bekliyor')
+  else if(!f.audit67?.[mode])add('audit','Yangın · Ayrıntılı inceleme',12,'audit67',id)
+ }
+ return list
+}
+function pendingPanel74(){
+ const rows=pending74()
+ if(!rows.length)return ''
+ const groups=new Map()
+ for(const row of rows){
+  if(!groups.has(row.key))groups.set(row.key,[])
+  groups.get(row.key).push(row)
+ }
+ const cards=[...groups.values()].sort((a,b)=>a[0].stage-b[0].stage).map(group=>{
+  const {stage,title,reason}=group[0]
+  const label=stage===0?'Mevzuat':stage===13?'Ruhsat':reviewCode(stage-2)
+  const links=group.map(r=>{
+   const text=r.block||(stage===0?'Kaynak':stage===13?'Proje':'Parsel')
+   return '<button type="button" data-land="pending74-'+rows.indexOf(r)+'" data-topic="'+r.key+'" aria-label="'+esc(label+' · '+title+' · '+text)+'">'+esc(text)+' '+I('arrow-right')+'</button>'
+  }).join('')
+  return '<div class="topic74"><div><small>'+label+(reason?' · '+reason:'')+'</small><b>'+title+'</b></div><div>'+links+'</div></div>'
+ }).join('')
+ const count=rows.filter(r=>!r.reason).length
+ const summary=[count?count+' inceleme başlatılmadı':'',rows.length-count?(rows.length-count)+' ön koşul bekliyor':''].filter(Boolean).join(' · ')
+ return '<section id="pending74" aria-labelledby="title74"><h2 id="title74">'+summary+'</h2><p>Blok veya proje bağlantısıyla ilgili kontrolü açın. Bu sayılar ihlal toplamına eklenmez.</p><div class="groups74">'+cards+'</div></section>'
+}
+function openPending74(index){
+ const r=pending74()[index]
+ if(!r)return
+ if(!r.stage)openLibrary()
+ else{
+  if(r.block)permitOwner().activeLevel=r.block
+  goToStep(r.stage)
+ }
+ const el=$(r.stage?r.target:r.target==='statute'?'statuteList':'techList')
+ if(!el)return
+ if(el.tagName==='DETAILS')el.open=true
+ if(r.key==='scope'){
+  const panel=el.querySelector('[data-shared="fireScope"]')
+  if(panel)panel.open=true
+ }
+ if(r.key==='building'&&$('part620'))$('part620').open=true
+ const node=r.stage?el:el.querySelector('[data-land="'+(r.target==='statute'?'toggle3194':'tech-'+r.target)+'"]')||el
+ node.tabIndex=-1
+ node.focus({preventScroll:true})
+ requestAnimationFrame(()=>node.scrollIntoView({block:'start'}))
 }
 const paNotes={
  1:'Plan ve fen kurallarına uygunluk amacı. Tek başına ölçü üretmez.',
@@ -21849,8 +21943,7 @@ function scopeMatch(ref){
  return keys
 }
 function scopePanel(){
- const missing=!d.law3194?'3194 bağlı değil. A02’de kanunu projeye bağlayın.':!permitOwner().permit?.audit71?'3194 · Ek kontroller başlatılmadı. Yapı ve Ruhsat bölümünden açabilirsiniz.':''
- return (missing?'<p class="paPending">'+missing+'</p>':'')+paPending()+'<details id="lawScope" class="noprint"><summary>'+I('files')+'<strong>Mevzuat kapsamı</strong><span>Madde ara</span>'+I('chevron-down')+'</summary><div id="scopeBody"></div></details>'
+ return pendingPanel74()+'<details id="lawScope" class="noprint"><summary>'+I('files')+'<strong>Mevzuat kapsamı</strong><span>Madde ara</span>'+I('chevron-down')+'</summary><div id="scopeBody"></div></details>'
 }
 function bindLawScope(count){
  const panel=$('lawScope')
@@ -24268,6 +24361,7 @@ document.addEventListener('click',e=>{
 let el=e.target.closest('[data-land]');if(!el)return
 if(el.matches('a'))e.preventDefault()
 let k=el.dataset.land,j=+k.slice(-1)
+if(k.startsWith('pending74-'))return openPending74(Number(k.slice(10)))
 if(k==='stages'||k==='closeStages'){
  const menu=$('stageMenu')
  if(menu.open)menu.close()
@@ -24651,7 +24745,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.73'
+const mimVersion='1.9.74'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
