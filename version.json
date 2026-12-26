@@ -1,1 +1,1 @@
-{"version": "1.9.76", "sha256": "bc11eb0a01a739aa11492b42d31f2d35f092fdd3a70245153b9e74cdabf91991", "notes": "A02 · Teyit notu özel hükümden ayrıldı. Mevcut notlar onayla taşınabilir. A11 ve A12 mimari çapraz kontrolleri korundu."}
+{"version": "1.9.77", "sha256": "4c528d8b3aff30f1a0878909d7fb174ed20d5893cb540031409377e32b2df5c6", "notes": "A07 · Tip katı birden fazla boş kata aktarın. A08 · Aynı mahal düzenindeki dairelerin boş kapılarına ölçüleri taşıyın."}

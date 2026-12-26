@@ -2220,8 +2220,16 @@ main.land:has(.workBack){padding-bottom:90px}
 .zone .fields:has([data-key="special"]){grid-template-columns:1fr;margin-top:14px}
 #memoTransfer{margin-top:6px}
 #memoDialog p{overflow-wrap:anywhere}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.76</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.76 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+#rmTransferResult:not(:empty),#doorTransferResult:not(:empty){padding:10px 14px;border-radius:9px;background:#e1f3ec;color:#16584f;font-weight:600;margin:8px 0}
+.a07Page [data-land="rmRepeat"],.a08Page #shareDoors{background:#e0f3ec;color:#155e54;border-color:#bddfd4}
+.a08Page #shareDoors,.a08Page #sameDoors{margin:0 6px 8px 0;max-width:100%;white-space:normal}
+#repeatDoors .grossTargets small{display:block;color:#235e54}
+#repeatDoors .cap,#repeatFloor .cap{overflow-wrap:anywhere}
+#repeatDoors p,#repeatFloor p{font-size:14px;line-height:1.5}
+#repeatFloor .grossTargets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#repeatFloor .grossTargets label{margin:0;padding:10px;background:#edf6f3;border-radius:8px;font-size:14px}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.77</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.77 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -13614,6 +13622,7 @@ function archDoors(ctx,fields){
  return '<section class="box aCard" id="ac3">'+line('<h2>Kapılar</h2>','<b id="sum3"></b>')+
   '<p>Net kapı ölçüleri cm cinsindedir. A07’deki mahal ölçüleri bilgi amaçlıdır.</p>'+
   '<button type="button" class="btn" data-land="sameDoors" id="sameDoors" hidden>Birden fazla kapıya ölçü gir</button>'+
+  '<button type="button" class="btn" id="shareDoors" data-land="shareDoors" hidden>Dairelere kapı aktar</button><div id="doorTransferResult" role="status" tabindex="-1"></div>'+
   '<div id="out3"><div id="doorNotes" class="aResults" aria-live="polite"></div>'+rows+'</div></section>'
 }
 // Yalnız seçili kayıttaki boş mahal kapılarına, kullanıcı seçerse bağımsız bir kopya ver.
@@ -14866,7 +14875,10 @@ function auditArch(collect){
  if(!a.access73)note('30/9–10','Net genişlik '+format(num(r.width))+' cm · Genişlik, sahanlık ve koruma için TS 9111 doğrulaması gerekli.')
  flush(2)
  const thresholds=new Map()
- if(!collect)offerDoorCopy(doors)
+ if(!collect){
+  offerDoorCopy(doors)
+  $('shareDoors').hidden=!matchingDoorTargets(ctx).length
+ }
  doors.forEach(({name,kind,data:v},i)=>{
   const entry=kind==='entry'
   doorIndex=i
@@ -18937,8 +18949,9 @@ function roomPage(){
   (canShowApartment(ctx)?act('rmExample','Örnek daireyi göster','btn'):'')
  return '<div class="a07Page"><div class="cap">A07 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Bağımsız Bölümler ve Mahaller</h1>',tag('A06 · Otomatik aktarım'))+
   roomSource(ctx,choices)+(group?'<div class="rmBar"><h2>'+fireFloorName(ctx.floor)+' · Kayıtlar</h2><div class="rmActions">'+
+  (group.units.length&&emptyFloors(ctx).length?act('rmRepeat','Tip katı aktar','btn','copy'):'')+
   act('rmHome','+ Konut','btn')+act('rmOther','+ Konut dışı','btn')+act('rmCommon','+ Ortak alan','btn')+'</div></div>'+
-  '<section class="box rmBox">'+content+'</section>':'')+
+  '<div id="rmTransferResult" role="status"></div><section class="box rmBox">'+content+'</section>':'')+
   '<small>Mahal netleri emsale eklenmez. Erişilebilirlik ve havalandırma ayrıca incelenir (m. 29/5–6).</small>'+
   '<p><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/planli-alanlar-imar-yonetmeligi-4" target="_blank" rel="noopener">Planlı Alanlar İmar Yönetmeliği · m. 5/25 ve 29 ↗</a></p>'+
   '<small id="notice" role="status"></small></div>'
@@ -19040,6 +19053,116 @@ function copyDialog(id,title,fields,action,caption=''){
 }
 
 // Aynı blokta yeni kimlik açılır. Özgün kayıt ile ölçü nesneleri paylaşılmaz.
+// Kopyalar yalnız ölçü taşır. Kimlik, teyit, kaçış bağlantısı ve kaynak nesnesi paylaşılmaz.
+function measuredDoors(unit){
+ if(!unit)return []
+ return [unit,...unit.items].flatMap((item,i)=>{
+  if(!i&&unit.kind==='common')return []
+  const v=item.door
+  if(!v||(i&&v.present!=='yes')||!(gapNumber(v.width)>0&&gapNumber(v.height)>0)||!['yes','no'].includes(v.sill))return []
+  const data={width:v.width,height:v.height,sill:v.sill}
+  if(i)data.present='yes'
+  else if(gapNumber(v.balcony)>0)data.balcony=v.balcony
+  return [{i,data}]
+ })
+}
+function repeatDoorOption(units){
+ const count=units.reduce((n,u)=>n+measuredDoors(u).length,0)
+ return count?'<label class="grossOption"><input type="checkbox" name="doors"><span>A08 · '+count+' kapının ölçülerini ve eşik bilgisini de aktar</span></label>':''
+}
+function copyLayout(ctx,unit,includeDoors){
+ const copy=newUnit(ctx,unit.kind)
+ copy.items=unit.items.map(({type,area,width})=>({type,area,width}))
+ if(includeDoors)for(const {i,data} of measuredDoors(unit)){
+  const item=i?copy.items[i-1]:copy
+  item.door=data
+ }
+ return copy
+}
+function emptyFloors({store,schedule}){
+ return Object.keys(schedule).map(Number).filter(k=>!store.byFloor[k]?.units.length).sort((x,y)=>x-y)
+}
+function floorTargets(ctx){
+ const {store,floor,group,b}=ctx,targets=emptyFloors(ctx)
+ if(!group?.units.length||!targets.length)return
+ const units=group.units
+ const dialog=copyDialog('repeatFloor','Tip katı aktar',
+  '<p>'+units.length+' kayıt · '+units.reduce((n,u)=>n+u.items.length,0)+' mahal. Aynı yerleşime sahip boş katları seçin.</p>'+
+  '<div class="grossTargets">'+targets.map(k=>'<label class="grossOption"><input type="checkbox" name="floor" value="'+k+'">'+fireFloorName(k)+'</label>').join('')+'</div>'+
+  repeatDoorOption(units)+
+  '<small>Her kat ayrı düzenlenir. Ad, brüt alan, kapısız mahal beyanı ve teyitler taşınmaz. Bölüm listesini yeniden kontrol edin.</small>',
+  'Aktar','<div class="cap">'+esc(b.id)+' · Kaynak '+fireFloorName(floor)+'</div>')
+ const form=dialog.querySelector('form'),submit=form.querySelector('[type=submit]')
+ const refresh=()=>{
+  const n=form.querySelectorAll('[name=floor]:checked').length
+  submit.disabled=!n
+  submit.textContent=n?n+' kata aktar':'Aktar'
+ }
+ form.onchange=refresh
+ refresh()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const curr=step===9&&roomContext(),data=new FormData(form),keys=data.getAll('floor').map(Number)
+  if(!curr||curr.store!==store||curr.group!==group||!keys.length||!keys.every(k=>emptyFloors(curr).includes(k)))return dialog.close()
+  for(const k of keys){
+   const target=store.byFloor[k]??={units:[],selected:0}
+   for(const unit of units)copyLayout({...curr,group:target},unit,data.has('doors'))
+   target.selected=target.units[0].id
+  }
+  const arch=curr.m.variant.blocks[curr.index].architecture
+  if(arch&&units.some(u=>u.kind!=='common'))arch.countKnown='no'
+  store.floor=keys[0]
+  dialog.close()
+  drawLand(false)
+  document.querySelector('[data-room=floor]').focus()
+  $('rmTransferResult').textContent=keys.length+' kata '+(keys.length*units.length)+' kayıt aktarıldı. '+(sampleMode?'Örnek proje.':'Değişiklikleri kaydedin.')
+ }
+}
+function matchingDoorTargets({store,schedule,bb}){
+ if(bb?.kind!=='home'||!bb.items.length)return []
+ const doors=measuredDoors(bb)
+ if(!doors.length)return []
+ const equal=(x,y)=>gapNumber(x)>0&&gapNumber(x)===gapNumber(y)
+ return Object.keys(schedule).map(Number).sort((x,y)=>x-y).flatMap(k=>(store.byFloor[k]?.units||[]).flatMap(u=>{
+  if(u===bb||u.kind!=='home'||u.items.length!==bb.items.length||!u.items.every((r,i)=>{
+   const s=bb.items[i]
+   return r.type===s.type&&equal(r.area,s.area)&&equal(r.width,s.width)
+  }))return []
+  const blank=doors.filter(({i})=>archBlank((i?u.items[i-1]:u).door||{}))
+  return blank.length?[{k,u,blank}]:[]
+ }))
+}
+function shareMeasuredDoors(){
+ const ctx=archContext(),targets=matchingDoorTargets(ctx)
+ if(!targets.length)return
+ const dialog=copyDialog('repeatDoors','Dairelere kapı aktar',
+  '<p>Mahallerin sırası, türü, alanı ve eni eşleşiyor. Kapı yerleri ve ölçüleri de aynı olan daireleri seçin.</p>'+
+  '<div class="grossTargets">'+targets.map(({k,u,blank},i)=>'<label class="grossOption"><input type="checkbox" name="unit" value="'+i+'"><span>'+fireFloorName(k)+' · '+esc(roomLabel(u))+'<small>'+blank.length+' boş kapı</small></span></label>').join('')+'</div>'+
+  '<small>Ölçüler ve eşik bilgisi aktarılır. Bina girişi, kapısız mahaller ve kısmen doldurulan kapılar korunur. Her daireyi ayrıca kontrol edin.</small>',
+  'Seçilenlere aktar','<div class="cap">'+esc(ctx.b.id)+' · '+fireFloorName(ctx.floor)+' · '+esc(roomLabel(ctx.bb))+'</div>')
+ const form=dialog.querySelector('form'),submit=form.querySelector('[type=submit]')
+ submit.disabled=true
+ form.onchange=()=>submit.disabled=!form.querySelector(':checked')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const current=step===10&&archContext()
+  if(!current||current.bb!==ctx.bb||current.store!==ctx.store)return dialog.close()
+  const chosen=new FormData(form).getAll('unit').map(i=>targets[i].u)
+  let count=0
+  for(const {u,blank} of matchingDoorTargets(current)){
+   if(!chosen.includes(u))continue
+   for(const {i,data} of blank){
+    const item=i?u.items[i-1]:u
+    item.door={...data}
+    count++
+   }
+  }
+  dialog.close()
+  drawLand(false)
+  $('doorTransferResult').textContent=chosen.length+' daireye toplam '+count+' kapı aktarıldı. '+(sampleMode?'Örnek proje.':'Değişiklikleri kaydedin.')
+  $('doorTransferResult').focus()
+ }
+}
 function copyUnitDialog(ctx){
  const {bb,schedule,floor,b}=ctx
  const floors=Object.keys(schedule).sort((x,y)=>x-y)
@@ -19049,17 +19172,16 @@ function copyUnitDialog(ctx){
   '<label class="field">Eklenecek kat<select name="targetFloor">'+floors.map(k=>'<option value="'+k+'" '+(+k===+floor?'selected':'')+'>'+fireFloorName(+k)+'</option>').join('')+'</select></label>'+
   '<label class="field">Yeni kayıt adı<input name="unitName" maxlength="48" autocomplete="off" placeholder="İsteğe bağlı"></label>'+
   (gross?'<label class="grossOption"><input type="checkbox" name="gross">Brüt alanı da kopyala ('+esc(bb.gross)+' m²)</label>':'')+
-  '<small>Kapı ölçüleri ve elle girilen oda sayısı taşınmaz.'+(bb.kind==='common'?'':' Bölüm listesini yeniden teyit edin.')+'</small>',
+  repeatDoorOption([bb])+
+  '<small>Kapısız mahal beyanı ve elle girilen oda sayısı taşınmaz.'+(bb.kind==='common'?'':' Bölüm listesini yeniden teyit edin.')+'</small>',
   'Yeni kayıt ekle','<div class="cap">'+esc(b.id)+' · '+fireFloorName(floor)+'</div>')
  dialog.querySelector('form').onsubmit=event=>{
   event.preventDefault()
   const form=new FormData(event.target),to=Number(form.get('targetFloor'))
   if(!Object.hasOwn(schedule,to))return
-  const items=bb.items.map(({type,area,width})=>({type,area,width}))
   ctx.store.floor=to
   const target=roomContext()
-  const copy=newUnit(target,bb.kind)
-  copy.items=items
+  const copy=copyLayout(target,bb,form.has('doors'))
   copy.name=form.get('unitName').trim()
   if(gross&&form.has('gross'))copy.gross=bb.gross
   const arch=target.m.variant.blocks[target.index].architecture
@@ -19084,11 +19206,12 @@ function copyFloorDialog(ctx){
  const dialog=copyDialog('copyFloor','Başka kattan aktar',
   '<label class="field">Kaynak kat<select name="source">'+floors.map(i=>'<option value="'+i+'">'+fireFloorName(i)+'</option>').join('')+'</select></label>'+
   '<div class="rmPreview" aria-live="polite"></div>'+
-  '<small>Yalnız bölüm ve mahal türleri ile mahal ölçüleri kopyalanır. Yeni kayıtlar bağımsızdır. Adlar, brüt alan, kapılar ve teyitler taşınmaz. Bölüm listesini yeniden kontrol edin.</small>',
+  '<div class="floorDoors"></div><small>Bölüm ve mahal türleri ile mahal ölçüleri kopyalanır. Adlar, brüt alan, kapısız mahal beyanı ve teyitler taşınmaz. Bölüm listesini yeniden kontrol edin.</small>',
   'Boş kata aktar','<div class="cap">Hedef · '+esc(b.id)+' · '+fireFloorName(floor)+'</div>')
  const select=dialog.querySelector('select')
  const preview=()=>{
   const records=store.byFloor[select.value].units
+  dialog.querySelector('.floorDoors').innerHTML=repeatDoorOption(records)
   const common=records.filter(u=>u.kind==='common').length
   dialog.querySelector('.rmPreview').textContent=(records.length-common)+' bağımsız bölüm · '+common+' ortak alan · '+records.reduce((n,u)=>n+u.items.length,0)+' mahal'
  }
@@ -19102,8 +19225,7 @@ function copyFloorDialog(ctx){
    return
   }
   for(const unit of store.byFloor[source].units){
-   const copy=newUnit(curr,unit.kind)
-   copy.items=unit.items.map(({type,area,width})=>({type,area,width}))
+   copyLayout(curr,unit,!!dialog.querySelector('[name=doors]:checked'))
   }
   curr.group.selected=curr.group.units[0].id
   const arch=curr.m.variant.blocks[curr.index].architecture
@@ -19126,6 +19248,7 @@ function roomAction(k){
   document.querySelector('[data-room=floor]').focus({preventScroll:true})
   return
  }
+ if(k==='rmRepeat')return floorTargets(ctx)
  if(k==='rmFromFloor')return copyFloorDialog(ctx)
  if(k.startsWith('rmValue')){
   const [i,key]=k.slice(7).split('-')
@@ -24707,6 +24830,7 @@ if(step===10&&k==='reuseStair'){
  return
 }
 if(step===10&&k.startsWith('roomJump'))return focusRoomDoor(+k.slice(8))
+if(step===10&&k==='shareDoors')return shareMeasuredDoors()
 if(step===10&&k==='sameDoors')return sameDoorDialog()
 if(step===10&&k.startsWith('reuseDoor')){
  const {doors}=archContext(),i=+k.slice(9),source=doorSource(doors)
@@ -24933,7 +25057,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.76'
+const mimVersion='1.9.77'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
