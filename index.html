@@ -2090,14 +2090,26 @@ main.land:has(.workBack){padding-bottom:90px}
 .paLine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-top:1px solid #d8e5e4}
 .paLine small{flex-basis:100%}
 .paLine.bad{color:#aa342c}.paLine.ok span{color:#09675e}.paLine.wait span{color:#92510d}
+#audit67{border-left:4px solid #17766b;overflow-wrap:anywhere}
+#audit67 summary{cursor:pointer;padding:12px 0;font-weight:650;line-height:1.5}
+#audit67 summary span{display:inline-block;margin-left:10px;font-size:13px;color:#375e5a}
+#audit67 details{border-top:1px solid #cddedb;scroll-margin-top:88px}
+#audit67 small{color:#486160;font-weight:500}
+#audit67 .grid67{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(226px,100%),1fr));gap:12px;margin:14px 0}
+#audit67 .field,#audit67 select,#audit67 input,#audit67 textarea{min-width:0;max-width:100%;width:100%}
+#audit67 textarea{font:inherit;resize:vertical;border:1px solid #adc5c3;border-radius:8px;padding:10px}
+#audit67 .lines67{font-size:14px;line-height:1.65;margin:14px 0;color:#116859}
+#audit67 [data-result67=bad]{color:#ae262e;font-weight:700}
+#audit67 [data-result67=wait]{color:#86520d}
+@media(max-width:620px){#audit67 summary span{display:block;margin:4px 0 0}}
 #building62 summary{cursor:pointer;padding:13px 0;font-weight:650;overflow-wrap:anywhere}
 #building62 details{border-top:1px solid #cddedb}
 #building62 .aFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin-bottom:12px}
 #building62 .field,#building62 select{min-width:0;max-width:100%}
 #count62{display:block;color:#945319;font-size:14px;margin-top:6px}
 #review62 summary{color:#076963}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.66</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.66 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.67</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.67 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -9173,7 +9185,7 @@ const sources=()=>[
  ...references]
 const technicalLaws=[
  {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 5 ve 8',detail:'Bina ve parsel otoparklarının düzeni, kullanım türüne göre otopark ihtiyacı.',slug:'otopark-yonetmeligi-7'},
- {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 19, 30–34, 38–41, 46–48, Ek-5/B, 92, 94, 96',detail:'Kaçış yolları, çıkış kapasitesi, kaçış uzaklığı, merdivenler, yangın suyu ve yağmurlama.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
+ {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 1–171 ve ekler',detail:'A10 blok ve kat ön kontrolleri, tesisat, işletme ve belge incelemeleri.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
  {id:'shelter',name:'Sığınak',title:'Sığınak Yönetmeliği',rg:'25.10.1988 / 19910',version:'07.11.2025',article:'m. 7 ve 8',detail:'Serpinti sığınağı gereken yerler, sığınak özellikleri ve yapım koşulları.',slug:'siginak-yonetmeligi'}
 ]
 function techLink(r){
@@ -14119,10 +14131,13 @@ function fireSupply(ctx){
  const valid=flow>0&&[30,60,90].includes(minutes)
  const garage=gapNumber(t.garage),cars=gapNumber(t.cars)
  const reasons=[]
- if(home&&height>51.5)reasons.push('konut yapı yüksekliği > 51,50 m')
- if(garage>600)reasons.push('kapalı otopark > 600 m²')
+ const scope=ctx.fire||ctx.m?.variant?.blocks?.[ctx.index]?.escape
+ const old=scope?.scope==='existing'&&scope.part10==='yes'
+ const limit=old?1000:600
+ if(!old&&home&&height>51.5)reasons.push('konut yapı yüksekliği > 51,50 m')
+ if(garage>limit)reasons.push('kapalı otopark > '+limit+' m²')
  if(Number.isInteger(cars)&&cars>10)reasons.push('asansörle alınan araç > 10')
- const sprinkler=reasons.length?'Yağmurlama zorunlu · m. 96/2 · '+reasons.join(', ')+'. ':''
+ const sprinkler=reasons.length?'Yağmurlama zorunlu · m. '+(old?'165/1':'96/2')+' · '+reasons.join(', ')+'. ':''
  const missing=[]
  if(!home)missing.push('konut kullanımı')
  if(!(h>0))missing.push('A06 bina yüksekliği')
@@ -14141,8 +14156,8 @@ function fireSupply(ctx){
   }
  }
  const review=missing.length?'Teyit gerekli · '+missing.join(', ')+'. ':''
- const ref=hydrant?'92/7':sys==='mixed'?'92/5':'92/6 ve 94'
- const cabinet=(garage>600?'Kapalı otopark için yangın dolabı zorunlu · m. 94/1-b. ':'')+
+ const ref=hydrant?'92/7':sys==='mixed'?'92/5':old?'92/6 ve 164':'92/6 ve 94'
+ const cabinet=(garage>limit?'Kapalı otopark için yangın dolabı zorunlu · m. '+(old?'164/2':'94/1-b')+'. ':'')+
  (high?'Yüksek bina tanımını kontrol edin (BYKHY m. 4). Yüksek binalarda yangın dolabı ve itfaiye su alma hattı zorunlu (m. 94). ':'')
  if(sys==='none'&&cabinet&&!sprinkler)return {need:NaN,review,detail:cabinet+review,warning:'Yangın dolabı zorunlu. Sulu söndürme seçimini kontrol edin.'}
  const msg=valid?'m. '+ref+' · '+flow+' L/dk × '+minutes+' dk ÷ 1.000. '+(hydrant?'Hidrolik hesap için alt sınır. ':sys!=='mixed'&&minutes!==90?'Yalnız dolapta düşük ve orta tehlikede kullanım suyuna bağlantı mümkün. ':''):'Sistemi ve gerekli tasarım verilerini doğrulayın. '
@@ -15825,6 +15840,569 @@ function example64(mix=false,parts=false){
  requestAnimationFrame(()=>requestAnimationFrame(() => $(parts?'mix66':mix?'scope65':'calc64')?.scrollIntoView({block:parts?'start':'center'})))
 }
 
+// BYKHY · Kaynak dizini, blok incelemesi ve rapor aynı başlıkları kullanır.
+const chapters67=['Kapsam ve kullanım','Bina ve malzeme','Kaçış ve özel kullanımlar','Özel hacimler','Elektrik ve uyarı','Duman kontrolü','Söndürme','Tehlikeli maddeler','İşletme ve eğitim','Mevcut yapılar','Tarihi yapılar','Son ve geçici hükümler']
+const detect67={
+ home:['Konut',51.5,Infinity],hotel:['Konaklama',6.5,1000],school:['Eğitim',21.5,5000],bed:['Yataklı sağlık',6.5,1000],clinic:['Ayakta tedavi ve diğer sağlık',21.5,2000],
+ office:['Büro',30.5,5000],shop:['Ticaret',12.5,2000],plant:['Endüstri',21.5,7500],food:['Yeme içme',12.5,2000],hall:['Eğlence',12.5,2000],museum:['Müze ve sergi',6.5,5000],terminal:['Terminal',6.5,5000],store:['Depo',6.5,5000],risk:['Yüksek tehlike',6.5,1000]
+}
+const choices67=Object.fromEntries(Object.entries(detect67).map(([k,a])=>[k,a[0]]))
+const oldLimits67={risk:[10,20,20,35],plant:[15,25,30,60],dorm:[15,30,45,75],shop:[15,25,45,60],office:[15,30,45,75],store:[15,25,45,60],school:[15,30,45,75],hall:[15,25,45,60],health:[15,25,30,45],hotel:[15,20,30,45],flat:[15,30,30,75]}
+const annex67={'Ek-1':'Tehlike sınıfları','Ek-2':'Yanıcılık sınıfları','Ek-3':'Dayanım süreleri','Ek-4':'Kompartıman alanları','Ek-5/A':'Kullanıcı yükü','Ek-5/B':'Kaçış mesafeleri ve kapasite','Ek-6':'Sıra başına koltuk','Ek-7':'Otomatik algılama','Ek-8':'Söndürme suyu','Ek-9':'LPG tüpleri','Ek-10':'Dökme LPG','Ek-11':'Sıvı miktarları','Ek-12':'Sıvı depolama','Ek-13':'İstasyon mesafeleri','Ek-14':'Mevcut bina kaçış uzaklıkları'}
+const seat67=[[7,14],[8,16],[9,18],[10,20],[11,22],[11,24],[12,26],[12,28]]
+function profile67(c){
+ if(c.fire.scope==='existing')return c.fire.part10==='yes'?'old':''
+ return ['new5','flat','house'].includes(c.fire.scope)?'new':''
+}
+function rules67(c,mode=profile67(c)){
+ const old=mode==='old',out=[],record=c.fire.audit67?.[mode]||{}
+ const high=c.h>21.5||c.height>30.5
+ const spray=Object.hasOwn(fireSystems,c.t.system)?c.t.system==='mixed':null
+ let chapter=1
+ function item(key,ref,title,guide,calc,required=false){
+  const v=record[key]||{},fields=[],lines=[]
+  const note=String(v.note||'').trim()
+  const active=v.state==='use'||v.state==='bad'
+  const line=(text,state='ok')=>lines.push({text,state})
+  const wait=text=>line(text,'wait')
+  const check=(label,ok)=>line(label+(ok?' · Sağlandı':' · Sağlanmadı'),ok?'ok':'bad')
+  function choice(k,label,opts={yes:'Evet',no:'Hayır'}){
+   fields.push({k,label,opts})
+   if(!Object.hasOwn(opts,v[k])){wait(label+' · Seçim gerekli');return ''}
+   return v[k]
+  }
+  function flag(k,label){
+   const a=choice(k,label)
+   if(a)check(label,a==='yes')
+  }
+  function num(k,label,integer=false,zero=false){
+   fields.push({k,label})
+   const n=gapNumber(v[k])
+   if(!(n>0||zero&&n===0)||integer&&!Number.isSafeInteger(n)){
+    wait(label+' · '+(integer?'Tam sayı':'Ölçü')+' gerekli')
+    return NaN
+   }
+   return n
+  }
+  const count=(k,label)=>num(k,label,true,true)
+  const range=(x,label,lo,hi=Infinity)=>{
+   if(!Number.isFinite(x))return
+   if(!Number.isFinite(lo)||Number.isNaN(hi))return wait(label+' · Dayanak eksik')
+   const f=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:6})
+   line(label+' · '+f(x)+' / '+(hi===Infinity?'≥ '+f(lo):lo===0?'≤ '+f(hi):f(lo)+' – '+f(hi)),x<lo||x>hi?'bad':'ok')
+  }
+  const min=(k,label,lo,hi)=>range(num(k,label,false,true),label,lo,hi)
+  const max=(k,label,hi)=>range(num(k,label,false,['slope','gap','walk','travel','reach'].includes(k)),label,0,hi)
+  const height=()=>{if(!(c.height>0))wait('A09 yapı yüksekliği eksik');return c.height}
+  const building=()=>{if(!(c.h>0))wait('A06 bina yüksekliği eksik');return c.h}
+  const system=()=>{if(spray===null)wait('A09 sistem seçimi gerekli');return spray}
+  const sprinkler=()=>{if(system()!==null)check('A09 · Otomatik yağmurlama',spray)}
+  if(active&&calc)calc({choice,flag,num,count,min,max,range,check,wait,line,height,building,system,sprinkler})
+  if(v.state==='na'&&required)wait('Bu başlıkta kapsam dışı seçilemez.')
+  if(!active&&v.state!=='na')wait('Uygulanabilirliği belirleyin.')
+  if((active||v.state==='na')&&!note)wait(v.state==='na'?'Kapsam dışı gerekçesi gerekli.':'Pafta, belge veya inceleme notu gerekli.')
+  const state=v.state==='bad'||lines.some(l=>l.state==='bad')?'bad':lines.some(l=>l.state==='wait')?'wait':v.state==='na'?'none':'ok'
+  out.push({key,chapter,ref,title,guide,calc:!!calc,fields,lines,state,v,note,required})
+ }
+ item('basis','1–7','Ruhsat ve görevler','Ruhsat tarihi, kullanım değişikliği, yetkili idare, standartlar ve sorumluları belgeleyin.',null,true)
+ item('class','8–19 · Ek-1','Kullanım ve tehlike sınıfı','Her kullanımın sınıfını, ayrımını, yangın yükünü ve bütün bina için gereken korumayı üstteki kullanım kartıyla karşılaştırın.',null,true)
+ if(!old){
+ chapter=2
+ item('site','20–22','Yerleşim ve itfaiye erişimi','Yerleşim, orman sınırı, yaklaşım yolları, dönüş izleri ve taşıma hesabını A10 bina koşullarıyla karşılaştırın.',null,true)
+ item('forest','7 · 21–22 · 92 · 95 · 98','Orman yangını ve dış yangın bölgesi','m. 7/12 alanlarında eğimi, Orman Bölge Müdürlüğü kararını, fiziki engelleri ve parsel yolunu doğrulayın. Açık depoların ilave korumasını inceleyin.',({num,min,flag,choice,line})=>{
+  const slope=num('slope','Arazi eğimi (%)',false,true)
+  if(Number.isFinite(slope))line('Orman örtüsü ve engel inceleme mesafesi · '+(slope>40?500:300)+' m')
+  if(choice('except','m. 21/5 istisnası belgeli mi?')==='no'){
+   min('down','Eğim aşağı yönde bölge (m)',slope>55?400:slope>=30?200:100)
+   min('other','Diğer yönlerde bölge (m)',slope>55?200:slope>=30?150:100)
+   min('surface','Yanmaz kaplama (m)',slope>20?3.5:1.5)
+   flag('trees','Bitki aralıkları, dal ve zemin temizliği m. 21/5’e uygun mu?')
+  }
+  flag('road','Orman sınırında 10 m yol veya m. 22/5 iç ulaşım koşulu doğrulandı mı?')
+  flag('hydrant','Dış hidrant sistemi var mı?');min('flow','Depodan debi (l/dk)',5700);min('time','Besleme (dk)',60)
+ })
+ item('structure','23 · Ek-3','Taşıyıcı sistem','Yük taşıma, bütünlük ve yalıtım sürelerini Ek-3/A–C satırları ve statik proje ile doğrulayın.',null,true)
+ item('comp','24–25 · Ek-4','Kompartıman, atrium ve şaft','Alan sınırı, düşey süreklilik, yangın duvarları, tesisat geçişleri ve istisna belgelerini inceleyin.',null,true)
+ item('slab','26 · Ek-2','Döşeme ve tavan','Dolgu ve tavan sınıfını, sistem sertifikasını ve yangın durdurucu geçişleri kontrol edin.',({choice,min,flag})=>{
+  if(choice('ins','Döşemede kolay alevlenen ısı yalıtımı var mı?')==='yes')min('cover','Şap (cm)',2)
+  flag('seal','Geçişler döşeme dayanımını koruyor mu?')
+ },true)
+ item('front','27','Cephede katlar arası yayılım','Bina yüksekliği esas alınır. Geleneksel ve giydirme cephe birleşimlerini, orman alanı özel şartlarını ayrıca inceleyin.',({choice,building,check,min,max,flag,line})=>{
+  const h=building(),grade=choice('grade','Dış cephe sınıfı',{a:'Hiç yanmaz',b:'Zor yanıcı',c:'Zor alevlenici',d:'Daha düşük'})
+  if(h>0&&grade)check(h>28.5?'En az zor yanıcı':'En az zor alevlenici',grade!=='d'&&(h<=28.5||grade!=='c'))
+  const type=choice('gap','Korumasız boşluklar',{none:'Yok',wall:'Dayanıklı dolu yüzey',wet:'Cephe yağmurlaması'})
+  if(type==='wall')min('band','Düşey dolu yüzey (cm)',100)
+  if(type==='wet'){max('step','Başlık aralığı (m)',2);max('edge','Cepheye uzaklık (m)',1.5);flag('wet','Cephe otomatik korunuyor mu?')}
+  if(h>0&&h<28.5&&grade==='c'&&choice('classic','Geleneksel cephe mi?')==='yes'){
+   min('base','Yanmaz alt bant (cm)',150)
+   if(h>6.5&&type!=='none'){min('side','Yan bariyer (cm)',15);min('top','Üst bariyer (cm)',30)}
+  }
+ },true)
+ item('roof','28–29 · Ek-2','Çatı ve yapı malzemeleri','B_ROOF sınıfı, alt yüzey, çatı birleşimleri ve malzeme belgelerini değerlendirin.',({choice,flag,building,height})=>{
+  const side=choice('side','Bitişik nizam mı?')
+  building();height()
+  if(high||side==='yes'){flag('deck','Yatay yangın kesici var mı?');flag('cover','Taşıyıcı ve kaplama yanmaz mı?')}
+  if(choice('forest','m. 21/5 alanı mı?')==='yes')flag('forestRoof','Çatı, oluk, taşıyıcı ve yalıtım m. 28/4’e uygun mu?')
+ })
+ chapter=3
+ item('routes','30–33 · Ek-5/A · Ek-5/B','Kat ve bölüm hesabı','Her katın mahal yükünü, ölçü başlangıcını, ortak çıkışları ve genişlikleri alttaki kaçış kartlarıyla karşılaştırın.',null,true)
+ item('lobby','34','Yangın güvenlik holü','Malzemeler, boş tutulma ve kapı duman sızdırmazlığını doğrulayın.',({choice,min,max,flag})=>{
+  const t=choice('kind','Hol türü',{stair:'Merdiven',lift:'Acil durum asansörü'})
+  if(t){min('area','Alan (m²)',t==='lift'?6:3,t==='lift'?10:6);min('side',t==='lift'?'En dar boyut (m)':'Kaçış boyutu (m)',t==='lift'?2:1.8)}
+  if(t==='lift')max('slope','Kapıya eğim (%)',.5)
+  min('wall','Duvar (dk)',120);min('door','Kapı (dk)',90);flag('smoke','Kapı duman sızdırmaz mı?')
+ })
+ item('access','35–36 · Ek-3','Erişim ve iç koridor','Engelsiz erişimi, koridor dayanımını, kapı kapanmasını ve kaymazlığı inceleyin.',({choice,max,flag})=>{
+  flag('free','Zorunlu çıkışlar erişilebilir mi?')
+  if(choice('gap','Koridorda 1–3 basamaklık kot farkı var mı?')==='yes'){flag('ramp','Kaymaz rampa var mı?');max('slope','Rampa eğimi (%)',10)}
+ },true)
+ item('passage','37','Dış geçit','Menfez ve kapı detaylarını paftada kontrol edin.',({choice,min,flag})=>{
+  if(choice('open','Havalandırma boşluğu var mı?')==='yes'){min('par','Parapet (m)',1.8);min('gap','Merdiven boşluğuna uzaklık (m)',3);flag('vent','Menfez yanmaz mı?')}
+  min('door','Kapı dayanımı (dk)',30);flag('closer','Kendiliğinden kapanıyor mu?')
+ })
+ item('exit','38–40','Merdiven yuvası ve çıkışlar','Korunum, birbirine alternatif çıkışlar, yerleşim ve kaçış güvenliğini her katta inceleyin.')
+ item('stairs','41','Kaçış merdiveni ölçüleri','En olumsuz ölçüleri girin. Sahanlık, korkuluk ve kova hattını ayrıca doğrulayın.',({min,max,count,range,flag,choice,system,building,num,check})=>{
+  min('outside','Doğrudan dışarı çıkan adet oranı (%)',50,100);min('capacity','Doğrudan dışarı çıkan kapasite (%)',50,100)
+  if(choice('hall','Birden çok kata hizmet eden merdiven hole iniyor mu?')==='yes'&&system()!==null)max('travel','Dışarıya yol (m)',spray?15:10)
+  const width=num('width','Kol genişliği (cm)')
+  min('landing','En dar sahanlık boyutu (cm)',width)
+  const home=choice('home','Konut mu?')
+  if(home)min('inner','Kova hattı basış (mm)',home==='yes'?100:125)
+  if(choice('balanced','Dengelenmiş merdiven mi?')==='yes'){
+   const h=building(),n=num('people','En yüklü kat (kişi)',true)
+   if(h>0&&n>0)check('Dengelenmiş merdiven sınırı',h<=15.5&&n<=100)
+  }
+  range(count('steps','Sahanlık arası basamak'),'Basamak',4,17)
+  max('rise','Rıht (mm)',175);min('tread','Basamak (mm)',250);min('head','Baş kurtarma (cm)',210);max('level','Sahanlık kot farkı (cm)',300)
+  flag('free','Kapı daralması en çok üçte bir ve yuva tesisattan arındırılmış mı?')
+ })
+ item('outer','42','Açık dış merdiven','Yan ve alt cephede az korunumlu boşlukları kontrol edin.',({building,range,flag})=>{
+  range(building(),'Bina yüksekliği (m)',0,21.5);flag('gap','3 m içinde daha az korunumlu açıklık yok mu?')
+ })
+ item('spiral','43','Dairesel merdiven','Zorunlu çıkış olarak hizmet ettiği kattaki en büyük yükü girin.',({min,max,num,range,flag})=>{
+  range(num('persons','Kişi',true),'Kullanıcı',1,25);flag('material','Yanmaz mı?');min('width','En (cm)',100);max('height','Yükseklik (m)',9.5);min('tread','Kova merkezinden en çok 50 cm’de basış (mm)',250);max('rise','Rıht (mm)',175);min('head','Baş kurtarma (cm)',250)
+ })
+ item('ramp','44','Kaçış rampası','Korkuluk, kaymaz yüzey, sahanlık ve havalandırmayı doğrulayın.',({choice,max,flag})=>{
+  const type=choice('type','Rampa',{straight:'Düz',curve:'Kavisli',car:'Araç'})
+  if(type)max('slope','Eğim (%)',type==='curve'?100/12:10)
+  if(type==='car')flag('direct','Tek katla doğrudan dışarı ulaşılıyor mu?')
+  else flag('safe','Sahanlık ve koruma şartları sağlanıyor mu?')
+ })
+ item('basement','45–46','Havalandırma ve bodrum kaçışı','Basınçlandırma, bağımsız hava yolu ve bodrum merdivenini m. 38–45 ile birlikte inceleyin.',({flag,choice,num})=>{
+  flag('air','Korunumlu yuva havalandırması veya basınçlandırma teyitli mi?')
+  if(c.z>0){
+   flag('all','Bodrum merdiveni tüm kaçış merdiveni şartlarını sağlıyor mu?')
+   if(choice('same','Normal merdiven bodruma devam ediyor mu?')==='yes'){
+    flag('barrier','Zeminde engel veya görünür yönlendirme var mı?')
+    if(num('levels','Hizmet edilen kat adedi',true)>4&&choice('special','Belgeli konut istisnası var mı?')==='no')flag('lobby','Bodrum girişinde güvenlik holü var mı?')
+   }
+  }
+ })
+ item('door','47','Kaçış kapıları','Açılma yönü için mekân, panik donanımı için kat yükü kullanılır. Korunum ve kapanma belgelerini de inceleyin.',({min,max,num,flag,choice})=>{
+  min('width','Temiz en (cm)',80,choice('single','Tek kanatlı mı?')==='yes'?120:Infinity);min('height','Temiz yükseklik (cm)',200);max('force','Kuvvet (N)',110)
+  flag('free','Eşiksiz, kilitsiz, elle açılır ve dönel kapı veya turnike dışında mı?')
+  if(num('room','Mekân yükü',true)>50)flag('swing','Kaçış yönüne açılıyor mu?')
+  if(num('load','Kat yükü',true)>100||choice('ground','Merdivenden güvenli zemine çıkıyor mu?')==='yes')flag('panic','Kol kullanılmadan açılıyor mu?')
+ })
+ item('flat','48','Konutlar','A10 konut kartında daire içi ölçüm, iki merdivene erişim, hol ve yükseklik istisnalarını teyit edin.')
+ item('health','49','Yataklı sağlık ve bakım','En yüklü oda ve en büyük yatılan katı inceleyin. Kompartıman düzenini paftadan teyit edin.',({choice,num,flag,min})=>{
+  if(choice('hospital','Hastane mi?')==='yes')min('corridor','Koridor (cm)',200)
+  if(num('room','En büyük oda yükü',true)>15)flag('two','Birbirinden uzak iki kapı var mı?')
+  if(num('area','Yatılan kat (m²)')>300){
+   const t=choice('type','Koruma',{comp:'Kompartıman',escape:'Korunumlu yatay tahliye'})
+   if(t==='comp')flag('split','m. 49/1-b bölümlendirmesi sağlandı mı?')
+   if(t==='escape')min('safe','Tahliye alanı (m²)',Math.round(num('people','Tahliye edilen kişi',true)*28)/10)
+  }
+ })
+ item('hotel','50','Otel ve yatakhane','İç ve dış koridorlar, oda çıkışları, bölmeler ve duman kesicileri ayrı inceleyin.',({num,choice,min,max,flag,system,range})=>{
+  if(choice('hotel','Otel mi?')==='yes'){
+   const beds=num('beds','Toplam yatak',true),floors=num('floors','Kat sayısı',true)
+   if(beds>20||floors>2)range(num('exits','En az kat çıkışı',true,true),'Çıkış sayısı',2)
+   const walk=num('walk','En uzak nokta ile oda kapısı arası (m)')
+   if(walk>15)flag('two','Birbirinden uzak iki oda çıkışı var mı?')
+   if(system()&&choice('full','Otelin tamamı yağmurlamalı mı?')==='yes')range(walk,'Oda yolu (m)',0,20)
+  }
+  min('door','Koridor kapısı (dk)',30);flag('close','Kendiliğinden kapanıyor mu?')
+  if(choice('inner','İç koridor var mı?')==='yes'){
+   min('wall','Oda duvarı (dk)',60)
+   if(choice('air','Doğal havalandırma veya mekanik tahliye var mı?')==='no'&&system()!==null){
+    max('smoke','Duman kesici aralığı (m)',spray?45:30);min('resist','Kesici ve kapı (dk)',60);max('gap','Kanat altı (mm)',4)
+   }
+  }
+ })
+ item('seats','51 · Ek-6','Sabit koltuklu salon','Sıra geçişini en dar noktada ölçün. 500 mm ve üzerinde kaçış yolu kapasitesi belirleyicidir.',({num,choice,range,min,flag,line})=>{
+  const width=num('width','Sıra geçişi (mm)'),side=choice('side','Çıkış yolu',{one:'Bir yanda',two:'İki yanda'})
+  range(width,'Geçiş (mm)',300)
+  if(width>=300&&width<500&&side)range(num('seats','Sıradaki koltuk',true),'Koltuk',1,seat67[Math.floor((width-300)/25)][Number(side==='two')])
+  if(width>=500)flag('capacity','Kaçış yolu kapasitesi teyit edildi mi?')
+  if(choice('mixed','Karma yapıda tiyatro, sinema veya konser salonu mu?')==='yes'){
+   min('exits','Kendi kompartımanında çıkış adedi payı (%)',50,100);min('load','Kapasite payı (%)',50,100)
+  }
+  flag('floor','Dolaşım, basamak, korkuluk, kaymazlık ve ışıklandırma uygun mu?')
+ })
+ item('single','52','İmalat, ticaret, depo, büro ve ayakta tedavi','Tek merdiven istisnası için şartlar birlikte aranır. Diğer çıkış hükümleri ayrıca geçerlidir.',({choice,flag,check,height,num})=>{
+  if(choice('single','Tek merdiven istisnası kullanılıyor mu?')==='yes'){
+   if(height()>0)check('Yapı yüksekliği < 21,50 m',c.height<21.5)
+   const n=num('people','En yüklü kat (kişi)',true)
+   if(n>0)check('Kat yükü < 50 kişi',n<50)
+   flag('path','Tüm katlarda Ek-5/B sağlanıyor mu?');flag('material','Yanmaz ürün ve imalat/depolama koşulları sağlandı mı?')
+  }else flag('two','En az iki bağımsız kaçış var mı?')
+ })
+ chapter=4
+ item('boiler','53–55','Kazan dairesi','Ortak hol veya koridora çıkışı, gaz kesme ve algılamayı, havalandırmayı ve baca düzenini kontrol edin.',({min,num,range,flag,count})=>{
+  const area=num('area','Alan (m²)'),power=num('power','Kapasite (kW)')
+  min('wall','Bölme (dk)',120);min('door','Kapı (dk)',90)
+  range(count('doors','Çıkış kapısı'),'Adet',area>100||power>350?2:1)
+  flag('safe','Kapılar kendiliğinden kapanıyor ve duman sızdırmıyor mu?')
+ })
+ item('fuel','56','Yakıt depoları','Yakıt türü, hacim, depo yeri, havuzlama, havalandırma ve koruma mesafelerini tesisat projesine işleyin.')
+ item('kitchen','57','Mutfak ve çay ocağı','Konut dışındaki mutfaklarda gazın türüne göre algılama ve kesmeyi, kaçıştan ayrımı ve davlumbazı doğrulayın.',({choice,num,min,flag,height,building})=>{
+  height();building()
+  const use=choice('type','Kullanım',{special:'AVM veya yemek fabrikası',other:'Diğer',home:'Konut'}),people=num('people','Aynı anda hizmet verilen kişi',true)
+  if(use!=='home'&&(high||people>100||use==='special'))flag('hood','Davlumbaz otomatik söndürmeli mi?')
+  if(choice('gas','Bodrumda gaz kullanılıyor mu?')==='yes')flag('air','Havalandırma ve ikinci çıkış sağlandı mı?')
+  min('wall','Mutfak ayrımı (dk)',120)
+ })
+ item('chimney','58','Soba ve baca','Temizleme kapağı, baca bağlantısı, yanıcı yüzeylerden ayrım, standart uygunluğu ve temizlik periyodunu inceleyin.')
+ item('shelter','59','Sığınak','Sığınak kullanımındaki diğer yangın tedbirlerini de ilgili disiplinlerle inceleyin.',({num,flag})=>{
+  if(num('area','Alan (m²)')>100){flag('two','En az iki çıkış var mı?');flag('smoke','Duman tahliyesi var mı?')}
+ })
+ item('garage','60','Kapalı otopark','Açık otopark oranı ve LPG’li araçlara ilişkin ruhsat, algılama ve havalandırma şartlarını ayrıca doğrulayın.',({flag,min,line,sprinkler,wait,choice})=>{
+  const area=gapNumber(c.t.garage)
+  if(!(area>0))return wait('A09 kapalı otopark alanını girin.')
+  line('A09 · '+area+' m²')
+  if(choice('lpg','LPG’li araç kabul ediliyor mu?')==='yes'){
+   flag('cert','AVM kapsamı, TS 9881 Tip 1 belgesi ve itfaiye görüşü doğrulandı mı?')
+   min('signW','Giriş levhası eni (cm)',90);min('signH','Giriş levhası boyu (cm)',60)
+   flag('level','Birinci bodrum veya üstünde, alan ve giriş çıkışlar ayrı mı?')
+   flag('gas','Kıvılcım güvenliği, otomatik gaz algılama, havalandırma ve drenaj uygun mu?')
+   flag('admin','Araç kontrolü, kayıt ve yıllık denetim düzeni doğrulandı mı?')
+  }
+  if(area>600){sprinkler();flag('hose','Dolap ve itfaiye su alma ağzı var mı?')}
+  if(area>2000){flag('fan','Bağımsız mekanik duman tahliyesi var mı?');min('rate','Saatlik hava değişimi',10)}
+ },gapNumber(c.t.garage)>0)
+ item('attic','61','Çatı arası','Depolama ve kullanım kısıtını, elektrik, ısıtma ve erişim düzenini çatı planıyla karşılaştırın.')
+ item('lift','62–63','Asansörler','Kuyu, yangın hâli kumandası, güvenlik holü, kablo ve basınçlandırma projesini karşılaştırın.',({height,flag,min,max,choice})=>{
+  if(height()>51.5||choice('provided','Acil durum asansörü öngörüldü mü?')==='yes'){
+   flag('lift','Acil durum asansörü var mı?');min('area','Kabin (m²)',1.8);max('time','En üst kata süre (sn)',60);min('power','Jeneratör desteği (dk)',60)
+  }
+ },c.height>51.5)
+ item('lightning','64','Yıldırımdan korunma','Risk hesabı, yakalama uçları, iniş iletkeni ve topraklama raporunu doğrulayın.')
+ item('trans','65','Transformatör','Yağ toplama, duman tahliyesi ve söndürme detaylarını kontrol edin.',({min})=>min('wall','Bölme (dk)',120))
+ item('generator','66','Jeneratör','Egzoz, havalandırma, yakıt deposu ve güvenli kablo güzergâhını inceleyin.',({min})=>min('wall','Bölme (dk)',120))
+ chapter=5
+ item('wire','67–69','Elektrik iç tesisatı','Kablo şaftları, kesiciler, topraklama ve geçişlerde yangın durdurucu uygulamayı belgeleyin.')
+ item('light','70–72','Acil aydınlatma','Besleme kesintisini, kapsamı, homojenliği ve kaçış merkez hattındaki en düşük değerleri kontrol edin.',({num,min})=>{
+  const n=num('people','Kullanıcı yükü',true)
+  min('duration','Süre (dk)',n>200?120:60);min('lux','Başlangıç (lx)',1);min('end','Süre sonu (lx)',.5)
+ })
+ item('sign','73','Yönlendirme işaretleri','Birden çok çıkışta yerleşim, görünürlük, renk ve süreyi karşılaştırın.',({choice,num,range,min,max})=>{
+  const t=choice('type','Aydınlatma',{inside:'İçten',outside:'Dıştan'}),h=num('h','İşaret yüksekliği (cm)')
+  range(h,'İşaret (cm)',15);min('pos','Yerden yükseklik (cm)',200,240)
+  if(t)max('dist','Görüş mesafesi (m)',h*(t==='inside'?2:1))
+  min('duration','Süre (dk)',num('people','Kullanıcı yükü',true)>200?120:60)
+ })
+ item('detect','74–75 · Ek-7','Otomatik algılama','Karma kullanımda her bölümü tarayın ve belirleyici satırı belgeleyin. Ek dipnotlarını ve tesisat kapsamını ayrıca kontrol edin.',({choice,num,height,line,flag})=>{
+  const t=choice('type','Belirleyici kullanım',choices67),h=height(),a=num('area','Toplam kapalı alan (m²)')
+  if(!t)return
+  const [,limit,area]=detect67[t]
+  line('Yapı yüksekliği > '+limit+' m'+(isFinite(area)?' veya alan > '+area+' m²':''))
+  if(h>limit||a>area){
+   if(['shop','plant'].includes(t)&&choice('exception','Ek-7 düşük risk dipnotu belgeli mi?')==='yes')flag('basis','Kullanım ve malzemeler dipnotla örtüşüyor mu?')
+   else flag('installed','Otomatik algılama sağlandı mı?')
+  }
+  else if(h>0&&a>0)line('Bu satırda eşik aşılmadı.')
+ },true)
+ item('button','75','Yangın ihbar butonları','Kat, yükseklik ve kullanım koşullarına göre zorunluluğu ve görünürlüğü doğrulayın.',({min,max,choice,num,height,building,flag})=>{
+  height();building()
+  const kind=choice('home','Konut mu?'),levels=num('levels','Kat sayısı',true)
+  const need=high||kind==='no'&&(levels>4||levels>=2&&num('area','En büyük kat (m²)')>400)
+  if(need)flag('installed','Zorunlu ihbar butonları yerleştirildi mi?')
+  else if(choice('used','Buton var mı?')==='no')return
+  max('travel','En uzak erişim (m)',60);min('low','En düşük kot (cm)',110,130);min('high','En yüksek kot (cm)',Math.max(110,gapNumber(record.button.low)),130)
+ },true)
+ item('alarm','76–80','Alarm ve izleme','Panel yerini, alarm iletimini, sulu ve gazlı sistemlerin arıza ve alarm çıkışlarını, duman kontrolünü senaryo matrisiyle sınayın.')
+ item('sound','81','Sesli ve ışıklı uyarı','Işıklı uyarı, anons ve kademeli tahliye senaryosunu ayrıca inceleyin.',({min,choice})=>{
+  min('delta','Ortam üstü ses farkı (dBA)',15);min('device','3 m’de cihaz (dBA)',75,120)
+  if(choice('bed','Uyuma veya banyo hacmi var mı?')==='yes')min('level','Hacimde en düşük seviye (dBA)',75)
+ })
+ item('control','82–84','Acil kontrol ve test','Asansör, kapı, fan, gaz kesme ve enerji senaryosunu, kablo dayanımını ve periyodik test kayıtlarını doğrulayın.')
+ chapter=6
+ item('smoke','85–88','Duman tahliyesi','Duman zonlarını, taze hava, kanal, damper, fan beslemesi ve özel hacimlerde bağımsız tahliyeyi mekanik projeden doğrulayın.')
+ item('pressure','89','Basınçlandırma','Merdiven ve acil durum asansörünü ayrı inceleyin. Kapı kuvveti, akış hızı ve fan kapasitesini hesap raporuyla kontrol edin.',({choice,height,num,count,flag,min})=>{
+  const t=choice('type','Kullanım',{home:'Konut',other:'Diğer'}),b=count('base','Hizmet verilen bodrum katı'),lift=choice('lift','Acil durum asansörü var mı?')
+  const must=t==='home'?height()>51.5:t==='other'&&num('shaft','Merdiven kovası (m)')>30.5
+  if(must||b>4||lift==='yes'){
+   flag('yes','Gereken yuvalar basınçlandırılıyor mu?');min('closed','Kapalı kapıda fark (Pa)',50);min('open','Açık kapıda fark (Pa)',15)
+  }
+ })
+ chapter=7
+ item('water','90–94 · Ek-8','Su, pompa ve dolaplar','A09 hacmi, debi ve basıncı hidrolik hesapla karşılaştırın. Yedek pompa, sabit boru, vana, dolap aralığı ve hortum erişimini doğrulayın.')
+ item('hydrant','95','Hidrant','Yerleşim alanı ve dış hidrant zorunluluğunu, ring beslemesini ve itfaiye erişimini inceleyin.',({choice,min,max})=>{
+  const t=choice('risk','Risk',{very:'Çok riskli',high:'Riskli',mid:'Orta',low:'Az'})
+  min('flow','Debi (l/dk)',1900);min('pressure','Çıkış basıncı (kPa)',700)
+  if(t)max('distance','Hidrant aralığı (m)',{very:50,high:100,mid:125,low:150}[t])
+ })
+ item('spray','96','Yağmurlama zorunluluğu','Birlikte bulunan tüm kullanımları işaretleyin. Korunan hacimleri ve suyla söndürülemeyen alanları tesisat projesinden teyit edin.',({choice,height,num,count,sprinkler,line,wait})=>{
+  const t=choice('type','Yapı',{home:'Yalnız konut',other:'Konut dışı veya karma'}),h=height(),reasons=[]
+  if(t&&h>(t==='home'?51.5:30.5))reasons.push('yükseklik')
+  const area=gapNumber(c.t.garage),cars=gapNumber(c.t.cars)
+  if(area>600)reasons.push('otopark')
+  if(!(area>=0))wait('A09 kapalı otopark alanını girin.')
+  if(!Number.isSafeInteger(cars)||cars<0)wait('A09 asansörle alınan araç sayısını girin.')
+  else if(cars>10)reasons.push('araç asansörü')
+  if(choice('sleep','Yatılan tesis var mı?')==='yes'){
+   if(h>21.5)reasons.push('yatılan tesis yüksekliği')
+   if(choice('multi','Birden çok katlı mı?')==='yes'){
+    const rooms=count('rooms','Oda'),beds=count('beds','Yatak')
+    if(rooms>100||beds>200)reasons.push('oda veya yatak')
+   }
+  }
+  if(num('shop','Katlı mağaza, AVM, ticaret veya eğlence alanı (m²)',false,true)>2000)reasons.push('ticaret veya eğlence')
+  if(num('fuel','Kolay alevlenici ve parlayıcı madde üretimi veya depolaması (m²)',false,true)>1000)reasons.push('tehlikeli madde')
+  if(reasons.length){line('Zorunluluk · '+reasons.join(', '));sprinkler()}
+  else line('Girilen değerlerde zorunluluk eşiği saptanmadı.')
+ },true)
+ item('inlet','97','İtfaiye su verme bağlantısı','Sulu sistemlerde bağlantı, çekvalf, boşaltma ve erişimi doğrulayın.',({num,min,max,flag,height,building})=>{
+  height();building()
+  const area=num('area','Oturma alanı (m²)'),width=num('width','Cephe genişliği (m)')
+  if(high||area>1000||width>75){min('diameter','Çap (mm)',100);flag('storz','2 × 65 mm Storz bağlantısı var mı?');max('reach','Araç erişim uzaklığı (m)',18)}
+ })
+ item('special','98','Özel söndürme','Köpük, gaz veya toz seçimini, tahliye gecikmesini, sesli ve ışıklı uyarıyı ve standart belgelerini inceleyin.')
+ }
+ if(old){
+  chapter=4
+  item('oldPlant','53–66','Mevcut özel hacimler','Kazan, gaz, yakıt, mutfak, baca, sığınak, otopark, çatı, asansör ve enerji hacimlerinin m. 138–145 ve 160 ile uygulanabilirliğini belgeleyin.')
+  chapter=5
+  item('oldCable','67–84','Mevcut elektrik sistemi','Geçişler, acil aydınlatma, yönlendirme, algılama ve alarm belgelerini m. 161–162 ile karşılaştırın.')
+  chapter=6
+  item('oldSmoke','85–89','Mevcut duman kontrolü','Duman tahliye zonlarını, fan ve kanal kapasitelerini m. 163 ile birlikte inceleyin.')
+  chapter=7
+  item('oldWater','90–98 · Ek-8','Mevcut sulu ve özel sistemler','m. 164–166 ile uygulanacak hükümleri belirleyin. Pompa, depo, sabit boru, dolap ve hidrolik hesabı belgeleyin.')
+ }
+ item('portable','99–100','Söndürme cihazları ve bakım','Yangın sınıfı, cihaz tipi, konum, periyodik kontrol ve bakım kayıtlarını doğrulayın.',({choice,num,count,max,range,flag})=>{
+  const t=choice('risk','Tehlike',{low:'Düşük',other:'Orta veya yüksek'}),a=num('area','Yapı inşaat alanı (m²)')
+  if(t)range(count('units','6 kg veya eşdeğer cihaz'),'Cihaz adedi',Math.ceil(a/(t==='low'?500:250)))
+  max('walk','Ulaşma uzaklığı (m)',25)
+  if(choice('garage','Otopark, depo, tesisat dairesi veya benzeri var mı?')==='yes')flag('cart','İlave tekerlekli cihaz var mı?')
+ })
+ chapter=8
+ item('hazard','101–103','Tehlike envanteri','Malzeme güvenlik formlarını, sınıfı, miktarı, depolama hacimlerini ve ilgili özel düzenlemeleri karşılaştırın.')
+ item('explosive','104–105','Patlayıcılar ve gazlar','Ruhsatı, ayrım mesafelerini, havalandırmayı ve patlayıcı ortam ekipman sınıfını yetkili uzmanla belgeleyin.')
+ item('lpg','106 · Ek-9','LPG tüp deposu','Depo türüne göre güvenlik mesafelerini, havalandırma ve hasar önlemlerini belgeleyin.',({num,min,flag,choice})=>{
+  if(choice('indoor','Tüpler binada mı depolanıyor?')==='yes'){
+   flag('building','Müstakil, tek katlı ve hafif çatılı mı?')
+   min('wall','Döşeme, tavan ve duvar (dk)',120);min('door','Depo kapısı (dk)',90)
+   min('opening','Dış duvar veya çatıda hafif kaplı boşluk (m²)',num('volume','Depo hacmi (m³)')/15)
+  }
+ })
+ item('bulk','107 · Ek-10','Dökme LPG','Tank kapasitesine ve yerleşimine göre emniyet mesafelerini, dolum noktasını ve çevre korumasını paftada gösterin.')
+ item('retail','108','LPG perakende satışı','Özel depo belgelerini, yer seçimini, diğer hacimlerden ayrımı ve havalandırmayı inceleyin.',({num,range,min,choice,flag})=>{
+  const extra=choice('extra','Bayinin özel deposu var mı?')
+  if(extra)range(num('kg','Toplam LPG (kg)'),'LPG (kg)',0,extra==='yes'?1250:500)
+  min('wall','Bina dayanımı (dk)',120)
+  flag('gas','Kapalı yerde ticari propan tüpü bulunmuyor mu?')
+ })
+ item('tube','109','LPG tüpü kullanımı','Cihaz bağlantısı, tüpün dik yerleşimi, güvenli konum ve havalandırmayı kontrol edin.',({choice,count,range,max,flag})=>{
+  if(choice('home','Konut mu?')==='yes')range(count('units','Evde tüp adedi'),'Tüp',0,2)
+  if(choice('hose','Hortum var mı?')==='yes'){max('length','Hortum (cm)',150);flag('safe','Eksiz ve kelepçeli mi?')}
+ })
+ item('gas','110–112','Gaz ikmali ve doğal gaz','İkmal istasyonu, kaçak algılama, gaz kesme, havalandırma ve doğal gaz projesini teyit edin.')
+ item('liquid','113–115 · Ek-11','Yanıcı ve parlayıcı sıvılar','Parlama noktası, sınıf, izin, bildirim, kap türü ve azami depolama miktarını belgeleyin.')
+ item('tank','116–120 · Ek-12','Depolar ve tanklar','Tehlike bölgesi, bina içi ve açıkta depolama, havuzlama ve tankların güvenlik mesafelerini tabloyla karşılaştırın.')
+ item('station','121–123 · Ek-13','Akaryakıt istasyonu','Dispenser, dolum ağzı ve tank mesafelerini, söndürme kapasitesini ve istisna kapsamını doğrulayın.')
+ chapter=9
+ item('staff','124–128','Sorumlular ve ekipler','Görev yazıları, vardiyalar ve ekiplerin çalışma düzenini doğrulayın.',({choice,height,num,count,range})=>{
+  const t=choice('type','Kapsam',{home:'Konut',other:'Konut dışı',site:'Site'})
+  if(t&&(t==='home'?height()>30.5:num('people','Kişi',true)>(t==='site'?200:50))){
+   for(const [k,label,n] of [['fire','Söndürme',3],['rescue','Kurtarma',3],['protect','Koruma',2],['aid','İlk yardım',2]])range(count(k,label+' (kişi)'),label,n)
+  }
+ })
+ item('training','129–132','Eğitim ve denetim','Eğitim planı, özel eğitim, denetim raporu ve işbirliği protokolünü kontrol edin.',({count,range})=>range(count('drill','Yıllık söndürme ve tahliye tatbikatı'),'Tatbikat',1))
+ item('admin','133–137','Ödenek ve iç düzenleme','Kamu veya özel sektör ödeneğini, iç düzenlemeyi, tahliye krokilerini, görevli listelerini ve güncelleme sorumlusunu kaydedin.')
+ if(old){
+  chapter=10
+  item('oldBasis','138–140','Mevcut yapı kapsamı','İlk ruhsatı, önceki yönetmeliğe uygunluğu, kullanım değişikliğini ve m. 138/1 istisnalarını teyit edin. m. 139 gereği diğer kısımlara tabi yapıyı bu profilde sonuçlandırmayın.',({flag})=>flag('scope','Onuncu Kısım için dayanak doğrulandı mı?'),true)
+  item('oldExtra','141–145','İlave tedbirler ve taşıyıcılar','Ek çıkış, tüm binaya hizmet eden sistemler, yetkili idare görüşü ve taşıyıcı dayanımını belgeleyin.',null,true)
+  item('oldPath','146–147 · Ek-5/A · Ek-14','Mevcut kaçış uzaklığı','Her sınıfı ayrı ölçün. Sınırı en çok zorlayan güzergâhı girin. Yük, kapasite ve m. 146 istisnalarını ayrıca doğrulayın.',({choice,system,num,range,flag})=>{
+   const t=choice('type','Kullanım',Object.fromEntries(Object.keys(oldLimits67).map(k=>[k,routeTable64[k][0]]))),way=choice('way','Kaçış',{one:'Tek yön',two:'İki yön'})
+   if(t&&way&&system()!==null){
+    let limit=oldLimits67[t][Number(spray)+(way==='two'?2:0)]
+    if(['plant','store'].includes(t)&&choice('extra','Endüstri veya depo için dipnot artışı uygulanıyor mu?')==='yes'){
+     flag('valid','Otopark dışı tesis veya depoda kolay alevlenici ve yoğun duman çıkarıcı malzeme bulunmadığı belgelendi mi?')
+     limit*=2
+    }
+    range(num('length','Ölçülen yol (m)'),'Ölçülen yol (m)',0,limit)
+   }
+  },true)
+  item('oldStair','148–152','Mevcut çıkış ve merdiven','A10 kat kartından genişlik, hol, acil çıkış, alternatif yuvalar, sahanlık ve basamak ölçülerini teyit edin.',null,true)
+  item('oldOuter','153','Mevcut dış merdiven','Dayanım ve taşıma kapasitesini inceleyin.',({choice,building,range,flag})=>{
+   const t=choice('home','Konut mu?')
+   if(t)range(building(),'Bina yüksekliği (m)',0,t==='yes'?51.5:30.5)
+   flag('gap','Yandan 1,80 m içinde korunumsuz boşluk yok veya koruma m. 153/2’ye uygun mu?')
+  })
+  item('oldSpiral','154','Mevcut dairesel merdiven','Yataklı sağlık, huzurevi, anaokulu, ilköğretim ve bir katta 50 kişiyi aşan eğlence yerlerinde izin verilmez.',({choice,num,range,min,max,flag})=>{
+   const n=num('people','En yüklü kat (kişi)',true)
+   range(n,'Kat yükü',1,100);min('width','Genişlik (cm)',n>60?80:70)
+   const t=choice('home','Konut mu?')
+   if(t)max('height','Merdiven yüksekliği (m)',t==='yes'?51.5:30.5)
+   min('tread','Kovadan 50 cm’de basış (cm)',25);max('rise','Rıht (mm)',175)
+   flag('valid','Yanmaz ve yasaklı kullanımlar dışında mı?')
+  })
+  item('oldDoor','155–159','Havalandırma, bodrum ve kapılar','Mevcut bina kartında bodrum, kapı, konut ve diğer kullanım koşullarını, havalandırma ve bağımsız kaçışı karşılaştırın.')
+  item('oldAlarm','160–162 · Ek-7','Mevcut asansör ve uyarı','Asansör, kablo ve m. 75 uyarı koşullarını denetleyin. Algılama için m. 161/2’deki kullanım listesini ve Ek-7 satırını belgeleyin.')
+  item('oldPress','163','Mevcut basınçlandırma','Kova yüksekliği ve hizmet verilen bodrum katlarını kontrol edin.',({count,num,flag,min})=>{
+   const b=count('base','Bodrum sayısı'),h=num('shaft','Kova (m)')
+   if(b>4||h>51.5){flag('press','Basınçlandırma var mı?');min('closed','Kapalı (Pa)',50);min('open','Açık (Pa)',15)}
+  })
+  item('oldHose','164','Mevcut sabit boru ve dolap','Yüksek bina ölçülerini A06 ve A09’dan alın. İtfaiye su alma ağzını ayrıca doğrulayın.',({height,building,choice,num,flag,wait})=>{
+   height();building()
+   const a=num('area','m. 164/2 kapsamındaki kullanım alanı (m²)',false,true),p=num('power','Kazan kapasitesi (kW)',false,true)
+   if(!(gapNumber(c.t.garage)>=0))wait('A09 kapalı otopark alanını girin.')
+   if(high||a>2000||gapNumber(c.t.garage)>1000||p>500)flag('hose','Yangın dolabı var mı?')
+  })
+  item('oldSpray','165','Mevcut yağmurlama','Karma kullanımda her bölümü değerlendirin. m. 96’nın saklı hükümlerini ayrıca kontrol edin.',({height,building,choice,num,count,sprinkler,wait})=>{
+   const t=choice('type','Kullanım',{home:'Konut',office:'Büro',other:'Diğer'}),a=gapNumber(c.t.garage)
+   if(!(a>=0))wait('A09 kapalı otopark alanını girin.')
+   const cars=gapNumber(c.t.cars)
+   if(!Number.isSafeInteger(cars)||cars<0)wait('A09 asansörle alınan araç sayısını girin.')
+   const beds=count('beds','İkiden fazla katlı otel, pansiyon veya misafirhane yatakları')
+   const shop=num('shop','Çok katlı mağaza, alışveriş, eğlence veya toplantı alanı (m²)',false,true)
+   const base=num('base','Çok katlı kolay alevlenici madde deposu bodrum (m²)',false,true),other=num('other','Depo diğer katlar (m²)',false,true)
+   if(t==='office'&&height()>51.5||t==='other'&&building()>30.5||a>1000||cars>10||beds>200||shop>3000||base>2000||other>4000)sprinkler()
+  },true)
+  item('oldInlet','166','Mevcut itfaiye bağlantısı','Konut ve büro dışındaki yüksek binalar ile dolap zorunlu ve kat alanı 2.000 m² üstü binalarda m. 97’yi kontrol edin.')
+  item('oldRisk','167','Mevcut tehlikeli madde','Özel mevzuat, Sekizinci Kısım, mevcut istasyon istisnası ve ruhsat belgelerini karşılaştırın.')
+  chapter=11
+  item('heritage','167/A · 167/B · 167/C','Tescilli tarihi yapı','Tescil kaydı, koruma kurulu ve itfaiye görüşleri, tahliye ve tesisat projeleri, fiziksel müdahale kısıtı ve özel istisnaları belgeleyin.',({flag})=>{
+   flag('protect','Koruma ilkeleri ve proje görüşleri teyitli mi?');flag('exit','m. 167/C özel hükümleri ve kalan mevcut yapı şartları incelendi mi?')
+  })
+ }
+ chapter=12
+ item('final','168–171','Yürürlük ve sorumluluk','Uygulanacak metni, aykırılık işlemlerini, yürürlükten kaldırılan hükümleri ve ruhsat tarihindeki geçerliliği yetkili idareyle teyit edin.',null,true)
+ item('transition','Geçici 1 · Geçici 2','Geçiş hükümleri','Ruhsat ve tesis tarihine göre geçiş süreleri ve özel yükümlülükler için dayanak ve sonuç kaydedin.')
+ if(old)item('priorForest','138 · Geçici 3','Mevcut yapıda orman tedbirleri','m. 138/5 için parsel içi tedbirleri, idarenin mesafe kararını ve 31.12.2023 tarihine göre denetim ile varsa yapım süresi belgesini inceleyin.')
+ if(old)item('deadline','Geçici 4','Mevcut bina malzeme temini','Malzeme temini için süre gereken eksikliklerin 31.12.2025’e kadar giderildiğini ve idare denetimini belgeleyin. Süreyi yeni bir muafiyet olarak kullanmayın.')
+ return out
+}
+const state67={ok:'İncelendi',wait:'Bekliyor',bad:'İhlal',none:'Kapsam dışı'}
+const refs67=r=>r.ref.split(' · ').map(ref=>({id:'fire',ref}))
+const article67=r=>(r.ref.startsWith('Geçici')?'':'m. ')+r.ref
+const total67=rows=>['bad','wait','ok','none'].map(s=>[state67[s],rows.filter(r=>r.state===s).length]).filter(([,n])=>n).map(([s,n])=>n+' '+s.toLocaleLowerCase('tr')).join(' · ')
+function options67(opts,value){
+ return Object.entries(opts).map(([k,label])=>'<option value="'+esc(k)+'"'+(k===value?' selected':'')+'>'+esc(label)+'</option>').join('')
+}
+function panel67(c){
+ const mode=profile67(c),started=mode&&c.fire.audit67?.[mode],ready=mode&&c.linked
+ const label=mode==='old'?'Mevcut bina':'Yeni yapı'
+ return '<details class="box aCard" id="audit67"><summary>Yangın yönetmeliği · '+esc(c.id)+'<span id="count67">'+
+ (!ready?'Kapsam bekliyor':started?total67(rules67(c)):'İnceleme başlatılmadı')+'</span></summary>'+
+ (!ready?'<p>Önce yönetmeliği bağlayın ve aşağıdaki blok kapsamını belirleyin. Mevcut bina için m. 138–139 kararını girin. Diğer hükümler geçerliyse uygun yeni yapı kapsamına geçin.</p>':
+ '<p><b>'+label+' · Blok incelemesi</b> · Kat ve bina kontrollerini tamamlar. Ölçüleri en olumsuz durum için girin. Paftada tüm bölümleri doğrulayın. İnceleme sonucu resmî uygunluk belgesi değildir.</p>'+
+ (!started?'<button type="button" class="btn primary" id="start67">İncelemeyi başlat</button><p>Başlatınca bu blok için açık başlıklar A11 ve A12’ye eklenir.</p>':
+ '<div class="grid67"><label class="field">Kısım<select id="chapter67">'+options67({'':'Tüm kısımlar',...Object.fromEntries([...new Set(rules67(c).map(r=>r.chapter))].map(i=>[i,i+' · '+chapters67[i-1]]))},'1')+'</select></label>'+
+ '<label class="field">Madde veya konu<input type="search" id="search67" placeholder="Örn. 75, yangın dolabı"></label>'+
+ '<label class="field">Durum<select id="filter67">'+options67({'':'Tüm durumlar',open:'İhlal ve bekleyenler',...state67},'')+'</select></label></div>'+
+ '<div id="list67">'+rules67(c).filter(r=>r.chapter===1).map(card67).join('')+'</div>'))+'</details>'
+}
+function card67(r){
+ const field=({k,label,opts})=>{
+  const a=' data-field67="'+k+'"',v=String(r.v[k]??'')
+  return '<label class="field">'+esc(label)+(opts?'<select'+a+'>'+options67({'':'Seçin',...opts},v)+'</select>':
+   '<input'+a+' inputmode="decimal" maxlength="16" value="'+esc(v)+'">')+'</label>'
+ }
+ const verdict={use:r.calc?'Ölçü ve beyan gir':'İncelendi',bad:'İhlal bildir'}
+ if(!r.required)verdict.na='Kapsam dışı'
+ return '<details id="topic67-'+r.key+'" data-topic67="'+r.key+'"><summary><small>'+article67(r)+' · '+(r.calc?'Ölçü veya beyan':'Belge incelemesi')+'</small><br>'+r.title+
+ '<span data-result67="'+r.state+'">'+state67[r.state]+'</span></summary><p>'+r.guide+'</p><div class="grid67">'+
+ field({k:'state',label:'İnceleme kararı',opts:verdict})+r.fields.map(field).join('')+'</div>'+
+ (r.v.state?'<label class="field">'+(r.v.state==='na'?'Kapsam dışı gerekçesi':'Pafta, belge veya inceleme notu')+'<textarea rows="2" maxlength="600" data-field67="note">'+esc(r.v.note)+'</textarea></label>':'')+
+ '<div class="lines67">'+lines67(r)+'</div></details>'
+}
+const lines67=r=>r.lines.map(l=>'<div data-result67="'+l.state+'">'+({ok:'✓ ',bad:'İhlal · ',wait:'Bekliyor · '}[l.state])+esc(l.text)+'</div>').join('')
+function list67(key='',edit=null){
+ const c=fireContext(),rows=rules67(c),target=rows.find(r=>r.key===key)
+ const grid=$('list67'),term=$('search67'),chapter=$('chapter67'),filter=$('filter67')
+ if(!grid)return
+ $('count67').textContent=total67(rows)
+ for(const o of chapter.options){
+  const n=+o.value
+  if(n)o.textContent=n+' · '+chapters67[n-1]+' ('+rows.filter(r=>r.chapter===n&&['wait','bad'].includes(r.state)).length+' açık)'
+ }
+ if(edit&&target){
+  const card=$('topic67-'+key)
+  if(edit.tagName==='SELECT'||target.fields.map(f=>f.k).join()!==[...card.querySelectorAll('input,select')].slice(1).map(f=>f.dataset.field67).join()){
+   card.outerHTML=card67(target)
+   const next=$('topic67-'+key)
+   next.open=true
+   next.querySelector('[data-field67="'+edit.dataset.field67+'"]')?.focus({preventScroll:true})
+  }else{
+   const status=card.querySelector('summary span')
+   status.textContent=state67[target.state];status.dataset.result67=target.state
+   card.querySelector('.lines67').innerHTML=lines67(target)
+  }
+  return
+ }
+ if(target){chapter.value=String(target.chapter);term.value=filter.value=''}
+ const q=term.value.trim().toLocaleLowerCase('tr'),s=filter.value
+ const number=q.match(/^(?:(?:m\.|madde)\s*)?(\d+(?:\/[abc])?)$/)?.[1]
+ const visible=rows.filter(r=>{
+  if(chapter.value&&r.chapter!==+chapter.value)return false
+  if(s&&r.state!==s&&!(s==='open'&&['wait','bad'].includes(r.state)))return false
+  if(!q)return true
+  const refs=refs67(r).flatMap(scopeMatch)
+  if(number)return refs.includes(number.toUpperCase())
+  const text=[r.title,r.ref,r.guide,...refs.map(n=>annex67[n]||scopeHeadings.fire[+n-1])]
+  return text.join(' ').toLocaleLowerCase('tr').includes(q)
+ })
+ grid.innerHTML=visible.map(card67).join('')||'<p>Bu seçimde başlık bulunamadı.</p>'
+}
+function open67(key){
+ const panel=$('audit67')
+ if(!panel)return
+ panel.open=true
+ list67(key)
+ const card=$('topic67-'+key)
+ if(card)card.open=true
+ ;(card||panel).scrollIntoView({block:'start'})
+}
+document.addEventListener('click',e=>{
+ if(step!==12||e.target.id!=='start67')return
+ const c=fireContext(),mode=profile67(c)
+ if(!mode||!c.linked)return
+ ;(c.fire.audit67??={})[mode]??={}
+ $('audit67').outerHTML=panel67(c)
+ open67('basis');saveStatus()
+})
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(step!==12||!el.closest('#audit67'))return
+ const field=el.dataset.field67
+ if(!field){
+  if(el.id==='search67')$('chapter67').value=''
+  if(el.id==='chapter67')$('search67').value=''
+  list67();return
+ }
+ const c=fireContext(),record=c.fire.audit67?.[profile67(c)]
+ if(!record||!c.linked)return
+ const key=el.closest('[data-topic67]').dataset.topic67
+ const data=record[key]??={}
+ if(field==='state'&&data.state!==el.value&&(data.state==='na'||el.value==='na'))delete data.note
+ data[field]=el.value
+ list67(key,el);saveStatus()
+})
+function example67(){
+ example64(false,true)
+ const c=fireContext()
+ c.fire.audit67={new:{
+  boiler:{state:'use',area:'105',power:'320',wall:'120',door:'90',doors:'1',safe:'yes',note:'Örnek M-02 · Kazan dairesi, bodrum kat.'},
+  light:{state:'use',people:'201',duration:'90',lux:'1',end:'0,5',note:'Örnek E-04 · Acil aydınlatma hesabı.'},
+  chimney:{state:'na',note:'Örnek blokta soba ve soba bacası yok.'}
+ }}
+ drawLand()
+ requestAnimationFrame(()=>requestAnimationFrame(()=>open67('boiler')))
+}
+
 function firePage(){
  const ctx=edit66(fireContext())
  if(!ctx)return '<h1>Yangın Güvenliği</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
@@ -15854,7 +16432,7 @@ function firePage(){
    !(gapNumber(data[keys[0]])>=120&&gapNumber(data[keys[1]])>=90&&data[keys[2]]==='yes'))
  }
  return '<div class="cap">A10 · '+esc(d.title)+' / Alternatif '+'ABC'[m.i]+'</div>'+line('<h1>Yangın Güvenliği</h1>',tag('Mimari ön kontrol','amber'))+
- fireSource(ctx)+fireOverview()+buildingPanel(ctx)+
+ fireSource(ctx)+fireOverview()+buildingPanel(ctx)+panel67(ctx)+
  '<section class="box aCard fireSetup" id="floorFocus">'+
  '<div class="fireHead"><h2>'+esc(ctx.id)+' · '+fireFloorName(floor)+'</h2>'+act('scanBack','Tüm katlara dön ↑','link')+'</div>'+
  '<small>A06 · '+(n||'—')+' kat + '+(z??'—')+' bodrum · Bina yüksekliği '+zFmt(h)+(floor===null?'':' · A07 · '+units.filter(v=>+v.k===floor).length+' bölüm')+'</small>'+
@@ -16181,7 +16759,7 @@ document.addEventListener('input',ev=>{
  if(key==='floor'){fireEditor=null;store.floor=Number(ev.target.value)}
  else (['scope','adjust','adjusted','part10','plan66','divide66','protect66'].includes(key)?fire:['common66','width66','count66','share66'].includes(key)?root66||data:data)[key]=ev.target.value
  if(key==='doorScope'||key==='continues')exitRefresh(0)
- else if(['floor','source','adjust','scope','plan66'].includes(key))drawLand(false)
+ else if(['floor','source','adjust','scope','plan66','part10'].includes(key))drawLand(false)
  else auditFire()
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
 })
@@ -17592,6 +18170,18 @@ function collectReview(pairs,cross=crossMode,summary){
      law(needs,checks.shelter)
     }
     const ctx=fireContext(),keys=Object.keys(ctx.schedule).map(Number)
+    if(profile67(ctx)==='old'){
+     const water=items.findLast(r=>r.block===id&&r.stage===9&&r.title==='Yangın suyu')
+     if(water)water.refs67=['19','92','94','164','165','Ek-8'].map(ref=>({id:'fire',ref}))
+    }
+    if(ctx.fire.audit67?.[profile67(ctx)]){
+     for(const r of rules67(ctx)){
+      const state=!ctx.linked&&r.state!=='bad'?'wait':r.state
+      const detail=[article67(r),!ctx.linked?'Yönetmelik bağlanmalı.':'',state67[r.state],...r.lines.map(l=>l.text+(l.state==='bad'?' (ihlal)':'')),r.note||r.guide]
+      source(10,id)(state,r.title,esc(detail.filter(Boolean).join(' · ')))
+      Object.assign(items.at(-1),{auditKey67:r.key,refs67:refs67(r)})
+     }
+    }
     if(ctx.fire.buildingRules){
      for(const r of buildingAudit(ctx).rows){
       source(10,id)(r.state,r.title,r.title.startsWith('m. 24 · Ek-4')?'Ek-4 · '+r.message:'m. '+r.ref+' · '+r.message)
@@ -17679,6 +18269,7 @@ function openFinding(r){
   if(target.i>=0)view[target.page]=target.i
  }
  drawLand()
+ if(step===12&&focusRow.auditKey67)open67(focusRow.auditKey67)
  if(step===12&&focusRow.buildingGroup!=null&&$('building62')){
   $('building62').open=true
   const panel=$('part62'+focusRow.buildingGroup)
@@ -17706,6 +18297,7 @@ function reviewCatalog(){
  return catalog
 }
 function reviewReferences(r,catalog,rural){
+ if(r.refs67)return r.refs67
  const {stage:n,left:l,title:t,detail:v,article:a}=r
  const refs=[]
  const cite=(id,value)=>{
@@ -18828,7 +19420,127 @@ const scopeHeadings={
   "Konutlar",
   "Sağlık yapıları",
   "Oteller, moteller ve yatakhaneler",
-  "Toplanma amaçlı binalar"
+  "Toplanma amaçlı binalar",
+  "Fabrika, imalathane, mağaza, dükkân, depo, büro ve ayakta tedavi",
+  "Özel bina bölümleri ve tesisler",
+  "Kazan daireleri",
+  "Gaz tesisatlı kazan daireleri",
+  "Yakıt depoları",
+  "Mutfaklar ve çay ocakları",
+  "Soba ve bacalar",
+  "Sığınaklar",
+  "Otoparklar",
+  "Çatı arası kullanımı",
+  "Asansörler",
+  "Acil durum asansörü",
+  "Yıldırımdan korunma",
+  "Transformatör",
+  "Jeneratör",
+  "Elektrik tesisatı ve sistemler",
+  "İç tesisat",
+  "Yangın bölmelerinden geçişler",
+  "Acil durum aydınlatması ve yönlendirmesi",
+  "Kaçış yollarının aydınlatılması",
+  "Acil durum aydınlatma sistemi",
+  "Acil durum yönlendirmesi",
+  "Algılama ve uyarı tasarımı",
+  "Algılama ve uyarı sistemi",
+  "Alarm verme",
+  "Yangın kontrol panelleri",
+  "Sulu söndürme alarm istasyonları",
+  "Gazlı söndürme alarm ve arıza çıkışları",
+  "Duman kontrol ve izleme",
+  "Sesli ve ışıklı uyarı cihazları",
+  "Acil durum kontrol sistemleri",
+  "Kablolar",
+  "Periyodik testler, bakım ve denetim",
+  "Duman kontrolü tasarımı",
+  "Duman kontrolünün esasları",
+  "Havalandırma ve iklimlendirme",
+  "Özel hacimlerde duman kontrolü",
+  "Basınçlandırma sistemi",
+  "Söndürme sistemleri tasarımı",
+  "Su basıncı ve debi",
+  "Su depoları ve kaynaklar",
+  "Yangın pompaları",
+  "Sabit boru tesisatı ve yangın dolapları",
+  "Hidrant sistemi",
+  "Yağmurlama sistemi",
+  "İtfaiye su verme bağlantısı",
+  "Köpüklü, gazlı ve kuru tozlu sabit söndürme",
+  "Taşınabilir söndürme cihazları",
+  "Periyodik testler ve bakım",
+  "Tehlikeli maddelere uygulanacak hükümler",
+  "Tehlikeli maddelerin sınıflandırılması",
+  "Depolama hacimleri",
+  "Patlayıcı maddeler",
+  "Parlayıcı ve patlayıcı gazlar",
+  "LPG tüplerinin depolanması",
+  "Dökme LPG depolama",
+  "LPG perakende satışı",
+  "LPG tüplerinin kullanılması",
+  "LPG ikmal istasyonları",
+  "LPG güvenlik tedbirleri",
+  "Doğal gaz kullanım esasları",
+  "Yanıcı ve parlayıcı sıvılar",
+  "Bildirim ve izin",
+  "Azami depolama miktarları ve şekilleri",
+  "Tehlike bölgelerinin tanımları",
+  "Tehlike bölgelerindeki sınırlamalar",
+  "Depo binası içinde depolama",
+  "Açıkta yerüstü depolama",
+  "Depolama tankları",
+  "Akaryakıt servis istasyonları",
+  "Yangından korunma işlemleri",
+  "Uygulama dışı alanlar",
+  "Yangın güvenliği sorumluluğu",
+  "Yangın güvenliği sorumlusunun belirlenmesi",
+  "Ekiplerin kuruluşu",
+  "Ekiplerin görevleri",
+  "Ekiplerin çalışma esasları",
+  "Genel eğitim",
+  "Özel eğitim",
+  "Denetim",
+  "İşbirliği protokolü",
+  "Ödenek",
+  "Kamu ödeneği",
+  "Özel sektör ödeneği",
+  "İç düzenlemelerin hazırlanması",
+  "İç düzenlemelerin kapsamı ve yürütülmesi",
+  "Mevcut yapılarda uygulama",
+  "Kullanım amacı değişikliği",
+  "Mevcut yapılarda uygulanmayacak hükümler",
+  "İlave çıkış ve kaçış merdiveni",
+  "Yağmurlama, yangın dolabı ve itfaiye su alma ağzı",
+  "Algılama veya uyarı sistemi",
+  "Yetkili idare görüşü",
+  "Mevcut taşıyıcı sistem",
+  "Mevcut kaçış yolları",
+  "Çıkış kapasitesi ve kaçış uzaklığı",
+  "Kaçış yolu sayısı ve genişliği",
+  "Yangın güvenlik holü",
+  "Acil çıkış zorunluluğu",
+  "Merdiven yuvası yerleşimi",
+  "Kaçış merdiveni özellikleri",
+  "Dış kaçış merdivenleri",
+  "Dairesel merdiven",
+  "Kaçış merdiveni havalandırması",
+  "Bodrum kaçış merdivenleri",
+  "Kaçış yolu kapıları",
+  "Konutlar",
+  "Kullanıma göre merdivenler ve çıkışlar",
+  "Asansörler",
+  "Algılama ve uyarı",
+  "Kablolar",
+  "Basınçlandırma",
+  "Sabit boru ve yangın dolapları",
+  "Yağmurlama",
+  "İtfaiye su verme bağlantısı",
+  "Tehlikeli maddelerin depolanması ve kullanılması",
+  "Yönetmeliğe aykırılık",
+  "Yürürlükten kaldırılan ve uygulanmayacak hükümler",
+  "Yürürlük",
+  "Yürütme"
  ],
  "rural": [
   "Amaç",
@@ -18918,7 +19630,7 @@ function scopeCatalog(){
    39:'A10 konutlarda gerekli çıkış sayısının ön kontrolü.',
    40:'A10 kaçış merdiveninin yerleşimine ilişkin kontroller. Konumu paftadan doğrulayın.',
    41:'A10 kaçış merdiveni ölçüleri ve A08 ile genişlik karşılaştırması.',
-   46:'A10 m. 46/2 kapsamında zeminde yönlendirme veya engel ve hol ön kontrolü. Bodrumun diğer koşulları açık.',
+   46:'A10 m. 46/2 kapsamında zeminde yönlendirme veya engel ve hol ön kontrolü. Blok incelemesinde m. 46/1 beyanı ayrıca alınır.',
    47:'A08 ve A10 kapı eni, yüksekliği, eşik, açılma yönü ve donanım. Yeni konut kapsamı. Mekân yükünü ve kapı beyanlarını doğrulayın.',
    48:'A10 konut koşulları. Karma kullanım ve mevcut binalar ayrıca incelenir.'
   },
@@ -18926,10 +19638,25 @@ function scopeCatalog(){
   shelter:{7:'A09 yalnız konutta bağımsız bölüm sayısına göre ihtiyaç. Karma kullanımlar ayrıca incelenir.',8:'A09 kişi sayısı ve ayrılan net alan. Sığınağın net yüksekliği, havalandırması ve donanımı ayrıca incelenir.'},
   rural:{19:'A02 yerleşik alan oturum kontrolü. Parsel ve derinlik koşulları idareyle incelenir.',51:'Köy yerleşik alanında kullanım ve taban alanı ön kontrolü.'}
  }
+ const fireIndex=new Map()
+ for(const mode of ['new','old']){
+  for(const r of rules67({fire:{},t:{}},mode)){
+   for(const no of refs67(r).flatMap(scopeMatch)){
+    if(!fireIndex.has(no))fireIndex.set(no,[])
+    const hits=fireIndex.get(no)
+    if(!hits.some(x=>x.key===r.key))hits.push(r)
+   }
+  }
+ }
+ const fireEntry=(no,title,info)=>{
+  const hits=fireIndex.get(String(no))||[]
+  const text=hits.map(r=>r.title+' · '+r.guide).join(' ')
+  add('fire',no,title,info||hits.some(r=>r.calc)?'partial':'expert',[info,'A10 · '+text].filter(Boolean).join(' '))
+ }
  for(const [doc,topics] of Object.entries(scopeHeadings)){
   topics.forEach((title,i)=>{
    const n=i+1,info=checks[doc]?.[n]
-   if(doc==='fire'&&n===18)add(doc,n,title,'missing','A10 konut kontrolleri karma kullanımlı yapının tamamını değerlendirmez. Her kullanımın koşullarını ayrıca inceleyin.')
+   if(doc==='fire')fireEntry(n,title,n===18?'Karma kullanım için bölüm, kat ve bina düzeyinde ayrım ve kaçış ön kontrolü.':info)
    else if(doc==='plan'&&n===32)add(doc,n,title,'missing','Oda ile ışıklık bağlantısı, ortak ışıklık ölçüleri, doğrudan ışık ve hava alma koşullarını paftadan inceleyin.')
    else if(doc==='plan'&&[40,41,42].includes(n))add(doc,n,title,'expert','A08’deki Karaman yerel kontrolü bu ulusal maddenin bütün koşullarını kapsamaz.')
    else if(doc==='plan'&&n>=10&&n<=14)add(doc,n,title,'expert','A06 kot referansını gösterir. Yol, tabii zemin ve seçilen kotun paftayla uyumunu inceleyin.')
@@ -18941,19 +19668,13 @@ function scopeCatalog(){
   ['rural',52,'Köy yerleşik alanı','Kat ve yükseklik ön kontrolü.'],
   ['rural',63,'İskân dışı alan','Seçilen kullanım için alan ve kat sınırları.'],
   ['parking','Ek-1','Otopark miktarları','A09 konut birimlerinin brüt alanından araç ihtiyacı.'],
-  ['fire','Ek-5/A','Kullanıcı yükü','A10 kullanıcı yükü beyanını ve kullanım türünü doğrulayın.'],
-  ['fire','Ek-5/B','Kaçış uzaklığı','A10 kullanım ve yağmurlama durumuna göre mesafe karşılaştırması.'],
-  ['fire',92,'Yangın suyu','A09 yangın suyu ön hesabı. Tesisat projesi ayrıca incelenir.'],
-  ['fire',94,'Yangın dolapları','A09–A10 ortak sistem ön kontrolü. Tesisat projesi ayrıca incelenir.'],
-  ['fire',96,'Yağmurlama','A09 ve A10 sistem ve ihtiyaç karşılaştırması.'],
-  ['fire','Ek-8','Su ihtiyacı','A09 yangın suyu kapasitesi ön kontrolü.']
  ])add(doc,no,title,'partial',note)
+ for(const [no,title] of Object.entries({'167/A':'Tarihi yapı','167/B':'Koruma ilkeleri','167/C':'Tarihi yapılarda uygulama','Geçici 1':'Geçiş süresi','Geçici 2':'Geçiş hükümleri','Geçici 3':'Geçiş yükümlülükleri','Geçici 4':'Mevcut bina eksiklikleri',...annex67}))fireEntry(no,title)
  // Ayrı gösterilen alt koşullar ana başlığın sonucunu devralmaz.
  for(const [doc,no,title,note] of [
   ['shelter','8/a','Sığınağın net yüksekliği','A06 kat yüksekliği yerine sığınağın bitmiş net yüksekliğini ölçün.'],
   ['shelter','7/b–c','Konut dışı ve karma kullanım','Kullanım türüne göre zorunluluğu ayrıca inceleyin.'],
   ['parking','5/1-j','Elektrikli araç şarj yerleri','Ruhsat kapsamı, zorunlu yer sayısı ve donanımlı yerleri karşılaştırın.'],
-  ['fire','46/1','Bodrum katların kaçış koşulları','Bodrum kaçış düzenini ayrıca kontrol edin. Zemindeki yönlendirme kontrolü tek başına yeterli olmaz.']
  ])add(doc,no,title,'missing',note)
  add('access','TS 9111','Bina içinde erişilebilir güzergâh','expert','A08 rampa ölçülerinin yanında sahanlık, koruma ve kesintisiz erişimi paftadan doğrulayın.')
  add('access','TS 12576','Bina dışından girişe erişim','expert','A03 ve A09 park yeri, transfer alanı ve giriş bağlantısını inceleyin. Standartların tam metin taraması bekliyor.')
@@ -18977,6 +19698,7 @@ function scopeCatalog(){
 }
 // A11 temel sonuçları kaynaklaştırılır. A12 pafta ve çapraz satırları ikinci kez sayılmaz.
 function scopeMatch(ref){
+ if(ref.id==='fire'&&/^(167\/[ABC]|Geçici [1-4])$/.test(ref.ref))return [ref.ref]
  if(ref.id==='plan'&&ref.ref.startsWith('57/A'))return ['57/A']
  if(ref.id==='karaman'){
   const m=ref.ref.match(/^(Genel|Yapılaşma|Kentsel çalışma) ([\d., –]+)/)
@@ -20214,6 +20936,7 @@ function archTarget(r,p){
  return 'door'+i+'.'+(/yükseklik/.test(text)?'height':/Eşik/.test(text)?'sill':/Kapı varlığı/.test(text)?'present':/koridor/.test(text)?'corridor':/Kanat sayısı/.test(text)?'leaf':/kanat/.test(text)?'wide':'width')
 }
 function fireTarget(r){
+ if(r.auditKey67)return {selector:'#audit67'}
  if(r.buildingGroup!=null)return {selector:'#part62'+r.buildingGroup}
  const {fire,group}=findingFields.get(r)||{}
  const c=fireContext(),t=fire||r.title
@@ -21310,7 +22033,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21766,7 +22489,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -21785,7 +22508,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.66'
+const mimVersion='1.9.67'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
