@@ -2152,8 +2152,12 @@ main.land:has(.workBack){padding-bottom:90px}
 #refuge69 button{padding:9px 14px;min-height:40px;background:#e5f4f2;color:#006760;border-radius:9px;cursor:pointer}
 #refuge69 .bar69 button{margin-left:auto;background:#ffffff18;border:1px solid #ffffff66;color:white}
 #refuge69 .part69 button{color:#922c25;background:#ffebe6}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.69</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.69 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+#rural70{padding:16px;border:1px solid #aacfc9;border-radius:12px;background:#f3faf8;margin:16px 0;scroll-margin-top:90px}
+#rural70 .permitFields{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));margin:14px 0}
+#rural70 select,#rural70 input,#rural70 .field{min-width:0;width:100%;max-width:100%}
+#rural70 button{margin:10px 0;display:block}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.70</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.70 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -9225,7 +9229,7 @@ async function importRefs(file){
 }
 const sources=()=>[
  {title:national,area:'Türkiye · Planlı alan',version:'24.12.2026 · RG 33470',article:'Madde 23 · Bahçe mesafeleri',detail:'Ayrık nizamlı tek bloklarda genel çekme mesafeleri için ön öneri verir. Uygulama imar planındaki hükümleri ayrıca kontrol edin.',law:national},
- {title:lawFields[0][2][1],area:'Türkiye · Plansız alan',version:'17.10.2024 · Sürüm 8',article:'m. 2–5, 19, 46–47, 51–52 ve 63',detail:'Plansız alanlarda konum, kullanım, taban alanı ve yükseklik ön kontrolü. Üst ölçekli planı A02’de doğrulayın.',law:lawFields[0][2][1]},
+ {title:lawFields[0][2][1],area:'Türkiye · Plansız alan',version:'17.10.2024 · Sürüm 8',article:'m. 1–66, Geçici 1 ve Ek-1',detail:'Plansız alanlarda konum, kullanım, taban alanı ve yükseklik ön kontrolü. Üst ölçekli planı A02’de doğrulayın.',law:lawFields[0][2][1]},
  ...references]
 const technicalLaws=[
  {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 1–17 · Ek-1',detail:'Kullanım, kapasite, ölçüler, şarj, ruhsat, tahsis ve bedel ön kontrolleri.',slug:'otopark-yonetmeligi-7'},
@@ -9691,10 +9695,373 @@ const unplannedLaw='Plansız Alanlar İmar Yönetmeliği'
 const unplannedLink='<a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/plansiz-alanlar-tip-imar-yonetmeligi" target="_blank" rel="noopener">Plansız Alanlar İmar Yönetmeliği ↗</a>'
 const amendmentLink='<a href="https://www.lexpera.com.tr/resmi-gazete/metin/plansiz-alanlar-imar-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-31538/1" target="_blank" rel="noopener">11.07.2021 · RG 31538 ↗</a>'
 const upDistricts={village:'Köy, mezra veya kırsal yerleşik alan ve civarı',town:'Belediye veya mücavir alan içi yerleşik alan',outer:'İskân dışı alan'}
-const upTypes={house:'Konut',farm:'Tarım veya hayvancılık',country:'Tek ailelik bağ veya sayfiye evi',cafe:'Kır kahvesi veya lokanta',other:'Diğer veya karma kullanım'}
+const upTypes={glass:'Tarımsal sera',house:'Konut',farm:'Tarım veya hayvancılık',country:'Tek ailelik bağ veya sayfiye evi',cafe:'Kır kahvesi veya lokanta',other:'Diğer veya karma kullanım'}
 const upActive=()=>d.law===unplannedLaw&&d.scope==='Plansız alan'
 const upMismatch=()=>!upActive()&&(d.law===unplannedLaw||d.scope==='Plansız alan')
 const upNumber=v=>/^\d+(?:[.,]\d+)?$/.test(String(v??'').trim())?gapNumber(String(v)):NaN
+// Plansız Alanlar · Seçili alternatif ve parsel için ek inceleme.
+const ruralTabs=['Sınır ve parsel','Yaklaşma ve kot','Yapı ve müştemilat','Ruhsat ve istisnalar']
+const ruralKey=r=>JSON.stringify([d.il,d.ilce,d.mahalle,d.ada,d.parsel,d.use,r.zone,r.kind,d.upPlan])
+const ruralAnswers=r=>permitOwner().rural70?.key===ruralKey(r)?permitOwner().rural70:{}
+function transition70(r){
+ const a=ruralAnswers(r)
+ const previous=permitOwner().permit?.specialAnswers||{}
+ const boundary=previous.boundary||a.boundary
+ const inSettlement=r.zone==='town'?a.villageInside==='yes'&&boundary==='inside':
+  r.zone==='village'&&a.map==='core'&&(boundary==='outside'||boundary==='metro'&&(previous.council||a.metro)==='yes')
+ return inSettlement&&previous.location!=='near'&&r.kind==='house'&&a.quake==='yes'&&a.eligible==='yes'&&a.confirmed==='yes'&&
+  /^\d{4}-\d\d-\d\d$/.test(a.filed||'')&&a.filed>='2024-10-17'&&a.filed<='2026-12-31'&&Number.isFinite(Date.parse(a.filed))&&new Date(a.filed).toISOString().slice(0,10)===a.filed
+}
+function ruralAudit({c,model,blockInfo}){
+ const r=c.rural,p=ruralAnswers(r),owner=permitOwner(),permit=owner.permit||{},a=permit.work==='special'?permit.specialAnswers||{}:{}
+ const fields=[],rows=[],town=r.zone==='town',village=r.zone==='village',outer=r.zone==='outer',farm=r.kind==='farm',glass=r.kind==='glass',quake=transition70(r)
+ let page=0,ref=2
+ function add(state,label,message,kind=''){
+  const title='Plansız · '+(typeof ref==='number'?'m. ':'')+ref+' · '+(kind?kind+' · ':'')+label
+  rows.push({title,state,message,page,kind})
+ }
+ const city=t=>add('review','Belge ve karar',t,'İdare teyidi')
+ const expert=t=>add('review','Proje',t,'Uzman incelemesi')
+ function field(key,label,options){
+  fields.push({page,key,label,options})
+  return options&&options!=='date'?Object.hasOwn(options,p[key])?p[key]:'':p[key]||''
+ }
+ function ask(key,label,options=permitYes){
+  const val=field(key,label,options)
+  if(!val)add('wait',label,'Seçim gerekli.')
+  return val
+ }
+ function flag(k,l,expected='yes',manual=false,prior=''){
+  const v=prior||ask(k,l)
+  if(v)add(v===expected?'ok':manual?'review':'bad',l,(prior?'Aktarılan yanıt':'Beyan')+' · '+permitYes[v]+' · Aranan koşul · '+permitYes[expected])
+ }
+ function compare(label,x,min,max=Infinity,manual=false,int=false){
+  if(!Number.isFinite(x)||int&&(x<0||!Number.isInteger(x))){add('wait',label,'Geçerli '+(int?'tam sayı':'ölçü')+' gerekli.');return NaN}
+  if(!Number.isFinite(min)||Number.isNaN(max)){add('wait',label,'Dayanak ölçüsünü tamamlayın.');return NaN}
+  const ok=x+1e-8>=min&&x<=max+1e-8
+  add(ok?'ok':manual?'review':'bad',label,lawNumber(x)+' · '+(min===max?'Hedef '+lawNumber(min):[min?'En az '+lawNumber(min):'',Number.isFinite(max)?'En çok '+lawNumber(max):''].filter(Boolean).join(' · ')||'Beyan'))
+  return x
+ }
+ function num(k,l,min=0,max=Infinity,manual=false,int=false){
+  const value=upNumber(field(k,l))
+  if(value===0&&['land','requiredHeight','across','neighbour','panel','panelH','rise','homeGross','homeH'].includes(k)){
+   add('wait',l,'Sıfırdan büyük bir değer gerekli.');return NaN
+  }
+  return compare(l,value,min,max,manual,int)
+ }
+ const boundary=a.boundary||ask('boundary','İdari sınır',{inside:'Belediye / mücavir alan içi',outside:'Belediye / mücavir alan dışı',metro:'Büyükşehir · kırsal alan'})
+ if(boundary){
+  if(town&&boundary!=='inside'||village&&boundary==='inside')city('Yerleşim türü ve idari sınırı Ek-1 üzerinden uzlaştırın. Ölçüler koşullu karşılaştırmadır.')
+  else add('review','Kapsam',upDistricts[r.zone]+' · '+({inside:'Sınır içinde',outside:'Sınır dışında',metro:'Büyükşehir'})[boundary]+'. Ek-1 uygulama şemasını ve sınır kararını doğrulayın.')
+ }
+ if(town){
+  flag('council','Yerleşik alan sınırı belediye meclisince onaylı mı?','yes',true)
+  city('Belediye ve mücavir alan ayrımını, plansız yerleşim ve m.2/1 nüfus koşulunu onaylı sınır krokisiyle doğrulayın.')
+ }
+ if(village){
+  ref=43
+  if(boundary==='metro')flag('metro','Kırsal statü ve meclis kararı teyitli mi?','yes',true,a.council)
+  flag('safe','Afet ve jeoloji açısından sakıncalı alanlar dışarıda mı?','yes',true,a.siteSafe)
+  const mode=ask('map','Sınır tespiti',{core:'Yerleşik alan',near:'Civar',joint:'Birlikte tespit edilen mezra',scattered:'Dağınık yerleşim'})
+  if(mode&&mode!=='core')num('edge'+mode,mode==='near'?'Yerleşik sınırdan uzaklık (m)':mode==='joint'?'En dış binalar arası toplam (m)':'Ortak yapıya veya diğer binaya uzaklık (m)',0,mode==='scattered'?200:300,true)
+  city('1/1000 veya 1/5000 harita ya da kadastro paftası, harita mühendisi dahil en az üç teknik personel, 5403 izinleri ve meclis onayını doğrulayın. Dağınık tespitte ayrıca civar yoktur.')
+ }
+ ref=town?15:village?44:62
+ const op=ask('op','Parsel işlemi',{none:'Mevcut parsel',split:'İfraz',join:'Tevhit'})
+ if(op==='split'){
+  if(outer){
+   num('parcel','En küçük yeni parsel (m²)',5000)
+   flag('newTown','Yeni yerleşim oluşturuluyor mu?','no')
+  }
+  const exception=outer&&ask('resettle','Tarımsal iskân projesinde yapılaşmasız ifraz istisnası mı?')==='yes'
+  if(exception)city('Yola cephe istisnasını tarımsal iskân belgesi ve güncel yasal dayanakla doğrulatın.')
+  else{
+   flag('public','Her yeni parsel kayıtlı ve kamuya geçmiş yola cepheli mi?')
+   if(outer)num('face','En kısa kamu yolu cephesi (m)',25)
+  }
+  flag('create','Terk yoluyla yol oluşturuluyor mu?','no')
+  if(!outer){
+   flag('dead','Çıkmaza cephe veya yeni çıkmaz var mı?','no')
+   ref=town?13:45
+   num('width','En küçük yeni parsel genişliği (m)',town?20:15)
+   num('depth','En küçük yeni parsel derinliği (m)',town?30:20)
+   if(village){
+    num('lots','Yeni parsel sayısı',2,5,false,true)
+    flag('repeat','Önceki ifrazdan oluşan parsel tekrar bölünüyor mu?','no')
+   }else{
+    ref=16
+    num('share','Kamusal alan payı (%)',0,35,true)
+    city('m.16 oranı ile güncel Kanun ve parselasyon hükümlerini birlikte doğrulatın.')
+   }
+  }
+ }else if(op==='join'){
+  if(outer)add('skip','Tevhit','İfrazdaki 5.000 m² asgari büyüklük şartı tevhide uygulanmaz.')
+  else ref=town?18:49
+  city('Tevhit kararı, tapu sınırları, tarım ve yol bağlantısı koşullarını teyit edin.')
+ }
+ page=1
+ const heights=blockInfo.map(b=>b.height)
+ const h=heights.length&&heights.every(x=>x>0)?Math.max(...heights):NaN
+ if(town){
+  ref=13
+  const block=ask('block','Blok uygulaması mı?')
+  num('facade','Bina cephesi (m)',r.kind==='house'||r.kind==='cafe'?6:0,block==='yes'?40:Infinity)
+  ref=14
+  const special=ask('pattern','Ön bahçe teşekkülü',{usual:'Olağan',larger:'5 m’den büyük',zero:'Ön bahçesiz bitişik / blok'})
+  const min=special==='larger'?num('patternMin','Teşekkül mesafesi (m)',5):5
+  const front=num('front','Ön / yol kenarı bahçe (m)',min,Infinity,special==='zero')
+  if(special==='larger'&&min===5)city('Teşekkül mesafesinin 5 m üzerinde olduğunu doğrulayın.')
+  if(special==='zero')city('Ön bahçesiz uygulama belediye takdirindedir.')
+  const material=ask('material','Yapı türü',{solid:'Çelik, kâgir veya benzeri',clay:'Kerpiç',wood:'Ahşap',half:'Hımış veya yarım kâgir',other:'Diğer'})
+  if(ask('side','Bitişik olmayan yan cephe var mı?')==='yes'&&material)num('sideM','En dar yan bahçe (m)',material==='solid'?3:5)
+  const back=upNumber(field('back','Arka bahçe (m)'))
+  ref=19
+  const depth=num('land','İncelenen parsel derinliği (m)',0)
+  const raw=depth-front*h/2
+  const relax=raw<10&&back>=2
+  if(Number.isFinite(raw)&&depth>0){
+   num('buildingDepth','Bina derinliği (m)',0,relax?10:Math.min(40,raw))
+   add('review','Derinlik formülü','L − K × H / 2 = '+lawNumber(raw)+' m · A06 en yüksek bina '+lawNumber(h)+' m. Blok bazında doğrulayın.'+(relax?' 10 m seçeneği idare teyidine bağlı.':''))
+  }else add('wait','Derinlik formülü','A06 yüksekliğini, parsel derinliğini ve ön bahçeyi tamamlayın.')
+  ref=14
+  if(h>0)compare('Arka bahçe (m)',back,h,Infinity,relax)
+  ref=17
+  if(blockInfo.length>1){
+   flag('single','Binalar tek ruhsatta mı?')
+   if(ask('apart','Ayrı binalar var mı?')==='yes')num('between','Ayrı binalar arası en az (m)',6)
+  }
+  ref=20
+  const setting=ask('context','Komşu yapılaşması',{normal:'Mevcut komşular',low:'İki yanda daha alçak yapı',empty:'Uygulama görmemiş'})
+  const limit=setting==='low'?7.5:setting==='empty'?Math.min(9.5,num('across','Karşılıklı cephe arası (m)')/2):setting==='normal'?Math.min(9.5,num('neighbour','En yüksek komşu (m)')):NaN
+  if(Number.isFinite(limit))compare('A06 yükseklik (m)',h,0,limit,farm&&h<=2*limit)
+  for(const b of blockInfo)compare(b.id+' · Kat',b.n||NaN,1,setting==='low'?2:3,false,true)
+  if(farm)city('Teknik rapor, idare onayı ve il tarım uygun görüşü olmadan iki kata kadar yükseklik artışı uygulanmaz.')
+  flag('attic','Çekme kat, çatı katı veya çatıda bağımsız bölüm var mı?','no')
+  ref=22
+  if(['clay','wood','half'].includes(material)){
+   const clay=material==='clay'
+   compare('Yapı türüne göre yükseklik (m)',h,0,clay?3.5:6.5)
+   for(const b of blockInfo){
+    compare(b.id+' · Bodrum',b.z??NaN,0,1,false,true)
+    compare(b.id+' · Kat',b.n||NaN,1,clay?1:2,false,true)
+   }
+   if(d.order==='Bitişik'&&material==='wood')add('bad','Ahşap','Bitişik yapılamaz.')
+   if(d.order==='Bitişik'&&material==='half')num('wallRise','Yangın duvarının çatı üstü (m)',.5)
+  }
+ }else if(village){
+  ref=47
+  const required=num('required','İdarenin belirlediği komşu mesafesi (m)')
+  num('actual','Projede en dar komşu mesafesi (m)',required,Infinity,quake)
+  ref=49
+  flag('size','Parsel boyutları yeni veya ilave yapıya uygun mu?','yes',true)
+ }else{
+  ref=63
+  const greenhouse=glass?ask('simple','Sera yapım türü',{yes:'Basit örtü',no:'Beton temel ve çelik çatı',other:'Diğer'}):''
+  const simple=greenhouse==='yes'
+  if(simple)add('review','Basit sera','Beton temel ve çelik çatı bulunmadığını doğrulayın. m.63 özel çekme ve katsayı sınırları uygulanmadı.')
+  else if(glass&&greenhouse!=='no')city('Sera yapı türünü doğrulatın. Ölçü istisnası uygulanmadı.')
+  else{
+   num('road','Yola en yakın mesafe (m)',farm?10:5)
+   num('boundaryGap','Parsel sınırına en yakın mesafe (m)',farm?5:glass?2:3)
+  }
+  if(!glass){
+   num('rise',farm?'Yapı yüksekliği (m)':'Tabii zeminden saçak yüksekliği (m)',0,7.5,farm&&upNumber(p.rise)<=15)
+   if(farm){
+    if(ask('also','Birlikte konut yapılacak mı?')==='yes'&&r.net>0){
+     num('homeGross','Konut inşaat alanı (m²)',0,Math.min(r.net*.05,250))
+     num('homeH','Konut saçak yüksekliği (m)',0,7.5)
+    }
+    city('7,50 m üstü için teknik rapor, idare onayı ve tarım görüşü aranır. İki kat sınırı değişmez.')
+   }
+  }
+  city('İl tarım ve diğer kurum görüşlerini, kullanım amacı taahhüdünü ve yol bağlantısını doğrulatın.')
+ }
+ if(!outer){
+  ref=town?21:48
+  if(!blockInfo.length)add('wait','Kot karşılaştırması','Önce alternatif ve A06 kotlarını tamamlayın.')
+  const ground=town&&(p.context==='empty'||upNumber(p.front)>=10)
+  const method=ground?'Tabii zemin ortalaması':ask('datum','Ön cephe ortası kot kaynağı',{curb:'Bordür üstü',surface:'Bordür yok · kaplama üstü',line:'İkisi de yok · kırmızı hat'})
+  if(method)for(const [j,b] of blockInfo.entries()){
+   const e=model.blocks[j].elevation||{},x=gapNumber(field('origin'+j,b.id+' · '+(ground?method:'Yol referansı')+' (m)'))
+   const datum=gapNumber(e.datum)
+   if(Number.isFinite(x-datum))compare(b.id+' · A06 referans farkı (m)',Math.abs(x-datum),0,0,true)
+   else add('wait',b.id+' · Kot','A06 kotu ve onaylı referans gerekli.')
+   if(town)compare(b.id+' · A06 zemin farkı (m)',gapNumber(e.ground)-datum,0,1)
+  }
+  expert('Köşe, eğim ve kademe kararlarını vaziyet planı ve kesitle karşılaştırın.')
+  ref=town?20:52
+  num('gain','Meyilden kazanılan kat',0,1,false,true)
+  num('buried','İskân edilen hacmin tabii zemine gömülmesi (m)',0,.5)
+ }
+ page=2
+ if(village){
+  ref=50
+  if(quake)city('Geçici 1 kapsamındaki yapı adedi ve alan istisnasını doğrulatın. Diğer koşullar devam eder.')
+  if(blockInfo.length>1){
+   const shared=ask('shared','Hisseli parsel istisnası uygulanıyor mu?')
+   if(shared==='yes'){
+    add(r.net>1500?'ok':r.net>0?'bad':'wait','Hisseli parsel','Net alan 1.500 m²’den büyük olmalı.')
+    flag('owners','Malik muvafakati var mı?')
+    num('gap','Binalar arası en dar mesafe (m)',6,Infinity,quake)
+    if(!quake){
+     const owners=num('ownersN','Hissedar sayısı',1,Infinity,false,true)
+     if(owners>0)compare('Bina adedi',blockInfo.length,1,Math.min(3,owners))
+     const areas=blockInfo.map((b,i)=>num('gross'+i,b.id+' · İnşaat alanı (m²)',0,250))
+     compare('Toplam inşaat (m²)',areas.reduce((s,x)=>s+x,0),0,750)
+    }
+   }else if(shared)city('Konut, tarım, hayvancılık ve zorunlu müştemilat dışında yapı çokluğunu doğrulatın.')
+  }
+  ref=53
+  if(ask('roof','Çatı var mı?')==='yes'){
+   if(ask('tile','Kiremit kaplama mı?')==='yes')num('slope','Çatı eğimi (%)',33,33)
+   num('eave','Saçak (m)',0,1.2)
+  }
+  ref=54
+  if(ask('out','Çıkma var mı?')==='yes'){
+   flag('over','Parsel dışına taşıyor mu?','no')
+   if(['Bitişik','Blok'].includes(d.order))num('cant','Çıkma ile komşu sınırı (m)',2)
+  }
+ }
+ if(!outer){
+  ref=village?55:25
+  if(['country','house'].includes(r.kind)){
+   flag('rooms','Her konutta oturma, yatak, mutfak, banyo ve WC var mı?')
+   if(town)num('hall','Hol ve koridor eni (m)',1.1)
+  }
+  ref=village?56:26
+  const type=ask('room','İncelenen iç mekân',{normal:'Yaşama / çalışma',crowd:'Uzun süreli toplu kullanım',...(town?{service:'Servis / iskânsız kat'}:{})})
+  if(type)num('clear'+type,'Bitmiş iç yükseklik (m)',type==='crowd'?3.5:type==='service'?2.2:2.4)
+  if(town&&ask('doors','Kapı ölçüleri incelenecek mi?')==='yes'){
+   ref=28
+   num('doorH','Kapı yüksekliği (m)',2.1)
+   num('entrance','Bina ve yangın merdiveni giriş eni (m)',1.5)
+   if(ask('double','Çift kanat var mı?')==='yes')num('leaf','Tek kanat eni (m)',1)
+   if(r.kind==='house')num('unit','Daire girişi (m)',1)
+   num('roomDoor','Diğer mahallerin en dar kapısı (m)',.9)
+   flag('sill','Eşik var mı?','no')
+  }
+  expert('Her mahali ayrı inceleyin. Merdiven, açıklık, baca ve tesisat belgelerini doğrulayın.')
+ }else{
+  ref=63
+  flag('included','Tüm yapılar ve müştemilat beyana dahil mi?')
+  if(farm||glass)flag('commit','Kurum görüşleri ve noter taahhüdü tamam mı?','yes',true)
+ }
+ page=3
+ ref=37
+ if(ask('public37','Kamu yapısı istisnası isteniyor mu?')==='yes'){
+  ref=37
+  flag('responsible','İlgili kurumun yazılı sorumluluk beyanı var mı?','yes',true)
+  city('Kamu yapısı doğrudan muaf değildir. Gizlilik gerektiren sınırlı tesisler, proje tasdiki ve kurum yazısını inceleyin.')
+ }
+ ref=12
+ if(ask('renew','Önceki ruhsat süresi incelenecek mi?')==='yes'){
+  flag('started','İki yıl içinde başlandı mı?','yes',true)
+  if(ask('finished','Süresinde tamamlandı mı?')==='no')flag('fifth','Beşinci yıl içinde başvurulup yenilendi mi?','yes',true)
+  city('Süresinde yenileme ve yeniden ruhsatta uygulanacak mevzuat tarihini teyit edin.')
+ }
+ ref=10
+ const solar=ask('solar','Güneş sistemi',{no:'Yok',roof:'Çatı',farm:'Tarımsal sulama'})
+ if(solar==='roof')flag('solarRoof','Saçak içinde ve mimari görünüşe uygun mu?','yes',true)
+ if(solar==='farm'){
+  num('panel','Panel yüzeyi (m²)',0,125,true)
+  num('panelH','En yüksek nokta (cm)',0,150,true)
+  flag('solarFrame','Betonarme temelsiz metal konstrüksiyon ve kurum görüşü var mı?','yes',true)
+ }
+ if(solar&&solar!=='no')expert('Ruhsat istisnası proje incelemesi ve fenni sorumluluğu kaldırmaz.')
+ if(village){
+  ref=57
+  if(['house','farm','country'].includes(r.kind)){
+   flag('approval','Fen ve sağlık yönünden proje onayı alındı mı?','yes',true,a.governor)
+   flag('notice','Muhtarlığa bildirim yapıldı mı?','yes',true,a.notice)
+   city('3194 m.27 ile birlikte inceleyin. Büyükşehirde ilçe belediyesi onayı, tarımsal yapıda konum ve izin şartları ayrıca aranır.')
+  }else{ref=58;city('m.10, 37 ve 57 dışındaki yapılar için ruhsat ve iskân aranır. Kamu tesisinde komisyon yer seçimini doğrulatın.')}
+ }
+ if(r.kind==='house'&&!outer){
+   ref='Geçici 1'
+   if(ask('quake','6 Şubat depremi sonrası yerinde yeniden yapım mı?')==='yes'){
+    if(town)flag('villageInside','Belediye içinde plansız köy veya mezra yerleşik alanı mı?','yes',true)
+    const filed=field('filed','7452 Ek 1 başvuru tarihi','date')
+    flag('eligible','OHAL ili, yerleşik alan (civar hariç), orta ve üzeri hasarlı konut ve genel hükümlerin uygulanamaması doğrulandı mı?','yes',true)
+    flag('confirmed','7452 Ek 1 kapsamı ve geçiş kararı idarece doğrulandı mı?','yes',true)
+    if(village&&p.map!=='core'||a.location==='near')city('Civar alanı kapsam dışıdır. Yerleşik sınır kararını doğrulayın.')
+    if(quake){
+     num('qRoad','Yol cephesi (m)',1.5,Infinity,true)
+     num('qSide','Diğer cepheler (m)',1.5,Infinity,true)
+     if(blockInfo.length>1)num('qGap','Binalar arası (m)',3,Infinity,true)
+     city('31.12.2026 son tarihi ve %60 taban sınırını doğrulatın. Sağlanamayan mesafelerde afet öncesi kroki ve idare kararı, daha yüksek oran için çevre düzeni planı gerekir.')
+    }else add(filed?'review':'wait','Geçiş','17.10.2024–31.12.2026 aralığı ve tüm koşullar teyitsizse istisna otomatik uygulanmaz.')
+   }
+ }
+ if(outer){
+  ref=64
+  if(glass)flag('integration','Entegre tesis niteliğinde mi?','no',true,a.integrated)
+  if(glass||r.kind==='country'&&ask('vine','Yapı bağ evi mi?')==='yes'){
+   if(!glass){
+    compare('Bağ evi tabanı (m²)',model?.base,0,75,true)
+    compare('İnşaat toplamı (m²)',owner.upGross?upNumber(owner.upGross):NaN,0,150,true)
+    compare('Parselde yapı sayısı',blockInfo.length,1,1,true)
+    for(const b of blockInfo)compare(b.id+' · Bodrum dahil kat',b.n&&b.z!==null?b.n+b.z:NaN,1,2,true)
+   }else city('Entegre olmama ve gerekiyorsa süresiz geçiş hakkı ile tapu şerhini doğrulatın.')
+   flag('agri','İl tarım uygun görüşü ve idare izni var mı?','yes',true)
+   flag('studies','Etüt ve projeler idarece incelendi mi?','yes',true)
+  }
+  city('Genel ruhsat kuralı m.36. İstisna otomatik izin vermez. Adres, kadastro ve kullanım tespitini inceleyin.')
+ }else if(town){ref=36;city('Ruhsat ve iskân dosyasını, varsa kamu ve tadilat istisnalarını ilgili idareye doğrulatın.')}
+ return {rows,fields}
+}
+let ruralTab=0
+function ruralForm(basis){
+ const r=basis.c.rural
+ if(!r||r.note)return ''
+ const p=ruralAnswers(r),data=ruralAudit(basis)
+ const active=!!p.key
+ const menu=ruralTabs.map((t,i)=>'<option value="'+i+'"'+(i===ruralTab?' selected':'')+'>'+t+' · '+data.rows.filter(x=>x.page===i&&['wait','bad'].includes(x.state)).length+' açık</option>').join('')
+ const inputs=data.fields.filter(x=>x.page===ruralTab).map(({key,label,options})=>{
+  const v=p[key]||'',attr=' data-r70="'+key+'"'
+  return '<label class="field">'+esc(label)+(options&&options!=='date'?'<select'+attr+'><option value="">Seçin</option>'+Object.entries(options).map(([k,l])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>':'<input'+attr+(options==='date'?' type="date"':' inputmode="decimal" maxlength="14"')+' value="'+esc(v)+'">')+'</label>'
+ }).join('')
+ return '<section id="rural70"><h3>Plansız alan incelemesi</h3><p>'+esc(upDistricts[r.zone])+' · '+esc(upTypes[r.kind])+'</p>'+
+ (active?'<label class="field">Kontrol grubu<select id="ruralTab">'+menu+'</select></label><div class="permitFields">'+inputs+'</div>':'<button type="button" class="primary" id="ruralStart">İncelemeyi başlat</button>')+
+ '<small>Seçili alternatif ve parsel için ön değerlendirme. İdare kararının yerine geçmez.</small></section>'
+}
+function ruralUpdate(key,value){
+ const r=permitBasis().c.rural
+ if(!r||r.note)return
+ const owner=permitOwner(),answers=ruralAnswers(r)
+ owner.rural70={...answers,key:ruralKey(r),[key]:value}
+ const basis=permitBasis()
+ const current=document.activeElement
+ const keyName=current?.dataset.r70
+ const next=ruralForm(basis)
+ const el=$('rural70')
+ if(el){
+  const old=Array.from(el.querySelectorAll('[data-r70]')).map(x=>x.dataset.r70+x.parentElement.firstChild.textContent)
+  const temp=document.createElement('div');temp.innerHTML=next
+  const now=Array.from(temp.querySelectorAll('[data-r70]')).map(x=>x.dataset.r70+x.parentElement.firstChild.textContent)
+  if(keyName&&current.tagName==='INPUT'&&old.join()===now.join()){
+   $('ruralTab').innerHTML=temp.querySelector('#ruralTab').innerHTML
+  }else{
+   const offset=current?.selectionStart
+   el.replaceWith(temp.firstChild)
+   const target=keyName&&document.querySelector('[data-r70="'+keyName+'"]')
+   if(target){target.focus({preventScroll:true});if(offset!=null)target.setSelectionRange(offset,offset)}
+  }
+ }
+ const summary=$('ruralSummary')
+ if(summary)summary.innerHTML=upSummary(basis.c.rural)
+ upRefreshFacts(basis)
+ permitResults(permitChecks(owner.permit||{},basis))
+ saveStatus()
+}
+document.addEventListener('click',e=>{
+ if(e.target.id==='ruralStart'){ruralTab=0;ruralUpdate('started','yes');$('rural70')?.scrollIntoView()}
+})
+document.addEventListener('input',e=>{
+ if(step!==13)return
+ if(e.target.id==='ruralTab'){ruralTab=+e.target.value;renderPermit();$('rural70')?.scrollIntoView()}
+ else if(e.target.dataset.r70)ruralUpdate(e.target.dataset.r70,e.target.value)
+})
+
 function unplannedRules(net){
  const p=permitOwner().permit||{},a=p.work==='special'?p.specialAnswers||{}:{}
  const inVillage=['inside','near','hamlet'].includes(a.location)
@@ -9703,7 +10070,7 @@ function unplannedRules(net){
  const zone=d.upZone||district
  const use=d.use?.trim().toLocaleLowerCase('tr')
  const fromPermit=p.work==='special'?p.specialType:''
- const inferred=fromPermit==='farm'?'farm':['glass','facility'].includes(fromPermit)||['shop','coop','other'].includes(a.purpose)?'other':
+ const inferred=fromPermit==='farm'?'farm':fromPermit==='glass'?'glass':['facility'].includes(fromPermit)||['shop','coop','other'].includes(a.purpose)?'other':
   use==='konut'?'house':['tarım','hayvancılık'].includes(use)?'farm':use==='bağ evi'||use==='sayfiye evi'?'country':''
  const kind=d.upKind||inferred
  const r={zone,kind,district,inferred,net,limit:NaN,gross:NaN,storeys:NaN,height:NaN,ref:'m. 2–5',note:'',annex:upNumber(permitOwner().upAnnex)}
@@ -9720,15 +10087,15 @@ function unplannedRules(net){
  if(zone==='village'){
   r.ref='m. 51–52'
   r.storeys=2;r.height=7.5
-  if(['house','farm','country'].includes(kind))r.limit=net*.4
+  if(['house','farm','country'].includes(kind)){r.transition=transition70(r);r.limit=net*(r.transition ? 0.6 : 0.4)}
   else r.review='m. 51 konut, tarım ve hayvancılık yapılarını kapsar. Diğer kullanımları idareyle inceleyin.'
  }else if(zone==='town'){
   r.ref='m. 19/2 ve 20'
-  r.limit=net*.4
+  r.transition=transition70(r);r.limit=net*(r.transition ? 0.6 : 0.4)
   r.review='Derinlik, komşu bina yükseklikleri, yol ve yapılaşma durumuna göre m. 19–20 ayrıca incelenmeli.'
  }else{
   r.ref='m. 63'
-  if(['country','cafe'].includes(kind)){
+  if(kind==='glass'){r.review='Sera tipi, entegrasyon, yol ve izin koşulları m.63–64 kapsamında ayrıca incelenir.'}else if(['country','cafe'].includes(kind)){
    r.gross=Math.min(net*.05,250);r.storeys=2
    r.review='Saçak yüksekliği tabii zeminden en çok 7,50 m. Yol ve parsel sınırlarını ayrıca doğrulayın.'
   }else if(kind==='farm'&&(a.integrated||d.upIntegrated)==='no'){
@@ -9750,12 +10117,12 @@ function upInputs(r,details=false){
  (r.zone==='outer'&&r.kind==='farm'&&!permitOwner().permit?.specialAnswers?.integrated?select('upIntegrated','Entegre tesis mi?',permitYes):'')+
  (details&&Number.isFinite(r.limit)?number('upAnnex','Bloklar dışında kalan müştemilat (m²) · yoksa 0'):'')+
  (details&&Number.isFinite(r.gross)?number('upGross','Parseldeki tüm yapıların inşaat alanı (m²)'):'')+
- '</div><p class="permitHint">'+unplannedLink+' · '+r.ref+'<br>'+amendmentLink+'</p>'
+ '</div><p class="permitHint">'+unplannedLink+' · '+r.ref+'<br>'+amendmentLink+' · <a href="https://www.resmigazete.gov.tr/eskiler/2022/07/20220723.pdf" target="_blank" rel="noopener">RG 31901 ↗</a> · <a href="https://www.resmigazete.gov.tr/eskiler/2024/10/20241017.pdf" target="_blank" rel="noopener">RG 32695 ↗</a></p>'
 }
 function upSummary(r){
  if(r.note)return alert(r.note)
  if(!r.net)return alert('A01’de hesaba esas net parsel alanını doğrulayın.')
- const value=Number.isFinite(r.limit)?upSize(r.net)+' × %40 = '+upSize(r.limit)+' taban sınırı'+' · müştemilat dahil':Number.isFinite(r.gross)?'Toplam inşaat alanı en çok '+upSize(r.gross):'Alan sınırını doğrulayın'
+ const value=Number.isFinite(r.limit)?upSize(r.net)+(r.transition?' × %60 = ':' × %40 = ')+upSize(r.limit)+' taban sınırı'+' · müştemilat dahil':Number.isFinite(r.gross)?'Toplam inşaat alanı en çok '+upSize(r.gross):'Alan sınırını doğrulayın'
  return '<div class="permitTransfer"><b>'+r.ref+' · '+value+'</b>'+
  (r.storeys?'<br>En çok '+r.storeys+' kat'+(r.height?' · '+zFmt(r.height):''):'')+
  (r.review?'<br>'+r.review:'')+'</div>'
@@ -9779,7 +10146,7 @@ function upChecks({model:m,c,blockInfo:blocks}){
    if(!Number.isFinite(r.annex))push('Müştemilat · m. 4/27','wait','Bloklara dahil olmayan taban alanını girin. Yoksa 0 yazın.')
    else if(!Number.isFinite(m.base))push('A04–A05 · Taban alanı','wait','Ana blok ölçülerini ve ek blokların taban alanlarını tamamlayın.')
    else{
-    measure('Taban alanı · '+(r.zone==='village'?'m. 51':'m. 19/2'),m.base+r.annex,r.limit)
+    measure(r.transition?'Plansız · Geçici 1 · Taban alanı':'Taban alanı · '+(r.zone==='village'?'m. 51':'m. 19/2'),m.base+r.annex,r.limit)
     rows.at(-1).message+=' Bloklar '+upSize(m.base)+' + müştemilat '+upSize(r.annex)+'.'
    }
   }
@@ -9804,6 +10171,8 @@ function upChecks({model:m,c,blockInfo:blocks}){
   push('Cephe ve komşu mesafeleri · m. 46–47','review','Cephe, istikamet ve komşu mesafelerini ilgili idarenin kararıyla doğrulayın.')
   if(blocks.length>1)push('Birden çok bina · m. 50','review','Hisseli parsel, muvafakat, yapı sayısı, mesafeler ve inşaat alanları ayrıca incelenmeli.')
  }
+ if(ruralAnswers(r).key)rows.push(...ruralAudit({model:m,c,blockInfo:blocks}).rows)
+ else push('Plansız · m. 2 · Ek inceleme','review','Yapı ve Ruhsat → m.20 altında sınır, parsel, kot ve izin incelemesini başlatın.')
  return rows
 }
 function upAreaChecks(p,c){
@@ -9998,7 +10367,7 @@ function permitForm(p,basis,check){
  if(permitArticle===20)return group('Yapı yapılacak taşınmaz',field('right','Hak dayanağı',{title:'Kendi adına tapu',grant:'Kamu tahsis belgesi',easement:'Kamu irtifak belgesi',none:'Hiçbiri yok'})+
   ((apply||special?.required)&&p.license==='yes'?field('conforms','Ruhsat ve eklerine uygun mu?'):''))+
   hint('A01 · '+esc(has(4)?'Tapu alanı '+unit(pos('deed'))+' · '+(d.tapuref||'Referans girilmedi'):'Tapu bilgisi seçilmedi')+'. Tapu alanı mülkiyeti kanıtlamaz.')+
-  (basis.c.rural?upInputs(basis.c.rural,true)+upSummary(basis.c.rural):'')+
+  (basis.c.rural?upInputs(basis.c.rural,true)+'<div id="ruralSummary">'+upSummary(basis.c.rural)+'</div>'+ruralForm(basis):'')+
   hint('Alanlar ve katlar, seçilen alternatifin güncel değerleridir. Plan hükümlerini ve diğer proje kontrollerini ayrıca inceleyin.')
  if(permitArticle===21)return group('İşin kapsamı',field('work','Yapılacak işlem',{new:'Yeni yapı',change:'Ruhsatlı yapıda değişiklik veya ilave',listed:'Yalnız m. 21/3’te sayılan tamirat',local:'Diğer yerel tadilat veya tamirat',special:'Özel durum · m. 26, 27 veya diğer'})+
   ((apply||special?.required)?field('license','Bu işlem için ruhsat alındı mı?'):'')+
@@ -10045,7 +10414,12 @@ function permitResults(data){
   tile.className='lawTile '+(state==='review'?'wait':state)
   tile.querySelector('span').textContent=[count('bad')?count('bad')+' uyarı':'',count('wait')?count('wait')+' eksik':'',count('review')?'İnceleme':''].filter(Boolean).join(' · ')||(count('ok')?'Ölçütler sağlandı':a===23&&upActive()?'Kapsam dışı':'Uygulanmadı')
  }
- $('permitChecks').innerHTML=lawRows(data.rows[permitArticle],upActive()&&[20,23].includes(permitArticle))
+ const list=data.rows[permitArticle],extra=list.filter(x=>x.page!==undefined)
+ const checks=extra.length?['','İdare teyidi','Uzman incelemesi'].map(kind=>{
+  const group=extra.filter(x=>x.kind===kind&&(x.page===ruralTab||kind))
+  return group.length?'<h3>'+esc(kind||ruralTabs[ruralTab])+'</h3>'+lawRows(group):''
+ }).join(''):''
+ $('permitChecks').innerHTML=checks+lawRows(list.filter(x=>x.page===undefined),upActive()&&[20,23].includes(permitArticle))
 }
 function renderPermit(){
  if(!d.law3194)return
@@ -10112,9 +10486,25 @@ function specialDemo(village,article){
   owner.permit={work:'special',right:'title',proof:'yes',license:'no',specialType:'public',specialAnswers:{responsibility:'advisor',allocation:'yes',compliant:'yes',preliminary:'yes',contract:'yes',oversight:'no'}}
  }
  if(article)owner.permit.specialAnswers.notice='yes'
+ const demo70=article===20&&new URLSearchParams(location.search).has('alan70')
+ if(demo70){
+  const variant=new URLSearchParams(location.search).get('alan70')
+  ruralTab=0
+  owner.rural70={key:ruralKey(unplannedRules(pos('net'))),map:'near',edgeNear:'280',op:'split',public:'yes',create:'no',dead:'no',width:'14,5',depth:'20',lots:'5',repeat:'no',required:'3',actual:'2,8',datum:'curb',gain:'0',buried:'0',roof:'yes',tile:'yes',slope:'33',eave:'1,25',out:'no',rooms:'yes',room:'normal',clearnormal:'2,4',public37:'no',renew:'no',solar:'no',quake:'no'}
+  if(['town','outer'].includes(variant)){
+   owner.permit={work:'new',right:'title',license:'no'}
+   d.upZone=variant
+   d.upKind=variant==='town'?'house':'country'
+   d.title=variant==='town'?'Örnek belediye yerleşik alanı':'Örnek bağ evi'
+   d.admin=variant==='town'?'Örnek Belediyesi':'Örnek İl Özel İdaresi'
+   owner.upGross='95'
+   owner.rural70={key:ruralKey(unplannedRules(pos('net'))),op:variant==='town'?'split':'join',boundary:variant==='town'?'inside':'outside',council:'yes',public:'yes',create:'no',dead:'no',width:'20',depth:'30',share:'25',material:'solid',pattern:'usual',front:'5',side:'yes',sideM:'3',back:'6',land:'30',buildingDepth:'12',block:'no',facade:'8',context:'empty',across:'18',attic:'no',road:'4,9',boundaryGap:'3',rise:'7,5',vine:'yes',public37:'no',renew:'no',solar:'no',included:'yes'}
+   ruralTab=1
+  }
+ }
  permitArticle=article||(village?27:26)
  drawLand()
- document.querySelector(article?'.permitTiles':'.permitPage').scrollIntoView({block:'start'})
+ if(demo70)$('rural70')?.scrollIntoView();else document.querySelector(article?'.permitTiles':'.permitPage').scrollIntoView({block:'start'})
  if(location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(article===20?'#plansiz3194':article===23?'#altyapi3194':village?'#koy3194':'#ozel3194'))
 }
 
@@ -11737,7 +12127,7 @@ function zoneUpdate(){
  document.querySelector('[data-key="taks"]').disabled=d.baseType==='Planda TAKS verilmemiş'
  const c=capacity(),rural=c.rural
  kmZone(c)
- $('upOptions').innerHTML=rural?upInputs(rural):''
+ $('upOptions').innerHTML=rural?upInputs(rural)+(d.law3194?act('up70','Plansız alan incelemesi →','link'):'<p>Ek inceleme için kütüphaneden 3194 sayılı Kanunu bağlayın.</p>'):''
  const warnings=[],pending=[]
  const absent=d.farType==='Emsal yokluğu teyit edildi'
  document.querySelector('[data-key="far"]').disabled=absent
@@ -11830,7 +12220,7 @@ function capacity(){
  if(rural){
   limit=rural.limit
   if(Number.isFinite(limit)){
-   footFormula=upSize(net)+' × %40 · '+rural.ref+' · müştemilat dahil'
+   footFormula=upSize(net)+(rural.transition?' × %60 · Geçici 1 · ':' × %40 · ')+rural.ref+' · müştemilat dahil'
    if(validShape){
     foot=Math.min(limit,envelope)
     reason='Çekme alanı ve parsel taban sınırının küçüğü.'
@@ -12323,7 +12713,7 @@ function selectDesign(i){
  d.building.selected=i
  d.building.variants[i]??={next:2,blocks:[{id:'B01'}]}
  if(initial){d.building.variants[i].permit=initial;delete d.permit}
- for(const key of ['upAnnex','upGross']){
+ for(const key of ['upAnnex','upGross','rural70']){
   if(Object.hasOwn(d,key)){d.building.variants[i][key]=d[key];delete d[key]}
  }
  step=7
@@ -19265,6 +19655,13 @@ function openFinding(r){
   if(target.i>=0)view[target.page]=target.i
  }
  drawLand()
+ if(step===13&&r.title.startsWith('Plansız · ')&&$('rural70')){
+  const b=permitBasis()
+  if(!b.c.rural.note){
+   ruralTab=ruralAudit(b).rows.find(x=>x.title===r.title)?.page??0
+   renderPermit();$('rural70')?.scrollIntoView()
+  }
+ }
  if(step===11&&r.shelter69)open69(r.shelter69)
  if(step===11&&r.park68)open68(r.park68)
  if(step===12&&focusRow.auditKey67)open67(focusRow.auditKey67)
@@ -19303,6 +19700,7 @@ function reviewReferences(r,catalog,rural){
   const parts=['plan','fire','parking','shelter'].includes(id)?value.split(/ · (?:m\. )?|, (?=\d+\/)| ve (?=24\/)/):[value]
   for(const ref of parts)if(!refs.some(x=>x.id===id&&x.ref===ref))refs.push({id,ref})
  }
+ if(t.startsWith('Plansız · ')&&catalog.rural.active)return [{id:'rural',ref:t.split(' · ')[1].replace(/^m\. /,'')}]
  if(r.paGroup&&catalog.plan.active)return [{id:'plan',ref:t.split(' · ')[1]}]
  if(t.startsWith('Karaman · ')&&catalog.karaman){
   cite('karaman',t.split(' · ')[1])
@@ -20544,19 +20942,19 @@ const scopeHeadings={
   "Amaç",
   "Kapsam",
   "Çevre düzeni planı kapsamında kalan alanlar",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
+  "Tanımlar",
+  "Düzenlenmeyen konular",
+  "Görüş ve uyuşmazlık",
+  "Türk standartları",
+  "Erişilebilirlik",
+  "Kamu ve sanayi yapıları",
+  "Ruhsatsız veya aykırı yapı",
+  "Belediye tesisleri",
+  "Ruhsat süresi ve yenileme",
   "Parsel büyüklükleri ve bina cepheleri",
   "Bahçe Mesafeleri",
   "İfraz",
-  "Başlık doğrulanacak",
+  "İfraz ve kamusal alanlar",
   "Parselde Birden Fazla Yapı Yapılıp Yapılamayacağı",
   "Yapı Yerinin Tayini",
   "Bina Derinlikleri",
@@ -20584,19 +20982,103 @@ const scopeHeadings={
   "Adi Tamir",
   "İskele kurulması",
   "Köy ve mezraların yerleşik alanı ve civarı ile kırsal yerleşik alanlar ve civarının tespiti",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
+  "İfraz ve yol bağlantısı",
+  "Köyde ifraz",
   "Bina Cephe ve İstikametleri",
   "Komşu Mesafeleri",
   "Binalara Kot Verilmesi",
   "Yapı Şartları",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak"
+  "Bir parselde yapı adedi",
+  "Müştemilat dahil taban oranı",
+  "Köyde kat ve yükseklik",
+  "Çatı ve saçak",
+  "Çıkma",
+  "Konut piyesleri",
+  "İç yükseklikler",
+  "Köyde izin istisnası",
+  "Ruhsata tabi yapılar",
+  "Aykırılıklar",
+  "Bina projeleri",
+  "Dördüncü bölüme atıf",
+  "İskân dışı ifraz ve tevhit",
+  "İskân dışı yapılaşma",
+  "Ruhsat, bağ evi ve sera",
+  "Yürürlük",
+  "Yürütme"
  ]
 }
 const scopeKinds={partial:'Kısmi kontrol',use:'Kullanıma bağlı',missing:'Henüz kontrol edilmiyor',city:'Belediye teyidi',expert:'Pafta / uzman',note:'Belge / koşul',pending:'Tarama bekliyor'}
 const scopeNames={plan:'Planlı Alanlar · PAİY',karaman:'Karaman Merkez',fire:'Yangın · BYKHY',shelter:'Sığınak',parking:'Otopark',statute:'3194 İmar Kanunu',rural:'Plansız Alanlar',access:'Erişilebilirlik'}
+const ruralNotes=[
+ "Plansız alanlarda fen, sağlık ve çevre bakımından düzenli yapılaşma amacı.",
+ "A02 ve 3194 m.27 sınır beyanlarının karşılaştırılması. Nüfus, belediye ve kırsal statü belgelerini doğrulayın.",
+ "Çevre düzeni planı önceliği. Özel hükümde sayısal hesap durur.",
+ "Parsel, taban, kat ve müştemilat tanımlarını uygulama dosyasında eşleştirin.",
+ "Ek-1 üzerinden dördüncü, beşinci veya altıncı bölümün uygulanacağını teyit edin.",
+ "Tereddütte valilik, uyuşmazlıkta Bakanlık görüşünü alın.",
+ "TSE belgelerini ve fen, sağlık, çevre koşullarını doğrulayın.",
+ "Erişilebilirlik standartlarını güzergâh ve yapı detaylarıyla inceleyin.",
+ "Kamu ve sanayi türüne özgü proje koşullarını inceleyin.",
+ "Aykırılıkların giderilmesi ve çatı veya tarımsal sulama GES istisnaları. 125 m² ve 150 cm kontrolü.",
+ "Belediye hizmet tesisinin yer ve çevre karakteri kararını teyit edin.",
+ "İki yıllık başlama ve beşinci yıl yenileme beyanını ruhsat tarihleriyle karşılaştırın.",
+ "İfrazda 20 m genişlik, 30 m derinlik. Konut ve işyeri cephesi ile blok sınırını inceleyin.",
+ "Ön, yan ve arka bahçeyi yapı türü, yükseklik ve teşekkülle karşılaştırın.",
+ "Kamu yolu, terk ile yol açma ve çıkmaz koşulları.",
+ "Kamusal alan payı ve güncel Kanun hükümlerinin birlikte incelenmesi.",
+ "Tek ruhsat, bitişik olmayan yapılarda en az 6 m.",
+ "Ayrık düzende yer tayini ve dar parselleri birleştirme kararını teyit edin.",
+ "L − K × H / 2, 40 m sınırı, 10 m seçeneği ve %40 taban oranı.",
+ "Komşu, cephe aralığı, kat ve yükseklik. Tarımsal yükseklik istisnası belge gerektirir.",
+ "Yol veya tabii zemin ile A06 kotu, zemin döşeme farkı ve kademeler.",
+ "Kerpiç, ahşap, hımış ve kâgir koşulları ile yangın duvarı.",
+ "Çıkma eni, açık ve kapalı çıkma, komşu sınırı ve alt kotu kesitte inceleyin.",
+ "Işıklık ve hava bacalarının ölçülerini kat ve piyeslere göre denetleyin.",
+ "Zorunlu odalar ve 1,10 m hol ve koridor kontrolü.",
+ "Yaşama, servis ve toplu kullanım için bitmiş iç yükseklik.",
+ "Pencere boşluğu ve ilgili ısı yalıtım hükümlerini doğrulayın.",
+ "Giriş, yangın, daire ve mahal kapılarında en, yükseklik, eşik ve kanadı denetleyin.",
+ "Kol, sahanlık, basamak ve erişim detaylarını kesitte inceleyin.",
+ "Baca adedi, yerleşimi ve tesisat bağlantılarını kontrol edin.",
+ "Pasaj uzunluğuna göre geçit açıklığı ve temiz yüksekliği denetleyin.",
+ "Kullanım ve kapasiteye göre sıhhi tesisleri kontrol edin.",
+ "Bodrumların kullanım ve zemin ilişkisini kesitte doğrulayın.",
+ "Yol öncesi ve gerisindeki duvar ile parmaklıkları inceleyin.",
+ "Şantiye yapısının geçici kullanımı ve kaldırılmasını belgeleyin.",
+ "Ruhsat dosyasını, projeleri ve yapı kullanma iznini inceleyin.",
+ "Kamu yapısında görevli idare, onay ve istisna kararını teyit edin.",
+ "Proje değişikliği ve yenilenen onayları karşılaştırın.",
+ "Sanayi yatırımı için yer seçimi ve proje izinlerini doğrulayın.",
+ "Esaslı onarımın ruhsat ve proje kapsamını teyit edin.",
+ "Adi onarım kapsamını taşıyıcı ve diğer müdahalelerden ayırın.",
+ "Cadde veya kaldırım iskelesinde yazılı müracaatı doğrulayın.",
+ "Sınır tespitinde 300 ve 200 m, afet riskleri ve komisyon kararı.",
+ "Köy ifrazında kamu yolu, çıkmaz ve terk kontrolü.",
+ "15 m genişlik, 20 m derinlik, beş parsel ve ikinci ifraz yasağı.",
+ "Mevcut teşekküle göre cephe ve istikamet kararını teyit edin.",
+ "İdarenin komşu mesafesiyle projeyi karşılaştırın.",
+ "Bordür, kaplama veya kırmızı hat ile A06 kot farkı.",
+ "Parselin yeni yapı ve ilave için uygunluk beyanı.",
+ "Hisseli parsellerde alan, sayı, muvafakat ve bina aralığı.",
+ "Konut ve tarımsal yapılarda müştemilat dahil %40. Geçici 1 ayrıca incelenir.",
+ "İki kat, 7,50 m, meyil ve gömülme koşulları.",
+ "Kiremit çatı eğimi ve saçak. Çevre karakterini ayrıca doğrulayın.",
+ "Parsel dışına taşma ve bitişik veya blok düzende komşu açıklığı.",
+ "Her konutun zorunlu piyeslerini paftada doğrulayın.",
+ "Yaşama ve toplu kalış mekânlarında temiz iç yükseklik.",
+ "Proje onayı, muhtarlık bildirimi ve 3194 m.27 kapsamı.",
+ "m.10, 37 ve 57 istisnaları dışındaki yapılarda ruhsat ve iskân.",
+ "Aykırı yapı için 3194 kapsamındaki işlemleri doğrulayın.",
+ "Yeni yapı, ilave ve esaslı tamirde m.36, 38 ve 40 belgeleri.",
+ "Düzenlenmeyen hususlar için dördüncü bölümü inceleyin.",
+ "İfrazda 5.000 m² ve 25 m cephe. Tevhit ve tarımsal iskân ayrımı.",
+ "Bağ evi, tarım ve sera için alan, yükseklik ve yaklaşma koşulları.",
+ "Bağ evi ve serada belge ve ruhsat istisnası, adres ve kadastro kaydı.",
+ "3194 ile birlikte yürürlük. İşlem tarihinde geçerli metni doğrulayın.",
+ "Yürütme yetkisi Çevre, Şehircilik ve İklim Değişikliği Bakanındadır."
+]
 function scopeCatalog(){
+
  const rows=[]
  function add(doc,no,title,kind='pending',note='',source=null){
   rows.push({doc,no:String(no),title,kind,note,source,hits:[]})
@@ -20662,13 +21144,15 @@ function scopeCatalog(){
    else if(doc==='plan'&&n===32)add(doc,n,title,'missing','Oda ile ışıklık bağlantısı, ortak ışıklık ölçüleri, doğrudan ışık ve hava alma koşullarını paftadan inceleyin.')
    else if(doc==='plan'&&[40,41,42].includes(n))add(doc,n,title,'expert','A08’deki Karaman yerel kontrolü bu ulusal maddenin bütün koşullarını kapsamaz.')
    else if(doc==='plan'&&n>=10&&n<=14)add(doc,n,title,'expert','A06 kot referansını gösterir. Yol, tabii zemin ve seçilen kotun paftayla uyumunu inceleyin.')
-   else if(doc==='rural'&&[2,3,4,5,20,46,47].includes(n))add(doc,n,title,'city','A02 için yerleşim sınırı, üst ölçekli kararlar ve yapılaşma koşullarını idareyle teyit edin.')
+   else if(doc==='rural'){
+    const kind=[2,3,10,12,13,14,15,16,17,19,20,21,22,25,26,28,37,43,44,45,47,48,49,50,51,52,53,54,55,56,57,62,63,64].includes(n)?'partial':[5,6,11,18,36,37,38,39,40,42,46,58,59,60].includes(n)?'city':[1,4,61,65,66].includes(n)?'note':'expert'
+    add(doc,n,title,kind,ruralNotes[n-1])
+   }
    else add(doc,n,title,info?'partial':'pending',info)
   })
  }
  for(const [doc,no,title,note] of [
-  ['rural',52,'Köy yerleşik alanı','Kat ve yükseklik ön kontrolü.'],
-  ['rural',63,'İskân dışı alan','Seçilen kullanım için alan ve kat sınırları.'],
+
   ['parking','5/1-j','Elektrikli araç şarj yerleri','Ruhsat kapsamı, zorunlu yer sayısı ve donanımlı yerleri karşılaştırın.'],
   ['parking','Ek-1','Otopark miktarları','A09 · Konut ve konut dışı kullanım, ilave otobüs ve yükleme alanı.'],
  ])add(doc,no,title,'partial',note)
@@ -20698,11 +21182,14 @@ function scopeCatalog(){
   add('karaman',x.id,kmShort(x),kind,note,x)
   rows[rows.length-1].city=city
  }
+ add('rural','Geçici 1','Deprem sonrası yerinde yapım','partial','7452 Ek 1 başvurusu, 31.12.2026 süresi, %60 ve mesafeler. İdare teyidi gerekir.')
+ add('rural','Ek-1','Uygulama izah şeması','city','m.5 kapsamında uygulanacak bölüm ve sınır kararını idareyle doğrulayın.')
  paScope(add,rows)
  return rows
 }
 // A11 temel sonuçları kaynaklaştırılır. A12 pafta ve çapraz satırları ikinci kez sayılmaz.
 function scopeMatch(ref){
+ if(ref.id==='rural'&&ref.ref==='Geçici 1')return ['Geçici 1']
  if(ref.id==='shelter'){
   if(ref.ref==='8/a')return ['8','8/a']
   if(ref.ref==='7/b–c')return ['7','7/b–c']
@@ -20810,7 +21297,7 @@ function bindLawScope(count){
    if(!doc.value)matches.sort((a,b)=>rank(a)-rank(b))
    const src=docs[doc.value]
    $('scopeVersion').textContent=(src?src.version+' · '+(src.active?'Projeye bağlı':'Bağlı değil'):'Başlık sayısı uygunluk oranı vermez.')+
-    (['fire','rural'].includes(doc.value)?' Dizin m. 51 sonrası için yalnız seçili başlıkları içerir.':'')
+    (doc.value==='rural'?' 66 madde · Geçici 1 · Ek-1.':doc.value==='fire'?' Dizin m. 51 sonrası için yalnız seçili başlıkları içerir.':'')
    shown=0
    $('scopeList').replaceChildren()
    next()
@@ -22122,6 +22609,7 @@ function sourceTarget(r,pointer){
   if(r.article===37)return {step:11,need:'spaces',selector:'#need-parking'}
   if(!r.article)return {step:4,selector:'[data-land=toggle3194],[data-go=library]'}
   permitArticle=r.article
+  if(r.article===20&&t.startsWith('Plansız · '))return {step:13,selector:'#rural70'}
   if(r.article===20&&t.includes('Plan ve yönetmelik'))return {step:4,key:!d.law?'law':!d.plan?'plan':'planState'}
   const field=[[/Yapı hakkı/,'right'],[/Ruhsat ve ekleri/,'conforms'],[/[Yy]apı ruhsatı|Yeniden ruhsat/,'license'],
    [/Dilekçe/,'petition'],[/tutarlılığı|süre/,'phase'],[/Parselasyon/,'approved'],[/Toplu mesken/,'mass'],
@@ -22136,7 +22624,7 @@ const workKinds={bad:'Mevzuat aykırılıkları',missing:'Eksik bilgiler',city:'
 function workKind(r){
  if(r.rows)return 'sheet'
  if(r.state==='bad')return 'bad'
- if(/Belediye teyidi|belediyeden teyit|belediye onayı|idare teyidi|idare kararı bekleniyor/i.test(r.title+' '+r.detail))return 'city'
+ if(r.title.includes('İdare teyidi')||/Belediye teyidi|belediyeden teyit|belediye onayı|idare teyidi|idare kararı bekleniyor/i.test(r.title+' '+r.detail))return 'city'
  if(r.state==='wait'||r.state==='none'||/Proje değeri girin|Ölçü eksik|Bilgi gerekli|bilgisi bekleniyor|gerekli bilgileri|Mahal listesi boş|A06 kat bilgilerini|türünü doğrulayın/.test(r.detail))return 'missing'
  return 'review'
 }
@@ -22244,7 +22732,14 @@ function openWork({r,p}){
    {step:6,selector:'[data-land=choose0]'}:sourceTarget(r,p)
   step=target.step||r.stage+2
   drawLand()
-  if(step===11&&r.shelter69)open69(r.shelter69)
+  if(step===13&&r.title.startsWith('Plansız · ')&&$('rural70')){
+  const b=permitBasis()
+  if(!b.c.rural.note){
+   ruralTab=ruralAudit(b).rows.find(x=>x.title===r.title)?.page??0
+   renderPermit();$('rural70')?.scrollIntoView()
+  }
+ }
+ if(step===11&&r.shelter69)open69(r.shelter69)
   if(target.edge!=null&&edges[target.edge])selectEdge(target.edge)
   if(target.edit)pick('[data-edit="'+target.edit+'"][aria-expanded=false]')?.click()
   const fields=['key','z','room','arch','kmx','need','escape','permit']
@@ -23326,6 +23821,7 @@ if(k==='addLift'||k.startsWith('delLift')){
  else if(confirm('Bu asansörü kaldırmak istiyor musunuz?'))design.lifts.splice(+k.slice(7),1)
  drawLand(false);return
 }
+if(k==='up70'){permitArticle=20;ruralTab=0;step=13;drawLand();$('rural70')?.scrollIntoView();return}
 if(k==='front3194'){step=8;drawLand(false);$('front3194').scrollIntoView({block:'start'});return}
 if(k==='return3194'){step=11;drawLand(false);$('lawOverview').scrollIntoView({block:'start'});return}
 if(step===10&&k==='copyContour'){copyContour();return}
@@ -23522,7 +24018,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.69'
+const mimVersion='1.9.70'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
