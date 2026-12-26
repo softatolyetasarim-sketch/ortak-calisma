@@ -2132,8 +2132,28 @@ main.land:has(.workBack){padding-bottom:90px}
 #parking68 .bar68 button:hover{background:#ffffff30}
 #parking68 .use68 button{color:#922c25;background:#ffebe6}
 #parking68 details>summary small{display:block;margin-top:4px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.68</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.68 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+#refuge69{overflow-wrap:anywhere;scroll-margin-top:136px}
+#refuge69 summary{font-size:15px;cursor:pointer;font-weight:700;padding:12px 0}
+#refuge69>summary{font-size:18px}
+#refuge69 summary small{display:block;margin:5px 0 0 16px;font-weight:500;color:#526979}
+#refuge69 details{border-top:1px solid #dce5ee;margin-top:12px;scroll-margin-top:136px}
+#refuge69 .fields69{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+#refuge69 .field,#refuge69 select,#refuge69 input{width:100%;min-width:0;max-width:100%}
+#refuge69 .part69{background:#f0f6f9;padding:4px 14px 14px;border-radius:12px;margin:10px 0}
+#refuge69 .lines69{display:grid;gap:6px;margin:14px 0;font-size:14px}
+#refuge69 :is(.tag69,.lines69>div){padding:8px 11px;border-radius:9px;background:#eff4fa;color:#355577}
+#refuge69 .tag69{display:inline-block;font-size:12px;margin-right:10px}
+#refuge69 .lines69 .bad,#refuge69 .tag69.bad{color:#9e3028;background:#ffedea}
+#refuge69 .lines69 .ok,#refuge69 .tag69.ok{color:#06614e;background:#e6f6f1}
+#refuge69 .lines69 .wait,#refuge69 .tag69.wait{color:#875100;background:#fff4da}
+#refuge69 .bar69{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#153f55;color:white;border-radius:12px;padding:16px;margin-bottom:12px}
+#refuge69 .bar69 b{font-size:18px}
+#refuge69 .bar69 small{display:block;color:#d7f1f4;margin-top:5px}
+#refuge69 button{padding:9px 14px;min-height:40px;background:#e5f4f2;color:#006760;border-radius:9px;cursor:pointer}
+#refuge69 .bar69 button{margin-left:auto;background:#ffffff18;border:1px solid #ffffff66;color:white}
+#refuge69 .part69 button{color:#922c25;background:#ffebe6}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.69</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.69 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -9210,7 +9230,7 @@ const sources=()=>[
 const technicalLaws=[
  {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 1–17 · Ek-1',detail:'Kullanım, kapasite, ölçüler, şarj, ruhsat, tahsis ve bedel ön kontrolleri.',slug:'otopark-yonetmeligi-7'},
  {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 1–171 ve ekler',detail:'A10 blok ve kat ön kontrolleri, tesisat, işletme ve belge incelemeleri.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
- {id:'shelter',name:'Sığınak',title:'Sığınak Yönetmeliği',rg:'25.10.1988 / 19910',version:'07.11.2025',article:'m. 7 ve 8',detail:'Serpinti sığınağı gereken yerler, sığınak özellikleri ve yapım koşulları.',slug:'siginak-yonetmeligi'}
+ {id:'shelter',name:'Sığınak',title:'Sığınak Yönetmeliği',rg:'25.08.1988 / 19910',version:'07.11.2025',article:'m. 1–23 · Geçici 1–4 · Ek-1',detail:'Bina ve ortak sığınak hesabı, teknik koşullar, ruhsat ve denetim.',slug:'siginak-yonetmeligi'}
 ]
 function techLink(r){
  return '<a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/'+r.slug+'" target="_blank" rel="noopener">Metni aç ↗</a>'
@@ -9390,7 +9410,7 @@ function needChecks(ctx,needs){
    check('ok',detail+(actual===required?'Tam sınırda.':lawNumber(actual-required)+' '+unit+' fazla.'))
  }
  return {
-  shelter:[compare('m. 36/1 · Sığınak net alanı',needs.shelter,ctx.t.shelter,'m²','Net alanı girin.'),staffCheck(ctx.t)],
+  shelter:[ctx.t.refuge69?.active&&needs.shelter===0?statuteCheck('m. 36/1 · Sığınak net alanı','review','Ek alan gerektirmeyen çözümün dayanağını doğrulayın.'):compare('m. 36/1 · Sığınak net alanı',needs.shelter,ctx.t.refuge69?.active&&ctx.t.refuge69.share==='yes'?v.sharedNet69:ctx.t.shelter,'m²','Net alanı girin.'),staffCheck(ctx.t)],
   parking:[compare('m. 37/2 · Yapı izni için ayrılan yer',needs.parking,v.parkingSpaces,'araç','Projede ayrılan araç yeri sayısını girin.'),
    compare('m. 37/2 · Kullanma izni için tesis edilen yer',needs.parking,v.parkingBuilt,'araç','Fiilen yapılan araç yeri sayısını girin.')]
  }
@@ -14439,6 +14459,519 @@ function example68(){
  drawLand()
  requestAnimationFrame(()=>{open68('power');document.getElementById("parking68").scrollIntoView({block:'start'})})
 }
+// Sığınak Yönetmeliği · 07.11.2025 · m. 6–8. Muafiyet, kişi hesabı ve net alan ayrı tutulur.
+const kinds69={home:'Yalnız konut',mixed:'Konut ve diğer kullanımlar',multi:'Birden çok konut dışı kullanım',other:'Konut dışı',official:'Resmî bina',school:'Eğitim',hotel:'Yurt, koğuş, otel ve konaklama',health:'Yataklı sağlık / sürekli bakımevi',plant:'İmalat ve sanayi',sport:'Stadyum / kapalı spor tesisi',garden:'Millet bahçesi',special:'Diğer özel durumlar'}
+const parts69={area:'Diğer · emsal / 20',school:'Eğitim',hotel:'Konaklama',health:'Sağlık / bakım',sport:'Stadyum veya kapalı spor',plant:'Doğrudan üretim'}
+const periods69={new:'Güncel hükümler',earlier:'Önceki m. 7 talebi',existing:'Mevcut yapı denetimi'}
+const yes69={yes:'Evet',no:'Hayır'}
+const linked69=()=>technicalLaws.some(r=>r.id==='shelter'&&d.technical?.shelter===r.version)
+const round69=n=>Math.round(n*1e9)/1e9
+const fmt69=n=>Number.isFinite(n)?n.toLocaleString('tr-TR',{maximumFractionDigits:9}):'—'
+function people69({u,rooms}){
+ const n=u.roomCount?.trim()?gapNumber(u.roomCount):rooms
+ return Number.isInteger(n)&&n>0?Math.min(n+1,4):NaN
+}
+function building69(b){
+ const p=b.t.refuge69||{},fields=[],parts=[],missing=[],reviews=[]
+ const add=(key,title,opts,obj=p,prefix='')=>{
+  fields.push({key:prefix+key,title,opts,value:obj[key]})
+  return opts?obj[key]:gapNumber(obj[key])
+ }
+ function invalid(text){missing.push(text);return NaN}
+ const positive=(x,name,whole=false)=>x>0&&(!whole||count68(x))?x:invalid(name)
+ const period=add('period','Ruhsat rejimi',periods69)
+ const kind=add('kind','Bina kullanımı',kinds69)
+ const critical=add('critical','Kesintisiz hizmet gereken kritik birim',yes69)
+ let required=NaN,persons=NaN,reason='',ref='7',exempt=false,school=kind==='school',health=kind==='health'
+ const special=kind==='special',mixed=['mixed','multi'].includes(kind),official=kind==='official'
+ if(!Object.hasOwn(kinds69,kind)||!Object.hasOwn(periods69,period))invalid('Kullanımı ve ruhsat rejimini seçin.')
+ if(!['yes','no'].includes(critical))invalid('Kritik birim durumunu belirtin.')
+ const earlier=period==='earlier'
+ if(earlier){
+  ref='Geçici 2'
+  if(add('prior','Önceki m. 7 için başvuru belgesi ve talep var mı?',yes69)!=='yes')invalid('Geçici 2 belge ve talep teyidi gerekli.')
+  if(!add('old','Önceki m. 7 · idare kararı',{yes:'Sığınak zorunlu',no:'Muafiyet belgesi'}))invalid('Önceki yükümlülüğü belirtin.')
+  reviews.push('Önceki m. 7 yalnız yükümlülük için kullanılır. Kişi ve alan hesabı güncel m. 8’e göredir.')
+ }
+ if(earlier&&p.old!=='yes'){
+  reason='Geçici 2 · önceki m. 7'
+  exempt=p.old==='no'
+ }else if(period==='existing'){
+  reviews.push('Güncel muafiyet uygulanmadı. Önceki yükümlülüğü dosyadan doğrulayın.')
+  const old=add('old','Önceki ruhsat / idare kararı',{yes:'Sığınak zorunlu',no:'Muafiyet belgesi'})
+  if(old==='yes'){
+   required=positive(add('oldNet','Onaylı ihtiyaç (m²)'),'Onaylı ihtiyaç')
+   persons=positive(add('oldCount','Onaylı kişi sayısı'),'Onaylı kişi sayısı',true)
+  }else if(old==='no')exempt=true
+  else invalid('Önceki yükümlülüğü belirtin.')
+  reason='Dosyadaki karar · Geçici 3–4'
+  ref='Geçici 4'
+ }else if(kind==='garden'){
+  ref='10'
+  const area=positive(add('park','Bahçe yüzölçümü (m²)'),'Bahçe alanı')
+  const decision=area>=15000?'yes':add('decision','Bakanlık / AFAD gerekli gördü mü?',yes69)
+  if(area<15000)reviews.push('15.000 m² altında yetkili kurum kararını doğrulayın.')
+  if(decision==='no')exempt=true
+  else if(decision==='yes'){
+   required=round69(area*.03)
+   persons=add('publicCapacity','Onaylı genel sığınak kapasitesi')
+   if(!count68(persons)||!persons)persons=NaN
+   parts.push(fmt69(area)+' m² × %3. Nitelikli mahalleri proje netine yalnız bir defa ekleyin.')
+  }else invalid('Kurum kararı gerekli.')
+  reason='Millet bahçesi · m. 10'
+ }else if(special){
+  const type=add('exception','İstisna / özel hüküm',{farm:'Yalnız tarım veya hayvancılık',secure:'Ceza infazı / yoğun güvenlik',all:'Tamamı m. 8 standardında',store:'Depo, antrepo, akaryakıt veya LPG',market:'Açık / kapalı pazar, yerüstü otoparkı',strategic:'Basınç sığınağı / stratejik tesis'})
+  if(type==='strategic')invalid('Yetkili kurum koşulları ve proje kararı gerekir.')
+  else if(earlier)invalid('Önceki karara göre zorunlu sığınak için hesap yöntemini seçin.')
+  else if(type&&add('evidence','İstisna proje ve belgeyle doğrulandı mı?',yes69)==='yes')exempt=true
+  else invalid('İstisna ve belgesini teyit edin.')
+  reason='m. 7/d–g · belge kontrolü'
+  reviews.push('İstisnanın tüm bina için geçerli olduğunu idareyle doğrulayın.')
+ }else if(kind){
+  let homes=0,residents=0,area=NaN
+  if(kind==='home'||kind==='mixed'){
+   const origin=add('origin','Konut listesi',{auto:'A07–A09 oda sayıları',manual:'Onaylı proje · adetler'})
+   if(origin==='manual'){
+    const a=['1 odalı','2 odalı','3+ odalı'].map((label,i)=>add('rooms'+i,label+' konut adedi'))
+    if(!a.every(count68))invalid('Üç konut adedini de tam sayı girin. Olmayana 0 yazın.')
+    homes=a.reduce((s,n)=>s+n,0)
+    residents=a.reduce((s,n,i)=>s+n*(i+2),0)
+   }else if(origin==='auto'){
+    const list=b.units.filter(row=>row.u.kind==='home')
+    if(!b.n||b.z===null||b.a.countKnown!=='yes'||!mixed&&!b.home)invalid('A06–A08 kullanım ve liste teyidi gerekli.')
+    homes=list.length
+    residents=list.reduce((s,row)=>s+people69(row),0)
+   }
+   positive(homes,'Konut adedi',true)
+   parts.push(fmt69(homes)+' konut → '+fmt69(residents)+' kişi')
+  }
+  if(['official','other','school','mixed','multi','plant'].includes(kind))area=positive(add('area','Binanın toplam emsal alanı (m²)'),'Bina emsal alanı')
+  let accounted=0
+  function portion(type,obj,i){
+   const prefix=i==null?'':i+'-',get=(k,title,opts)=>add(k,title,opts,obj,prefix)
+   const name=i==null?kinds69[kind]:(i+1)+'. bölüm'
+   const size=(k,title,whole=false)=>positive(get(k,title),name+' · '+title,whole)
+   if(type==='hotel'||type==='health'){
+    health||=type==='health'
+    const beds=size('beds','Plan / proje yatak sayısı',true)
+    if(!mixed){
+     const threshold=type==='hotel'?50:25
+     exempt=!earlier&&beds<=threshold
+     reason='m. 7/ç · '+threshold+' yatak ve altı'
+    }
+    parts.push(name+' · '+fmt69(beds)+' yatak × 1,20')
+    return beds*1.2
+   }
+   if(type==='sport'){
+    const seats=size('seats','Seyirci kapasitesi',true)
+    if(!mixed){exempt=!earlier&&seats<5000;reason='m. 7/g · 5.000 seyirci altı'}
+    if(seats<5000&&(mixed||earlier))return invalid('Bu kapsamda 5.000 altı spor bölümünü idare kararıyla değerlendirin.')
+    parts.push(name+' · '+fmt69(seats)+' seyirci × %3')
+    return seats*.03
+   }
+   if(type==='plant'){
+    const approval=get('board','İl idare kurulu üretim kararı',{yes:'Sığınak gerekli',no:'Aranmıyor'})
+    if(!approval)return invalid('Üretim için il idare kurulu kararı gerekli.')
+    reviews.push('İl idare kurulu kararını ve en kalabalık vardiyayı belgeleyin.')
+    const admin=mixed?0:get('admin','İdari bölüm emsali (m²)')
+    if(!(admin>=0&&admin<area))invalid('İdari alanı girin. Yoksa 0 yazın.')
+    const workers=approval==='yes'?size('workers','En kalabalık vardiya',true):0
+    const extra=workers>0?Math.max(0,20-workers):0
+    parts.push('Üretim · '+fmt69(workers)+' kişi, en az '+(approval==='yes'?20:0)+' m²'+(mixed?'':' + idari '+fmt69(admin)+' / 20'))
+    minimum+=extra
+    if(!mixed&&approval==='no'&&admin===0)exempt=true
+    return workers+admin/20
+   }
+   if(!['area','school'].includes(type))return invalid(name+' türü')
+   school||=type==='school'
+   const total=mixed?size('size','Bölüm emsali (m²)'):area
+   accounted+=total
+   const omit=type==='school'?get('omit','Hariç eğitim alanı (m²)'):0
+   if(!(omit>=0&&omit<total))return invalid('Atölye ve hariç salon alanını doğrulayın. Yoksa 0 girin.')
+   parts.push(name+' · '+fmt69(total-omit)+' m² / 20')
+   return (total-omit)/20
+  }
+  let minimum=0
+  if(kind==='home'){
+   exempt=homes<10
+   reason='m. 7/a · 10 konut altı'
+  }else if(kind==='mixed'){
+   exempt=homes<10&&area<1500
+   reason='m. 7/c · Muafiyet için 10’dan az konut ve 1.500 m²’den az toplam emsal birlikte gerekir.'
+  }else if(['other','official','school','plant','multi'].includes(kind)){
+   const threshold=official?1000:kind==='plant'?2000:1500
+   exempt=area<threshold
+   reason='m. 7/'+(kind==='plant'?'d':'b')+' · '+fmt69(threshold)+' m² altı'
+  }
+  if(critical==='yes'||earlier)exempt=false
+  persons=residents
+  if(mixed){
+   if(!p.rows?.length)invalid('Konut dışı bölümleri ekleyin.')
+   for(const [i,row] of (p.rows||[]).entries()){
+    add('type',(i+1)+'. bölüm',parts69,row,i+'-')
+    persons+=portion(row.type,row,i)
+   }
+   if(accounted>area||kind==='mixed'&&accounted===area)invalid('Bölüm emsallerini ve konut payını toplam emsalle karşılaştırın.')
+  }else if(kind!=='home'&&(!exempt||['hotel','health','sport'].includes(kind)))persons=portion(['other','official'].includes(kind)?'area':kind,p,null)
+  if(!exempt&&!(persons>0))invalid('Kişi hesabı için eksik veriyi tamamlayın.')
+  const raw=round69(persons+minimum)
+  let offset=0
+  if(!exempt&&['mixed','multi','other','official'].includes(kind)&&p.credit==='yes'){
+   offset=positive(add('offset','Nitelikli bodrum salonu (m²)'),'Salon alanı')
+   if(!(offset<=raw))invalid('Mahsup, hesaplanan ihtiyacı aşamaz.')
+   reviews.push('Bodrumdaki sığınak nitelikli salonu yeniden nete katmayın. Tesisatı toplam korunacak kişi için doğrulayın.')
+   parts.push('Salon mahsubu −'+fmt69(offset)+' m²')
+  }
+  if(!exempt&&['mixed','multi','other','official'].includes(kind))add('credit','m. 7 · Belgeli salon mahsubu',yes69)
+  required=round69(raw-offset)
+ }
+ if(earlier&&p.old==='yes')reason='Geçici 2 · önceki m. 7 kararı ve güncel hesap'
+ if(critical==='yes'){
+  const emergency=positive(add('essential','Kritik birim · teyitli kişi sayısı'),'Kritik birim kapasitesi',true)
+  if(exempt){required=persons=emergency}
+  else {required=Math.max(required,emergency);persons=Math.max(persons,emergency)}
+  exempt=false
+  reason='m. 6 · Kritik birim için alan veya kişi muafiyeti yok.'
+  reviews.push('Kritik birimin toplam içindeki yerini ve kesintisiz hizmet koşullarını doğrulayın.')
+ }
+ if(add('confirm','Tüm kullanım ve miktarlar teyitli mi?',yes69)!=='yes')invalid('Onaylı projeyi ve kullanım listesini teyit edin.')
+ if(exempt){required=0;persons=0}
+ if(missing.length||!(required>=0)){required=NaN;persons=NaN}
+ const text=[reason,...parts,...new Set(missing)].filter(Boolean).join(' · ')
+ return {p,fields,required,persons:round69(persons),text,reviews,exempt,ref,school,health,official,period,kind}
+}
+function refuge69(c){
+ const q=building69(c),v=c.m.variant,shared=q.p.share==='yes'
+ const list=shared?c.all.filter(b=>b.t.refuge69?.active&&b.t.refuge69.share==='yes').map(b=>({id:b.id,...building69(b)})):[{id:c.id,...q}]
+ const g=shared?v.shared69||{}:q.p
+ const raw=shared?v.sharedNet69:c.t.shelter
+ let total=round69(list.reduce((s,b)=>s+b.required,0))
+ let people=round69(list.reduce((s,b)=>s+b.persons,0))
+ const adjacent=shared&&g.location==='adjacent'
+ if(shared){
+  if(adjacent){
+   const extra=gapNumber(g.extra),others=gapNumber(g.others)
+   if(!(extra>0&&count68(others)&&others>0))total=people=NaN
+   else {total=round69(total+extra);people=round69(people+others)}
+  }else if(list.length<2||g.location!=='site')total=people=NaN
+ }
+ const summary=shared?'Ortak sığınak · '+list.map(b=>b.id+' '+fmt69(b.required)+' m²').join(' + ')+(adjacent?' + bitişik parseller '+fmt69(gapNumber(g.extra))+' m²':'')+'. '+(!Number.isFinite(total)?'Katılımcıları ve ortak alan verilerini tamamlayın.':''):q.text
+ return {q,g,list,shared,first:list[0].id===c.id,total,raw,net:gapNumber(raw),people,summary,linked:linked69()}
+}
+function checks69(c,ctx=refuge69(c)){
+ const {q,g,list,shared,total,net,people,linked}=ctx,p=q.p,f=fmt69
+ const rows=[]
+ let r
+ function group(key,title,refs,guide,local=false){
+  r={key,title,refs,guide,local,fields:[],lines:[],state:'ok'}
+  rows.push(r)
+ }
+ function show(state,msg){
+  r.lines.push({state,msg})
+  const rank=['ok','review','wait','bad']
+  if(rank.indexOf(state)>rank.indexOf(r.state))r.state=state
+ }
+ const review=msg=>show('review',msg)
+ const check=(pass,msg)=>show(pass==null?'wait':pass?'ok':'bad',msg)
+ function field(key,title,opts){
+  const obj=r.local?p:g
+  r.fields.push({key,title,opts,value:obj[key]})
+  return opts?obj[key]:gapNumber(obj[key])
+ }
+ function pick(k,title,opts=yes69){
+  const val=field(k,title,opts)
+  if(!Object.hasOwn(opts,val))check(null,title+' · seçim gerekli')
+  return val
+ }
+ function yes(k,title){
+  const val=pick(k,title)
+  if(val)check(val==='yes',title)
+ }
+ function min(k,title,limit,whole=false){
+  const n=field(k,title)
+  check(n>=0&&Number.isFinite(limit)&&(!whole||count68(n))?n>=limit:null,title+' · '+f(n)+' · en az '+f(limit)+(whole&&!count68(n)?' · tam sayı girin':''))
+  return n
+ }
+ const old=q.period==='existing',transition=q.period==='earlier'
+ group('use','Bina ve kullanım hesabı','6|7|8/a|'+(['mixed','multi','other','official','school'].includes(q.kind)?'7/b–c|':'')+q.ref,'Konutlarda 1, 2 ve 3+ oda için 2, 3 ve 4 kişi sayılır. Eğitimde emsale giren atölye, spor, konferans, gösteri ve sergi salonlarını çıkarın. Yatak adedinde varsa onaylı plan kararını kullanın. Karma yapıda her kullanım için ayrı satır ekleyin.',true)
+ r.fields.push(...q.fields)
+ check(Number.isFinite(q.required)?true:null,q.text||'Kullanım bilgisi gerekli.')
+ if(Number.isFinite(q.required))show('ok',c.id+' · '+f(q.persons)+' kişi · '+f(q.required)+' m²')
+ q.reviews.forEach(review)
+ if(['mixed','multi'].includes(q.kind)){
+  review('Müstakil bölümlerin alanlarını, farklı kullanımları ve özel hükümlerin kapsamını paftada karşılaştırın.')
+  if(p.rows?.some(row=>row.type==='plant'))review('İdari alanı ayrı satırda gösterin. Üretim kararı ve kapsamını teyit edin.')
+ }
+ pick('share','Sığınak çözümü',{no:'Bu bina için ayrı',yes:'Ortak sığınak grubuna katıl'})
+ if(shared){
+  group('joint','Ortak sığınak','7|8','Aynı alternatife ait katılımcı bloklar tek kez toplanır. Her blokta katılımı ayrı seçin. Teknik ölçüler ve net alan grubun tamamı için ortaktır.')
+  const site=pick('location','Ortak alan',{site:'Aynı parsel',adjacent:'Bitişik parseller'})
+  if(site==='adjacent'){
+   field('extra','Diğer parsellerin ihtiyacı (m²)')
+   field('others','Diğer parsellerin kişi sayısı')
+   yes('property','Plan kararı, toplu yapı ve ortak kat mülkiyeti var mı?')
+   yes('allocation','Tüm parsellerde inceleme ve yer tahsisi yapıldı mı?')
+   review('Kat mülkiyeti değişikliği ve yeni ruhsat öncesinde her parselin tahsisini teyit edin.')
+  }
+  check(Number.isFinite(total)?true:null,ctx.summary)
+ }
+ const technical=Number.isFinite(total)&&(total>0||people>0||net>0||old)
+ if(technical){
+  group('area','Net alan, giriş ve çıkış','8/a|8/c|14','Net alan tuvalet, duş ve mutfak nişi hariçtir. Üstteki proje alanı ile aynı kayıt kullanılır. Net alan 100 m²’yi aştığında iki çıkış gerekir.')
+  field('net69','Projede '+(shared?'ortak ':'')+'net alan (m²)')
+  r.fields.at(-1).value=ctx.raw
+  check(net>=0?net>=total:null,'Projede '+f(net)+' m² · gereken '+f(total)+' m²')
+  if(list.some(x=>x.period==='existing'))review('Mevcut yapıda güncel teknik eşiklerle karşılaştırma ön incelemedir. Yapım tarihindeki koşullar ve denetim tutanağı esastır.')
+  min('height','Net iç yükseklik (m)',2.4)
+  min('doors','Çıkış adedi',net>=0?net>100?2:1:NaN,true)
+  yes('iron','Demir kapı var mı?')
+  min('right','Dik açılı dönüş adedi',1,true)
+  yes('accessible','Erişilebilirlik ve ilgili TSE standartları sağlanıyor mu?')
+  group('structure','Konum, duvar ve tavan','5|6|8/b','Öncelik en alt bodrum, zemine oturan kısım veya bina içidir. Dışa bakan yapı elemanlarında birleşik malzemeler için eşdeğer koruma oranlarını girin. Sığınak emsale girmez.')
+  const place=pick('place','Konum',{inside:'Bina içinde',garden:'Bahçe · yer üstü / kısmen gömülü',buried:'Bahçe · tamamen gömülü',front:'Ön bahçe altı otopark'})
+  if(place&&place!=='inside'){
+   yes('setback','Bina içi olanaksız ve yaklaşma koşulları uygun mu?')
+   if(place==='buried')yes('neighbor','Yol cephesi ve komşu yapı koşulları sağlanıyor mu?')
+   if(place==='front')yes('front','Otopark imara ve sığınak koşullarına uygun mu?')
+   review(place==='garden'?'Yer üstü veya kısmen gömülü sığınağı TAKS’a katın.':'Ana yapıdan ayrı ve tamamen gömülü alan TAKS dışında. Plan sınırlarını doğrulayın.')
+  }
+  for(const [key,label] of [['wall','Duvar'],['roof','Tavan']]){
+   const opts={internal:'Dışa bakmıyor',concrete:'Beton',stone:'Tuğla veya taş',soil:'Sıkıştırılmış toprak',layers:'Birleşik katmanlar',custom:'Özel malzeme'}
+   if(key==='wall')opts.backfill='Tam gömülü · statik hesap'
+   const type=pick(key,label+' koşulu',opts)
+   if(['concrete','stone','soil'].includes(type))min(key+'Cm',label+' kalınlığı (cm)',{concrete:60,stone:75,soil:90}[type])
+   if(type==='layers'){
+    const sizes=['Beton','Tuğla / taş','Sıkıştırılmış toprak'].map((v,i)=>field(key+i,label+' · '+v+' (cm)'))
+    const ratio=sizes.reduce((s,n,i)=>s+n/[60,75,90][i],0)
+    check(sizes.every(x=>x>=0)?ratio>=1-1e-12:null,label+' · eşdeğer oran '+f(ratio)+' ≥ 1. Olmayana 0 yazın.')
+   }
+   if(type==='backfill'){min('cover','Kesintisiz toprak dolgu (cm)',60);yes('static','Tam gömülü duvar statik hesapla belirlendi mi?')}
+   if(type==='custom')review(label+' için radyasyon geçirgenliği ve koruma hesabını uzman doğrulamalı.')
+  }
+  if(place==='inside'&&list.some(b=>b.school)){
+   min('rcWall','Eğitim · betonarme duvar (cm)',30)
+   min('rcRoof','Eğitim · betonarme tavan (cm)',20)
+  }
+  group('air','Kapasite, havalandırma ve enerji','8/ç','Kişi başına koruma debisi 50 kişiye kadar 1,8, 51–150 için 3, 150 üzerinde 4,5 m³/sa. Kesirli ihtiyaçta net alan korunur, donanım için kişi sayısı yukarı yuvarlanır.')
+  const base=people>0?ceil68(people):NaN
+  const capacity=field('capacity','Tasarım kapasitesi · kişi (isteğe bağlı)')
+  const entered=String(g.capacity??'').trim()!==''
+  if(entered)check(count68(capacity)&&capacity>0?capacity>=(base||1):null,'Tasarım kapasitesi · '+f(capacity)+' kişi')
+  const users=entered&&count68(capacity)&&capacity>0?Math.max(base||0,capacity):base
+  if(!users)check(null,'Onaylı kapasiteyi girin.')
+  if(people>0&&!Number.isInteger(people))review('Kesirli kişi için ekipman varsayımını idareyle teyit edin.')
+  const factor=users<=50?1.8:users<=150?3:4.5
+  if(users)show('ok',users+' kişi × '+f(factor)+' m³/sa')
+  min('air','Koruma debisi (m³/sa)',round69(users*factor))
+  yes('fan','Mekanik havalandırma ve TS 3419 / 3420 projesi var mı?')
+  const risk=pick('risk','Yangın tehlikesi',{low:'Düşük / orta',high:'Yüksek'})
+  if(risk)yes('filter'+risk,risk==='high'?'Kum, G4 toz ve aktif karbon filtreleri var mı?':'G4 toz, radyoaktif ve aktif karbon filtreleri var mı?')
+  yes('peace','Barışta G4, tehditte nükleer tip HEPA veya kum havuzu gibi filtreleme hazır mı?')
+  const power=pick('power','Yedek enerji',{generator:'Jeneratör',ups:'Kesintisiz güç kaynağı',none:'Yok'})
+  if(power)check(power!=='none','Fan motoruna uygun yedek güç')
+  if(power==='generator'){
+   yes('exhaust','Makine dairesi dışarıda ve egzoz doğrudan dış ortama mı?')
+   yes('handle','Fana bağlı elle çevirme kolu var mı?')
+  }
+  if(list.some(b=>b.official||b.health||b.school)||pick('extended','Başka resmî, sağlık veya eğitim kullanımı var mı?')==='yes')min('hours','Kesintisiz elektrik (saat)',24)
+  yes('comms','İletişim prizi ve uydu telefonu altyapısı veya acil Wi-Fi var mı?')
+  yes('annual','Yıllık haberleşme testi ve filtre bakımı planlı mı?')
+  group('hygiene','Tuvalet, mutfak ve hijyen','8/a|8/d|8/e','Her 100 kişi için kadın ve erkeklere ayrı birer tuvalet ve lavabo gerekir. Kalan 50’yi aşarsa birer takım eklenir. Net alan 100 m² üzerindeyse mutfak nişi gerekir.')
+  const wc=users?Math.max(1,Math.floor(users/100)+(users%100>50?1:0)):NaN
+  if(users<100||users%100===50)review('İlk 100 kişi için en az birer takım varsayıldı. Kalan tam 50 ise ilave takım koşulunu idareyle teyit edin.')
+  for(const [key,label] of [['fw','Kadın WC'],['fb','Kadın lavabo'],['mw','Erkek WC'],['mb','Erkek lavabo']])min(key,label,wc,true)
+  if(net>100){
+   min('kitchen','Mutfak nişi (m²)',2.3)
+   yes('sink','Nişte lavabo ve elektrikli pişirme yeri var mı?')
+  }else if(!(net>=0))check(null,'Mutfak için net alanı girin.')
+  yes('equipment','İlk yardım dolabı ve yangın söndürücü var mı?')
+  yes('waste','Atık uzaklaştırma, klozet ve sızıntı önlemleri uygun mu?')
+  const sewer=pick('sewer','Atık su bağlantısı',{direct:'Doğrudan kanalizasyon',other:'Diğer çözüm'})
+  if(sewer==='direct')yes('valve','Geri tepme ventili var mı?')
+  if(sewer==='other')review('Kanalizasyona bağlantı imkânını ve alternatif gideri inceleyin.')
+ }
+ group('general','Genel sığınak ve otopark','5|6|10|15|16|Geçici 3','AVM, bölge, genel ve ticari otoparkların zemin altındaki bodrum otoparkları sığınak niteliğinde olmalıdır. Yeni millet bahçelerinde kullanım hesabını da seçin.',true)
+ const site=pick('general','Genel sığınak kapsamı',{none:'Bu kapsamda değil',garage:'AVM / bölge / genel / ticari otopark',park:'Millet bahçesi',metro:'Metro / yeraltı raylı sistem',venue:'Sinema, tiyatro, garaj, çarşı veya pasaj',public:'Diğer genel sığınak'})
+ if(q.kind==='garden'&&site)check(site==='park','Millet bahçesi kapsamı')
+ if(site&&site!=='none'){
+  if(site==='metro')yes('rail',old?'AFAD görüşü, ihtiyaç analizi ve eksiklerin giderimi tamam mı?':'Metro genel sığınak kullanımına uygun projelendirilmiş mi?')
+  if(site==='venue')yes('venue','Yeraltında yapım teşviki ve genel sığınak tedbirleri incelendi mi?')
+  if(site==='garage'||site==='park'&&old){
+   if(pick('below','Yer altında kapalı otopark var mı?')==='yes')yes('suitable','İlgili otopark alanları sığınak niteliğinde mi?')
+  }
+  yes('publicKit','Bataryalı LED, sabit telefon, radyo ve görüntülü iletişim var mı?')
+  yes('access','Anahtar yedekleri ve kesintisiz haberleşme hazır mı?')
+  yes('afad','Yer seçimi, AFAD görüşü ve imar planı uygun mu?')
+  yes('training','Personel, eğitim, tatbikat ve denetim bildirimleri tamam mı?')
+  review('Kart ve anahtar yedeklerini koruma amiri, kolluk, il AFAD ve itfaiye nezdinde kontrol edin. İkaz ve alarm sistemini, hazırlık ve erişimi doğrulayın.')
+  if(old&&site==='garage'&&p.below==='yes')review('Geçici 3 kapsamını doğrulayın. İlgili mevcut alanlarda eksiklerin giderilmesi ve Valiliğe bildirim için son tarih 31.12.2028.')
+ }
+ group('permit','Ruhsat, bakım ve geçiş','1|2|3|4|9|11|12|13|14|17|18|19|20|21|22|23|Geçici 1|Geçici 2','Ruhsat, proje, yapım ve mülkiyet tereddütleri için Çevre, Şehircilik ve İklim Değişikliği Bakanlığından, diğerlerinde İçişleri Bakanlığından yazılı görüş alın.',true)
+ if(transition){
+  review('Geçici 2 yalnız önceki m. 7 içindir. Ruhsat başvurusu, millet bahçesi, 6306 noter sözleşmesi veya kamu ihalesini doğrulayın.')
+ }
+ if(old&&q.kind==='sport'&&min('existingSeats','Mevcut stadyum kapasitesi',1,true)>=5000&&pick('basement','Bodrum var mı?')==='yes')yes('reserve','Rezerv alanlar belirlenip düzenlendi mi?')
+ if(!q.exempt||old||shared&&total>0||net>0){
+  yes('project','Kişi, ölçüler ve yer mimari, statik ve mekanik projelerde mi?')
+  yes('maintenance','Malik veya idare bakım ve giderleri üstlendi mi?')
+  if(pick('phase','Aşama',{permit:'Yapı ruhsatı',built:'Tam / kısmi iskân',use:'Kullanım'})!=='permit'&&p.phase){
+   yes('inspection','Sığınak yapıldı, denetim raporu ve proje iletildi mi?')
+   const days=field('days','İletimden kayda iş günü')
+   check(count68(days)?days<=5:null,'Kayıt · '+f(days)+' / en çok 5 iş günü')
+   yes('register','Valilik bildirimi ve tadilat kayıtları tamam mı?')
+   yes('title','Tapuda ortak alan, satış ve kiralama yasağı sağlanıyor mu?')
+  }
+  if(q.kind==='home'&&pick('car','Konut otoparkı sığınak yerine kullanılacak mı?')==='yes')yes('carOK','Sığınak niteliği, ihtiyaç ve diğer ortak alanlar teyitli mi?')
+  if(pick('dual','Barışta başka ortak kullanımı var mı?')==='yes'){
+   min('vote','Kat malikleri karar oranı (%)',80)
+   if(gapNumber(p.vote)>100)check(false,'Karar oranı %100’ü aşamaz.')
+   yes('notice','Valilik bildirimi ve anında kullanıma uygunluk var mı?')
+   review('m. 13 ve 14 · Bağımsız devir, kiralama ve işlevi bozacak imalat yapılamaz.')
+  }
+ }
+ review('Yerel dosyayı ve özel hükümleri doğrulayın. Aykırılık tebligatından itibaren en geç bir ayda giderim, aksi halde idarece giderim ve bedel tahsili söz konusudur.')
+ if(!old)field('form','Ek-1 saha formunu aç',yes69)
+ if(old||p.form==='yes'){
+  group('form','Ek-1 · Sığınak kontrol formu','Ek-1|Geçici 4|14|16','Mevcut sığınak için saha beyanlarını kaydedin. Yetkili idarenin imzalı formunu, yapı, adres, parsel, malik, ruhsat, iskân ve kullanım bilgilerini ayrıca doğrulayın.',true)
+  const visit=pick('visit','Kontrol',{one:'İlk kontrol',two:'İkinci kontrol'})
+  field('inspectionDate','Kontrol tarihi ve tutanak no','text')
+  if(!p.inspectionDate?.trim())check(null,'Kontrol tarihi ve tutanak gerekli.')
+  if(visit==='two'){
+   field('firstDate','İlk kontrol tarihi','text')
+   if(!p.firstDate?.trim())check(null,'İlk kontrol tarihi gerekli.')
+  }
+  const questions=['Demir kapı ve dik dönüş','Mekanik havalandırma','Koruma ve barış filtreleri','Kişi başı debi','Jeneratör veya kesintisiz güç','Egzoz ayrımı','İnsan gücüyle çalıştırma','Atık uzaklaştırma','Klozet','Kanalizasyon bağlantısı','Geri tepme ventili','Başka amaçla kullanım','Hemen hazır hale getirme','Karar ve izin','Yapısal müdahale']
+  questions.forEach((title,i)=>{
+   const n=i+1
+   if(n===11&&p.f10==='no'||[13,14].includes(n)&&p.f12!=='yes')return
+   const key='f'+n,label=n+' · '+title
+   const answer=pick(key,label,[6,7].includes(n)?{...yes69,na:'Jeneratör yok'}:yes69)
+   if([12,15].includes(n)){
+    if(answer==='yes'){
+     const k=n===12?'purpose':'change'
+     field(k,n===12?'Kullanım amacı':'16 · Yapılan müdahale','text')
+     if(!p[k]?.trim())check(null,'Açıklama gerekli.')
+     else review(label+' · '+p[k])
+    }
+   }else if(answer==='no'&&n===10)review('Kanalizasyon dışı çözümü doğrulayın.')
+   else if(answer&&answer!=='na')check(answer==='yes',label)
+  })
+  min('photos','Form eki fotoğraf adedi',2,true)
+  yes('copies','İki nüsha, imzalar ve yöneticiye teslim tamam mı?')
+  const urgent=pick('urgent','Önceden zorunlu kamu / özel eğitim veya sağlık yapısı mı?')
+  if(urgent==='yes')yes('ready','Eksikler derhal giderildi ve liste ile kapasite AFAD’a iletildi mi?')
+  else if(urgent==='no'){
+   yes('checked','İlk yıl içinde idare kontrolü yapıldı mı?')
+   review('Yapısal olmayan eksikler için en fazla bir yıl süre verilebilir. Süre sonunda m. 14/3 uygulanır.')
+  }
+ }
+ for(const item of rows){
+  item.refs=[...new Set(item.refs.split('|'))]
+  const store=item.local?p:g
+  item.note=store['note_'+item.key]||''
+  if(!linked){item.state='wait';item.lines=[{state:'wait',msg:'Önce güncel Sığınak Yönetmeliğini bağlayın.'}]}
+  item.detail=[...item.lines.map(line=>line.msg+(line.state==='bad'?' (ihlal)':'')),item.note].filter(Boolean).join(' · ')
+ }
+ return rows
+}
+function open69(key){
+ const box=$('refuge69'),item=$('s69-'+key)
+ if(!box)return
+ box.open=true
+ if(item)item.open=true
+ ;(item||box).scrollIntoView({block:'start'})
+}
+function render69(c,ctx){
+ const box=$('refuge69')
+ if(!box)return
+ const p=c.t.refuge69,focus=document.activeElement,key=focus.dataset.s69,caret=focus.selectionStart
+ const opened=new Set([...box.querySelectorAll('details[open]')].map(x=>x.id))
+ const input=document.querySelector('[data-need="shelter"]')
+ input.value=(ctx?ctx.raw:c.t.shelter)??''
+ const parent=input.closest('.sharedData')
+ if(parent){
+  updateShared(parent)
+  if(ctx?.shared)parent.querySelector('summary small').textContent='Ortak net alan'
+ }
+ const button=(action,title)=>'<button type="button" data-act69="'+action+'">'+title+'</button>'
+ const head='<summary>Sığınak Yönetmeliği <small>'+esc(c.id)+' · Ayrıntılı inceleme</small></summary>'
+ if(!ctx){
+  box.innerHTML=head+'<p>Konut dışı ve karma kullanımları, ortak sığınağı, ölçüleri, tesisatı ve Ek-1 kontrollerini bu blok için açın. Kapalıyken konut ön hesabı kullanılır.</p>'+button('start','İncelemeyi başlat')
+  return
+ }
+ const {q,total,linked,shared}=ctx,rows=checks69(c,ctx),f=fmt69
+ const states={ok:'Ön kontrol',review:'İnceleme',wait:'Eksik veri',bad:'İhlal'}
+ function field({key,title,value,opts},local){
+  const attr=' data-s69="'+key+'" data-store69="'+(local?'block':'facility')+'"'
+  return '<label class="field">'+esc(title)+(opts&&opts!=='text'?'<select'+attr+'><option value="">Seçin</option>'+options67(opts,value)+'</select>':
+   '<input'+attr+' value="'+esc(value)+'" '+(opts==='text'?'maxlength="240" placeholder="Açıklama veya belge"':'maxlength="12" inputmode="decimal" placeholder="—"')+'>')+'</label>'
+ }
+ const grid=(a,local)=>'<div class="fields69">'+a.map(x=>field(x,local)).join('')+'</div>'
+ function card(r){
+  const id='s69-'+r.key
+  const regular=r.fields.filter(x=>!x.key.includes('-'))
+  const groups=r.key==='use'&&['mixed','multi'].includes(q.kind)&&(q.period==='new'||q.period==='earlier'&&p.old==='yes')
+  const entry=groups?(p.rows||[]).map((row,i)=>'<div class="part69">'+grid(r.fields.filter(x=>x.key.startsWith(i+'-')),true)+button('remove'+i,'Bölümü kaldır')+'</div>').join('')+button('add','+ Konut dışı bölüm ekle'):''
+  const refs=r.refs.map(x=>/^\d/.test(x)?'m. '+x:x).join(' · ')
+  return '<details id="'+id+'"'+(opened.has(id)?' open':'')+'><summary><span class="tag69 '+r.state+'">'+states[r.state]+'</span>'+r.title+'<small>'+refs+(shared&&!r.local?' · Ortak':'')+'</small></summary>'+
+   '<p>'+r.guide+'</p>'+grid(regular,r.local)+entry+'<div class="lines69">'+r.lines.map(line=>'<div class="'+line.state+'">'+esc(line.msg)+'</div>').join('')+'</div>'+
+   field({key:'note_'+r.key,title:'Pafta / belge notu',opts:'text',value:r.note},r.local)+'</details>'
+ }
+ const count=s=>rows.filter(r=>r.state===s).length
+ const label=!linked?'Yönetmeliği bağlayın':!Number.isFinite(total)?'Hesap bekliyor':total===0&&ctx.people===0?'Muafiyet beyanı':(shared?'Ortak ':'')+f(total)+' m² net'
+ box.innerHTML=head+'<div class="bar69"><div role="status"><b>'+label+(linked&&ctx.people>0?' · '+f(ctx.people)+' kişi':'')+'</b><small>'+rows.flatMap(r=>r.lines).filter(x=>x.state==='bad').length+' ihlal · '+count('wait')+' eksik başlık · '+count('review')+' inceleme</small></div>'+button('stop','İncelemeyi kapat')+'</div>'+
+  '<p>Net alana WC, duş ve mutfak nişi girmez. Sonuçlar proje beyanına dayanır.</p>'+rows.map(card).join('')
+ if(key){
+  const next=box.querySelector('[data-s69="'+key+'"]')
+  next?.focus({preventScroll:true})
+  if(next&&caret!=null)next.setSelectionRange(caret,caret)
+ }
+}
+function edit69(event){
+ const e=event.target,key=e.dataset.s69,action=e.dataset.act69
+ if(step!==11||!(event.type==='click'?action:key))return
+ const c=needsContext(),v=c.m.variant
+ const p=c.t.refuge69??={rows:[],kind:c.home?'home':'',origin:'auto',share:'no'}
+ if(action==='start')p.active=true
+ else if(action==='stop')p.active=false
+ else if(action==='add'){p.rows.push({});p.confirm=''}
+ else if(action?.startsWith('remove')){p.rows.splice(+action.slice(6),1);p.confirm=''}
+ else if(key.includes('-')){
+  const [i,name]=key.split('-')
+  if(name==='type')p.rows[i]={}
+  p.rows[i][name]=e.value
+  p.confirm=''
+ }else if(key==='net69'){
+  if(p.share==='yes')v.sharedNet69=e.value
+  else c.t.shelter=e.value
+ }else{
+  const store=e.dataset.store69==='facility'&&p.share==='yes'?(v.shared69??={}):p
+  store[key]=e.value
+  if(['period','kind','origin','critical','old'].includes(key))p.confirm=''
+ }
+ auditNeeds()
+ if(action==='start')open69('use')
+ if(action==='add')$('refuge69').querySelector('[data-s69="'+(p.rows.length-1)+'-type"]').focus()
+ if(!sampleMode){saveStatus();$('notice').textContent='Kaydedilmemiş değişiklikler'}
+}
+document.addEventListener('input',edit69)
+document.addEventListener('click',edit69)
+const sample69=new WeakSet()
+function example69(){
+ openFourHomes('#a09-a-4-daire-ornek')
+ const c=needsContext()
+ sample69.add(d)
+ fourHomeBlocks.delete(c.m.variant.blocks[0])
+ for(const {u} of c.units)u.roomCount='2'
+ c.t.shelter='102'
+ c.t.refuge69={active:true,period:'new',kind:'mixed',critical:'no',origin:'auto',area:'2200',rows:[{type:'area',size:'1800'}],confirm:'yes',share:'no',credit:'no',
+  height:'2,30',doors:'1',iron:'yes',right:'1',accessible:'yes',place:'inside',wall:'concrete',roof:'concrete',wallCm:'60',roofCm:'60',
+  risk:'low',air:'306',fan:'yes',filterlow:'yes',peace:'yes',power:'ups',extended:'no',comms:'yes',annual:'yes',
+  fw:'1',fb:'1',mw:'1',mb:'1',kitchen:'2,30',sink:'yes',equipment:'yes',waste:'yes',sewer:'direct',valve:'yes',general:'none',
+  project:'yes',phase:'permit',maintenance:'yes',dual:'no',note_area:'Örnek M-03 · Bodrum kat'}
+ drawLand()
+ requestAnimationFrame(()=>{open69('area');$('refuge69').scrollIntoView({block:'start'})})
+}
 function needsPage(){
  const ctx=needsContext()
  if(!ctx)return '<h1>Teknik İhtiyaçlar</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
@@ -14484,7 +15017,8 @@ function needsPage(){
   '<span id="unitNeed'+i+'"></span></div>').join(''):act('stage9','A07’de bağımsız bölüm ekle','link'))+'</section>'+
  panel('parking','Otopark','Otopark Yönetmeliği m. 8/3–5 · Ek-1',f('spaces','Projede araç yeri',null,m.variant.parkingSpaces),'80 m² altı her 3 daireye 1, 80 m²’den 120 m²’ye kadar her 2 daireye 1, 120 m²’den 180 m²’ye kadar daire başına 1, 180 m² ve üstüne 2 yer. Üst sınırlar hariçtir. Yerel artış ve istisnaları teyit edin.')+
  '<details class="box aCard" id="parking68"></details>'+
- panel('shelter','Serpinti sığınağı','Sığınak Yönetmeliği m. 7/a ve 8/a',sharedData('needShelter',f('shelter','Projede net alan (m²)'),!ctx.ready||units.length>=10||d.technical?.shelter!==technicalLaws.find(r=>r.id==='shelter').version),'Her bina ayrı incelenir. 1, 2 ve 3+ odalı konutta sırasıyla 2, 3 ve 4 kişi sayılır. Tuvalet, duş ve mutfak nişi net alana girmez.')+
+ panel('shelter','Serpinti sığınağı','Sığınak Yönetmeliği m. 6–8',sharedData('needShelter',f('shelter','Projede net alan (m²)'),!ctx.ready||units.length>=10||d.technical?.shelter!==technicalLaws.find(r=>r.id==='shelter').version),'Her bina ayrı incelenir. 1, 2 ve 3+ odalı konutta sırasıyla 2, 3 ve 4 kişi sayılır. Tuvalet, duş ve mutfak nişi net alana girmez.')+
+ '<details class="box aCard" id="refuge69"></details>'+
  panel('water','Kullanma suyu deposu','Planlı Alanlar İmar Yönetmeliği m. 4 ve 36',f('water','Projede kullanma suyu (m³)')+f('gravity','Cazibeli akım var mı?',yn),'Günlük tüketim, yangın sistemi ve standartlar ayrıca değerlendirilir. Yangın rezervi kullanım suyuna eklenerek otomatik toplam alınmaz.')+
  panel('fire','Yangın dolabı ve yangın suyu','Binaların Yangından Korunması Hakkında Yönetmelik · m. 4, 19, 92, 94, 96',
  f('system','Sulu söndürme',fireSystems)+
@@ -14998,7 +15532,7 @@ function fourHomeReview(ctx,enabled,pop,weight,sources){
  const panel=$('fourHomeReview')
  if(!panel)return
  const {units,ready,all}=ctx
- if(ctx.m.variant.parking68?.active||!ready||all.length!==1||units.length!==4){panel.replaceChildren();return}
+ if(ctx.t.refuge69?.active||ctx.m.variant.parking68?.active||!ready||all.length!==1||units.length!==4){panel.replaceChildren();return}
  const net=roomNetTotal(units.map(row=>row.u))
  const shelter=enabled('shelter')?'<p><b>Sığınak · Muaf</b> — Binanın tamamı konut ve 4 bağımsız bölüm var. Bu sayı 10’un altında olduğu için sığınak zorunlu değil (m. 7/a).'+
   (Number.isFinite(pop)?' Oda sayısına göre '+pop+' kişi hesaplanır. Bu sayı muafiyeti değiştirmez.':'')+'</p>':''
@@ -15039,17 +15573,26 @@ function auditNeeds(collect){
  const verified=d.planState==='Aykırı hüküm bulunmadığı teyit edildi'
  const paiy=generalPlanApplies()
  const enabled=k=>k==='water'?paiy:technicalLaws.some(r=>r.id===k&&d.technical?.[k]===r.version)
- const tiles=[],needs={}
+ const tiles=[],needs={},refuge=t.refuge69?.active?refuge69(ctx):null
  function result(key,name,amount,symbol,actual,info,issue='',review=''){
-  const {need,detail,warning,known,provided,measure,v,label,verdict,status}=needReading(key,enabled(key),amount,symbol,actual,info,issue,review)
+  let {need,detail,warning,known,provided,measure,v,label,verdict,status}=needReading(key,enabled(key),amount,symbol,actual,info,issue,review)
+  if(key==='shelter'&&refuge){
+   if(need===0){
+    verdict=refuge.people>0?'Mahsup teyidi':'İstisna teyidi'
+    label=refuge.people>0?'Ek alan yok':'Muafiyet beyanı'
+    status='zPending'
+   }
+   if(refuge.shared&&collect&&!refuge.first){needs[key]=need;return}
+   if(refuge.shared)name='Sığınak · Ortak'
+  }
   needs[key]=need
   if(collect)return collect(key,status,name,'Gereken '+label+' · Projede '+(provided?measure(v):'—')+' · '+verdict+' · '+detail+' '+warning)
   const reason=!enabled(key)?(key==='water'?'A02 · PAİY kapsamı':d.technical?.[key]?'Sürümü güncelleyin':'Yönetmeliği bağlayın'):
    key==='fire'?(!t.system?'Sistem seçin':t.system==='none'?'Koşulları teyit edin':!t.hazard?'Tehlike sınıfı seçin':'Debiyi kontrol edin'):
-   key==='parking'&&m.variant.parking68?.active?'Ayrıntılı hesabı inceleyin':key==='parking'&&all.some(b=>!b.ready&&b.id!==id)?'Diğer blokları kontrol edin':
+   key==='shelter'&&refuge?'Sığınak incelemesini açın':key==='parking'&&m.variant.parking68?.active?'Ayrıntılı hesabı inceleyin':key==='parking'&&all.some(b=>!b.ready&&b.id!==id)?'Diğer blokları kontrol edin':
    !ctx.n||ctx.z===null?'A06 · Kat bilgileri':!home?'A08 · Yapı türü':!units.length?'A07 · Bölüm listesi':!ready?'A08 · Liste teyidi':
    key==='parking'?'Brüt alanları kontrol edin':key==='shelter'?'Oda sayılarını kontrol edin':'Yükseklikleri kontrol edin'
-  const hint=warning?'Sistemi kontrol edin':!known?reason:key==='fire'&&need===0?'Yangın dolabı da zorunlu değil':!need?'m. 7/a':!provided?'Proje değeri eksik':review&&status==='zPending'?'Teyit gerekli':'Projede '+measure(v)
+  const hint=warning?'Sistemi kontrol edin':!known?reason:key==='fire'&&need===0?'Yangın dolabı da zorunlu değil':!need?(key==='shelter'&&refuge?verdict:'m. 7/a'):!provided?'Proje değeri eksik':review&&status==='zPending'?'Teyit gerekli':'Projede '+measure(v)
   const title=key==='water'?(kmOn()?'Kullanma suyu · PAİY':'Kullanma suyu deposu'):key==='fire'&&need===0?'Ayrı yangın suyu deposu':name
   tiles.push('<button class="box '+status+'" data-land="needJump'+tiles.length+'">'+title+' · '+(key==='parking'?'Parsel':id)+'<strong>'+label+'</strong><span>'+hint+'</span></button>')
   $('check-'+key).innerHTML='<div class="aLine '+status+'"><b>Gereken<small>'+label+'</small></b><span>Projede<small>'+(provided?measure(v):'—')+'</small></span><strong>'+verdict+'</strong></div><p>'+detail+'</p>'+(warning?'<div class="needWarn">'+warning+'</div>':'')
@@ -15058,10 +15601,7 @@ function auditNeeds(collect){
  const knownNet=u=>roomNet([u]).total
  const parking=demand68(ctx,parkingDemand(all)),{sources,bandFor,weight,required,missing,parts}=parking
  if(!collect)render68(ctx,parking)
- const people=({u,rooms})=>{
-  const n=u.roomCount?.trim()?gapNumber(u.roomCount):rooms
-  return Number.isInteger(n)&&n>0?Math.min(n+1,4):NaN
- }
+ const people=people69
  units.forEach((row,i)=>{
   const {calc,manual,conflict}=sources.get(row.u)
   const error=(home||m.variant.parking68?.active&&row.u.kind==='home')&&conflict
@@ -15083,7 +15623,9 @@ function auditNeeds(collect){
  const outside68=m.variant.parking68?.active&&['next','block','remote','paid','sit'].includes(m.variant.parking68.way)
  result('parking','Otopark',required,'araç',m.variant.parkingSpaces,missing.length?'Eksik bilgi veya kapsam kontrolü gerekiyor. '+missing.join(', '):parts.join(' + ')+' → '+required+' araç. Kesirler parsel toplamında yukarı yuvarlandı.'+(outside68?' Parsel dışı tahsisi ayrıca inceleyin.':''),'',outside68?'Tahsis belgeleri':'')
  const count=units.length,pop=units.reduce((s,row)=>s+people(row),0)
- result('shelter','Sığınak',!ready?NaN:count<10?0:pop,'m²',t.shelter,!ready?note:count<10?count+' konut · 10 bağımsız bölümün altında.':Number.isFinite(pop)?count+' konut · '+pop+' kişi × 1 m² net alan.':'Eksik oda sayılarını tamamlayın.')
+ if(!collect)render69(ctx,refuge)
+ if(refuge)result('shelter','Sığınak',refuge.total,'m²',refuge.raw,esc(refuge.summary),'',refuge.q.reviews.length?'Teyit gerekli':'')
+ else result('shelter','Sığınak',!ready?NaN:count<10?0:pop,'m²',t.shelter,!ready?note:count<10?count+' konut · 10 bağımsız bölümün altında.':Number.isFinite(pop)?count+' konut · '+pop+' kişi × 1 m² net alan.':'Eksik oda sayılarını tamamlayın.')
  const height=gapNumber(t.height),very=h>51.5||height>60.5,high=h>21.5||height>30.5
  const base=very?30:high?15:3,extra=Math.max(0,count-10)*0.5
  const waterOK=ready&&height>0&&h>0
@@ -15122,6 +15664,7 @@ document.addEventListener('input',ev=>{
  if(key==='kmParking')m.variant.kmParking=el.value
  else if(key==='spaces')m.variant.parkingSpaces=el.value
  else if(key==='built')m.variant.parkingBuilt=el.value
+ else if(key==='shelter'&&t.refuge69?.active&&t.refuge69.share==='yes')m.variant.sharedNet69=el.value
  else if(key.startsWith('gross')){units[+key.slice(5)].u.gross=el.value;$('reuseInfo').textContent=''}
  else if(key.startsWith('rooms'))units[+key.slice(5)].u.roomCount=el.value
  else t[key]=el.value
@@ -18597,13 +19140,30 @@ function collectReview(pairs,cross=crossMode,summary){
       Object.assign(items.at(-1),{park68:item.key,refs67:item.ref.split('|').map(ref=>({id:'parking',ref}))})
      }
     }
+    const block69=block.needs?.refuge69?.active?needsContext():null
+    const q69=block69&&refuge69(block69)
+    if(q69){
+     for(const item of checks69(block69,q69)){
+      if(!item.local&&!q69.first)continue
+      needs(item.state,'Sığınak · '+(q69.shared&&!item.local?'Ortak · ':'')+item.title,esc(item.detail))
+      Object.assign(items.at(-1),{shelter69:item.key,refs67:item.refs.map(ref=>({id:'shelter',ref}))})
+     }
+    }
     const checks=auditNeeds((key,s,name,detail)=>{
      if(key==='karaman')needs(s,name,detail)
+     else if(key==='shelter'&&q69){
+      needs(status(s),name,detail)
+      Object.assign(items.at(-1),{shelter69:q69.shared?'joint':'use',refs67:['7','8/a',q69.q.ref].filter((x,i,a)=>a.indexOf(x)===i).map(ref=>({id:'shelter',ref}))})
+     }
      else if(key!=='parking'||!j)(key==='parking'?source(9):needs)(status(s),name,detail)
     })
     if(checks){
      if(!j)law(source(9),checks.parking)
-     law(needs,checks.shelter)
+     law(needs,q69&&!q69.first?checks.shelter.slice(1):checks.shelter)
+     if(q69&&q69.first){
+      const areaRow=items.findLast(x=>x.stage===9&&x.block===id&&x.title.includes('36/1'))
+      if(areaRow)Object.assign(areaRow,{shelter69:q69.shared?'joint':'use',refs67:[{id:'statute',ref:'36/1'},{id:'shelter',ref:'7'},{id:'shelter',ref:'8/a'}]})
+     }
     }
     const ctx=fireContext(),keys=Object.keys(ctx.schedule).map(Number)
     if(profile67(ctx)==='old'){
@@ -18705,6 +19265,7 @@ function openFinding(r){
   if(target.i>=0)view[target.page]=target.i
  }
  drawLand()
+ if(step===11&&r.shelter69)open69(r.shelter69)
  if(step===11&&r.park68)open68(r.park68)
  if(step===12&&focusRow.auditKey67)open67(focusRow.auditKey67)
  if(step===12&&focusRow.buildingGroup!=null&&$('building62')){
@@ -19797,8 +20358,8 @@ const scopeHeadings={
   "Sığınakların tapuya tescili",
   "Yapı ruhsat ve kullanma izinlerinin verilmesi",
   "Genel sığınak alanlarına ilişkin hususlar",
-  "Başlık doğrulanacak",
-  "Başlık doğrulanacak",
+  "Hazırlık, alarm ve eğitim",
+  "Yeni kamu yapıları",
   "Sorumlu makam",
   "Görüş alma",
   "Cezai hüküm",
@@ -20071,7 +20632,6 @@ function scopeCatalog(){
    47:'A08 ve A10 kapı eni, yüksekliği, eşik, açılma yönü ve donanım. Yeni konut kapsamı. Mekân yükünü ve kapı beyanlarını doğrulayın.',
    48:'A10 konut koşulları. Karma kullanım ve mevcut binalar ayrıca incelenir.'
   },
-  shelter:{7:'A09 yalnız konutta bağımsız bölüm sayısına göre ihtiyaç. Karma kullanımlar ayrıca incelenir.',8:'A09 kişi sayısı ve ayrılan net alan. Sığınağın net yüksekliği, havalandırması ve donanımı ayrıca incelenir.'},
   rural:{19:'A02 yerleşik alan oturum kontrolü. Parsel ve derinlik koşulları idareyle incelenir.',51:'Köy yerleşik alanında kullanım ve taban alanı ön kontrolü.'}
  }
  const fireIndex=new Map()
@@ -20093,6 +20653,9 @@ function scopeCatalog(){
   topics.forEach((title,i)=>{
    const n=i+1,info=checks[doc]?.[n]
    if(doc==='fire')fireEntry(n,title,n===18?'Karma kullanım için bölüm, kat ve bina düzeyinde ayrım ve kaçış ön kontrolü.':info)
+   else if(doc==='shelter')add(doc,n,title,[6,7,8,10,12,14].includes(n)?'partial':'expert','A09 · '+[
+    'Kullanım ve sığınak türü','Uygulama alanı','3194 m. 36 ve 44','Tanım ve belge','Özel ve genel sığınaklar','Konum, TAKS, emsal ve kritik birimler','Bina bazında yükümlülük ve ortak alan','Net alan, kişi, ölçüler, hijyen ve tesisat','Malik ve idare giderleri','Millet bahçesi ve otopark','Özel kanunlar ve denetim','Beş iş günü ve bildirim','Ortak mülkiyet ve devir yasağı','Proje, iskân ve beşte dört kararı','Plan ve AFAD görüşü','Donanım, eğitim ve ikaz','Yeni kamu yapıları','Ruhsat ve denetim yetkisi','Yazılı görüş','Yaptırım ve giderim','Kaldırılan hükümler','Yürürlük','Yürütme'
+   ][i]+'.')
    else if(doc==='parking')add(doc,n,title,[4,5,6,8,10,12].includes(n)?'partial':'expert','A09 · '+[
     'Yerleşim, plan ve ruhsat kapsamını teyit edin.','3194 m. 37 ve 44 dayanağını inceleyin.','Otopark türü ve kullanım sınıfını teyit edin.','Engelli, bisiklet, giriş ve dış tahsis.','Park ölçüleri, bahçe, rampa ve şarj.','Kapasite, elektrikli araç ve işletme.','Aktarma mesafesi ve araç türü beyanı.','Ek-1 karma kullanım ve yerel karar.','Beş yıllık imar programı.','Ruhsat, iskân ve riskli parsel.','Amaç dışı kullanım denetimi.','Birim bedel ve peşinat.','Hesabın harcama amacı ve denetimi.','Önceki mevzuat ve geçiş.','Yetkili idare teyidi.','Yürürlük ve ruhsat tarihi.','Bakanlık ve uygulama yetkisini inceleyin.'
    ][i])
@@ -20115,7 +20678,9 @@ function scopeCatalog(){
  for(const [doc,no,title,note] of [
   ['shelter','8/a','Sığınağın net yüksekliği','A06 kat yüksekliği yerine sığınağın bitmiş net yüksekliğini ölçün.'],
   ['shelter','7/b–c','Konut dışı ve karma kullanım','Kullanım türüne göre zorunluluğu ayrıca inceleyin.'],
- ])add(doc,no,title,'missing',note)
+ ])add(doc,no,title,'partial',note)
+ ;['Önceki başvurular','Önceki m. 7 talebi','Mevcut genel alanlar','Denetim ve eksiklikler'].forEach((title,i)=>add('shelter','Geçici '+(i+1),title,'expert','A09 · '+title+' için tarih ve belge incelemesi.'))
+ add('shelter','Ek-1','Sığınak kontrol formu','partial','A09 · 16 saha kalemi, imza, nüsha ve fotoğraf kontrolü.')
  add('access','TS 9111','Bina içinde erişilebilir güzergâh','expert','A08 rampa ölçülerinin yanında sahanlık, koruma ve kesintisiz erişimi paftadan doğrulayın.')
  add('access','TS 12576','Bina dışından girişe erişim','expert','A03 ve A09 park yeri, transfer alanı ve giriş bağlantısını inceleyin. Standartların tam metin taraması bekliyor.')
  for(const s of statuteIndex){
@@ -20138,6 +20703,11 @@ function scopeCatalog(){
 }
 // A11 temel sonuçları kaynaklaştırılır. A12 pafta ve çapraz satırları ikinci kez sayılmaz.
 function scopeMatch(ref){
+ if(ref.id==='shelter'){
+  if(ref.ref==='8/a')return ['8','8/a']
+  if(ref.ref==='7/b–c')return ['7','7/b–c']
+  if(ref.ref.startsWith('Geçici '))return [ref.ref]
+ }
  if(ref.id==='parking'&&ref.ref==='5/1-j')return ['5','5/1-j']
  if(ref.id==='parking'&&ref.ref.startsWith('Geçici '))return [ref.ref]
  if(ref.id==='fire'&&/^(167\/[ABC]|Geçici [1-4])$/.test(ref.ref))return [ref.ref]
@@ -21448,6 +22018,7 @@ function localTarget(r){
  return {kmx:fields.find(([re])=>re.test(t))?.[1]||({out:'depth',roof:'style',unit:'has'})[v.page],selector:'#kxFields [data-kmx]'}
 }
 function sourceTarget(r,pointer){
+ if(r.shelter69)return {selector:'#s69-'+r.shelter69}
  const t=r.title,dsc=r.detail,meta=findingFields.get(r)||{}
  const firstBlank=root=>Array.from(root.querySelectorAll('[data-key]')).find(x=>!x.value.trim()||x.value==='Bilinmiyor')
  switch(r.stage){
@@ -21673,6 +22244,7 @@ function openWork({r,p}){
    {step:6,selector:'[data-land=choose0]'}:sourceTarget(r,p)
   step=target.step||r.stage+2
   drawLand()
+  if(step===11&&r.shelter69)open69(r.shelter69)
   if(target.edge!=null&&edges[target.edge])selectEdge(target.edge)
   if(target.edit)pick('[data-edit="'+target.edit+'"][aria-expanded=false]')?.click()
   const fields=['key','z','room','arch','kmx','need','escape','permit']
@@ -21876,7 +22448,7 @@ else if(step===8){if(d.building)auditLevels(true)}
 else if(step===7){if(d.building)auditBlocks()}
 else if(step===6)compareSetup()
 else if(step>1)update()
-if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?(sampleMode&&buildingSamples.has(d)?'#a10-bina-ornek':sampleMode&&exitExamples.has(d)?'#a10-kapi-ornek':'#a10'):step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11&&sampleMode&&sample68.has(d)?'#a09-otopark-ornek':step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
+if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?(sampleMode&&buildingSamples.has(d)?'#a10-bina-ornek':sampleMode&&exitExamples.has(d)?'#a10-kapi-ornek':'#a10'):step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11&&sampleMode&&sample69.has(d)?'#a09-siginak-ornek':step===11&&sampleMode&&sample68.has(d)?'#a09-otopark-ornek':step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
 document.querySelectorAll(step===8?'.zPage .sharedData':'main.land .sharedData').forEach(updateShared)
 saveStatus()
 if(scroll)window.scrollTo(0,0)
@@ -22475,7 +23047,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a09-siginak-ornek')return example69();if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -22931,7 +23503,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a09-siginak-ornek')return example69();if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -22950,7 +23522,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.68'
+const mimVersion='1.9.69'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
