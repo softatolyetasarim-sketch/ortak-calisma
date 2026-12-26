@@ -2228,8 +2228,11 @@ main.land:has(.workBack){padding-bottom:90px}
 #repeatDoors p,#repeatFloor p{font-size:14px;line-height:1.5}
 #repeatFloor .grossTargets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #repeatFloor .grossTargets label{margin:0;padding:10px;background:#edf6f3;border-radius:8px;font-size:14px}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.77</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.77 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+.doorLink78{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#e6f4ef;color:#12594e;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.doorLink78 small{flex-basis:100%}
+#escape4 select{max-width:100%;min-width:0}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.78</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.78 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -14963,7 +14966,7 @@ function needsContext(readOnly=false){
   const scope=archScope(a,m.blocks[j])
   const home=m.blocks[j].use.trim().toLocaleLowerCase('tr')==='konut'&&(scope==='res'||scope==='single'&&units.length===1)&&units.every(({u})=>u.kind==='home')
   const ready=valid&&home&&units.length>0&&a.countKnown==='yes'
-  return {id:block.id,schedule:floors,t:readOnly?(block.needs||{}):(block.needs??={}),a,units,home,ready,n,z,h:n?Math.round((top-zVal(e.datum))*1e8)/1e8:NaN}
+  return {id:block.id,doorGroups:block.rooms?.byFloor,schedule:floors,t:readOnly?(block.needs||{}):(block.needs??={}),a,units,home,ready,n,z,h:n?Math.round((top-zVal(e.datum))*1e8)/1e8:NaN}
  })
  return {all,...all[index],m,index}
 }
@@ -16758,12 +16761,72 @@ function fireSource(ctx){
   '<p>'+esc(detail)+'</p><small>Kaçış mesafesi A09 sistem seçimine göre hesaplanır. Tesisat tasarımı ayrıca incelenir.</small></details></div>'+(warning?'<p class="needWarn">'+esc(warning)+'</p>':'')+'</section>'
 }
 // BYKHY 47 · Ölçüler seçilen A08 kaydından canlı okunur.
+
+// A08 owns measurements. Persist only a source key within this block and floor.
 function exitSources(c){
- const sources=new Map([['entry',{label:'Bina girişi',door:c.a.entry}]])
- for(const {u,k} of c.units)if(+k===c.floor)
-  sources.set('bb'+u.id,{label:'BB '+u.id+' '+(u.name||''),door:u.door})
+ const sources=new Map()
+ if(c.floor===0||c.data.old_doorSrc==='entry'||c.data.exitDoors?.some(x=>x.src==='entry'))
+  sources.set('entry',{label:'Bina girişi',door:c.a.entry,index:0})
+ const units=c.doorGroups?.[c.floor]?.units||c.units.filter(({k})=>+k===c.floor).map(({u})=>u)
+ for(const u of units){
+  const common=u.kind==='common',label=(common?'Ortak alan ':'BB ')+u.id+' '+(u.name||'')
+  if(!common)sources.set('bb'+u.id,{label:label.trim(),door:u.door,u,index:1})
+  u.items.forEach((room,i)=>{
+   if(room.door?.present!=='yes')return
+   const id=/^[0-9a-f]{32}$/.test(room.exitId78)?room.exitId78:'pick'+i
+   sources.set('room'+u.id+'_'+id,{label:label.trim()+' · '+(i+1)+'. '+roomRules[room.type][0],door:room.door,u,room,index:i+(common?1:2)})
+  })
+ }
  return sources
 }
+function bindExit(c,key){
+ const src=exitSources(c).get(key)
+ if(!src?.room||!key.includes('_pick'))return key
+ // Row numbers can change when another room is removed.
+ src.room.exitId78=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+ return 'room'+src.u.id+'_'+src.room.exitId78
+}
+function exitLink(c,sources,x,i,field,old=false){
+ const options={own:'Ayrı kapı'}
+ const dims=d=>esc(d?.width||'—')+' × '+esc(d?.height||'—')+' cm'
+ const entries=[]
+ for(const [key,item] of sources){
+  if(key==='entry'&&c.floor!==0&&x.src!==key)continue
+  options[key]='A08 · '+esc(item.label)+' · '+dims(item.door)
+  if(!item.room)entries.push(key)
+ }
+ const single=old||!(c.data.exitDoors?.length>1||x.role&&x.role!=='space')
+ const candidate=!x.src&&!x.width&&!x.height&&!x.sill&&single&&entries.length===1&&entries[0]
+ const proposed=candidate&&sources.get(candidate).door
+ const auto=proposed&&(proposed.width||proposed.height)?candidate:''
+ const key=x.src||auto,src=sources.get(key)
+ const pick=field(old?'doorSrc':'src','Ölçü kaynağı',options)
+ if(!key||key==='own')return pick+(!key&&entries.length>1?'<small>Birden fazla giriş var. Paftadaki kapıyı seçin.</small>':'')
+ if(!src)return pick+'<small class="zBad">A08 kapısı bulunamadı. Ölçüler kullanılmıyor. Kaynağı yeniden seçin.</small>'
+ const d=src.door,tag=old?'old':i
+ return pick+'<div class="doorLink78"><strong>'+(auto?'Otomatik öneri':'A08')+' · '+esc(src.label)+'</strong>'+
+  '<span>'+dims(d)+(old?'':' · Eşik '+({yes:'var',no:'yok'}[d?.sill]||'belirsiz'))+'</span>'+
+  (auto?'<small>Paftadaki kaçış kapısı buysa doğrulayın. Kontrol onaydan sonra çalışır.</small><button type="button" class="btn" data-match78="'+tag+'" data-source78="'+auto+'">Eşleşmeyi doğrula</button>':'')+
+  '<button type="button" class="link" data-open78="'+key+'">A08’de ölçüyü aç</button></div>'
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-match78],[data-open78]')
+ if(!btn||step!==12)return
+ const c=fireContext(),{open78,match78,source78}=btn.dataset
+ const src=exitSources(c).get(open78||source78)
+ if(!src)return
+ if(open78){
+  if(src.u)c.store.byFloor[c.floor].selected=src.u.id
+  step=10
+  drawLand()
+  focusRoomDoor(src.index)
+  return
+ }
+ if(match78==='old')c.data.old_doorSrc=source78
+ else (c.data.exitDoors??=[{}])[+match78].src=source78
+ exitRefresh(0)
+ if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
+})
 function exitFields(c,f,yn){
  const {data:v,floor}=c
  const sources=exitSources(c)
@@ -16773,14 +16836,10 @@ function exitFields(c,f,yn){
  if(v.doorScope!=='yes')return scope
  return scope+(list.length?list:[{}]).map((x,i)=>{
   const field=(key,label,opts)=>f(key,label,opts,x).replace('data-escape=','data-exit="'+i+'" data-door47=')
-  const src=sources.get(x.src),door=src?.door
-  const options={own:'Ayrı kapı'}
-  for(const [key,item] of sources)options[key]='A08 · '+esc(item.label)
   const special=['stair','hall'].includes(x.role)
   return '<fieldset class="exitDoor"><legend>K'+(i+1)+'</legend>'+
-   field('src','Ölçü kaynağı',options)+
-   (x.src==='own'?field('width','Net en (cm)')+field('height','Net yükseklik (cm)')+field('sill','Eşik var mı?',yn):
-    x.src?'<small>'+(src?'A08 · '+esc(door?.width||'—')+' × '+esc(door?.height||'—')+' cm · Eşik '+({yes:'var',no:'yok'}[door?.sill]||'belirsiz'):'Kaynak yok, yeniden seçin.')+'</small>':'')+
+   exitLink(c,sources,x,i,field)+
+   (x.src==='own'?field('width','Net en (cm)')+field('height','Net yükseklik (cm)')+field('sill','Eşik var mı?',yn):'')+
    (x.src==='entry'?'' :field('leaf','Kanat',{single:'Tek',double:'Çift'}))+
    field('role','Kapı işlevi',{space:'Mekân çıkışı',stair:'Kaçış merdiveni',hall:'Yangın güvenlik holü',corridor:'Kaçış koridoru',other:'Diğer kaçış kapısı'})+
    field('ordinary','Dönel kapı ve turnike dışında mı?',yn)+
@@ -16816,7 +16875,7 @@ function exitChecks(c,row,test,wait,people){
    if(used.has(x.src))wait('47',label+'Kaynak','Aynı A08 kapısını iki kez saymayın.')
    used.add(x.src)
   }
-  if(d)row('47/1',label+'Kaynak',x.src==='own'?'Ayrı kapı':x.src==='entry'?'A08 · Bina girişi':'A08 · BB '+Number(x.src.slice(2)))
+  if(d)row('47/1',label+'Kaynak',x.src==='own'?'Ayrı kapı':x.src==='entry'?'A08 · Bina girişi':x.src.startsWith('room')?'A08 · '+(src.u.kind==='common'?'Ortak alan ':'BB ')+Number(src.u.id)+' · '+(src.u.items.indexOf(src.room)+1)+'. '+roomRules[src.room.type][0]:'A08 · BB '+Number(x.src.slice(2)))
   if(!d)wait('47/1',label+'Ölçü kaynağı','A08 kapısını kontrol edin veya ayrı kapı seçin.')
   else{
    const leaf=x.src==='entry'?d.leaf:x.leaf
@@ -16878,6 +16937,13 @@ function exitDemo(){
  const c=fireContext()
  Object.assign(c.a.entry,{leaf:'double',wide:'100',sill:'yes'})
  Object.assign(c.data,{people:'51',doorScope:'yes',doorsComplete:'yes',exitDoors:[{src:'entry',role:'space',ordinary:'yes',load:'51',direction:'no',clear:'no',manual:'yes',ground:'no',force:'115'}]})
+ if(new URLSearchParams(location.search).get('eslesme')==='1'){
+  c.store.floor=1
+  const upper=fireContext()
+  upper.units.find(({k})=>+k===1).u.door={width:'79',height:'210',sill:'no'}
+  Object.assign(upper.data,{doorScope:'yes',exitDoors:[{role:'space',leaf:'single'}]})
+  fireFull.add(d)
+ }
  drawLand()
  requestAnimationFrame(()=>$('escape4')?.scrollIntoView())
 }
@@ -17227,14 +17293,18 @@ function existingCards(c,card,f,yn){
   ask('home','Konut mu?')+ask('direct','Lobi, koridor veya holden geçmeden merdivene giriliyor mu?')+
   ask('pressure','Merdiven basınçlandırılıyor mu?')+ask('hall','Yangın güvenlik holü var mı?'))+
  card(4,'Kaçış yolu kapısı','Bir kapı için temiz ölçüleri girin. Açılma yönünde mekân yükü, panik düzeneğinde kat yükü esas alınır.',
-  field('doorWidth','Temiz en (cm)')+field('doorHeight','Temiz yükseklik (cm)')+field('force','Açma kuvveti (N)')+
+  exitLink(c,exitSources(c),{src:c.data.old_doorSrc,width:c.data.old_doorWidth,height:c.data.old_doorHeight},0,field,true)+
+  (!c.data.old_doorSrc||c.data.old_doorSrc==='own'?field('doorWidth','Temiz en (cm)')+field('doorHeight','Temiz yükseklik (cm)'):'')+field('force','Açma kuvveti (N)')+
   field('load','Mekân kullanıcı yükü')+ask('direction','Kaçış yönüne açılıyor mu?')+ask('manual','Kilitsiz ve elle açılıyor mu?')+
   ask('ordinary','Dönel kapı ve turnike dışında mı?')+ask('closing','Kendiliğinden kapanıyor ve görevli girişine izin veriyor mu?')+
   ask('stair','Kaçış merdiveni kapısı mı?')+ask('ground','Merdivenden güvenli zemine çıkış mı?')+
   ask('panic','Panik kolu veya eşdeğeri var mı?')+field('resist','Merdiven kapısı dayanımı (dk)')+ask('smoke','Merdiven kapısı duman sızdırmaz mı?'))
 }
 function existingChecks(c,groups){
- const v=c.data, val=k=>v['old_'+k], num=k=>gapNumber(val(k))
+ const v=c.data,linkedDoor=v.old_doorSrc&&v.old_doorSrc!=='own'
+ const door=linkedDoor?exitSources(c).get(v.old_doorSrc)?.door:null
+ const val=k=>linkedDoor&&k==='doorWidth'?door?.width:linkedDoor&&k==='doorHeight'?door?.height:v['old_'+k]
+ const num=k=>gapNumber(val(k))
  const count=k=>Number.isSafeInteger(num(k))&&num(k)>=0?num(k):NaN
  const people=count('people')||NaN
  const notes='Mevcut bina · BYKHY Onuncu Kısım. Ruhsat, kullanım değişikliği, özel hükümler ve güncel metin idareyle doğrulanmalıdır. Kat başına bir merdiven ve bir kapı incelenir.'
@@ -18874,7 +18944,7 @@ document.addEventListener('input',ev=>{
   const v=fireContext().data
   const item=(v.exitDoors??=[{}])[+exit]
   if(!item)return
-  item[door47]=ev.target.value
+  item[door47]=door47==='src'?bindExit(fireContext(),ev.target.value):ev.target.value
   if(['src','role','same'].includes(door47))exitRefresh(exit)
   else auditFire()
   if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
@@ -18887,7 +18957,8 @@ document.addEventListener('input',ev=>{
  if(key==='scope'&&fire.scope!==ev.target.value)delete fire.part10
  if(key==='floor'){fireEditor=null;store.floor=Number(ev.target.value)}
  else (['scope','adjust','adjusted','part10','plan66','divide66','protect66'].includes(key)?fire:['common66','width66','count66','share66'].includes(key)?root66||data:data)[key]=ev.target.value
- if(key==='doorScope'||key==='continues')exitRefresh(0)
+ if(key==='old_doorSrc')data[key]=bindExit(fireContext(),data[key])
+ if(key==='doorScope'||key==='continues'||key==='old_doorSrc')exitRefresh(0)
  else if(['floor','source','adjust','scope','plan66','part10'].includes(key))drawLand(false)
  else auditFire()
  if(!sampleMode)$('notice').textContent='Kaydedilmemiş değişiklikler'
@@ -19309,7 +19380,9 @@ document.addEventListener('input',event=>{
   else $('rmIdentity').querySelector('h2').textContent=value.trim()||'Adsız kayıt'
  }else{
   const row=event.target.closest('.rmRow')
-  bb.items[+row.dataset.rindex][key]=value
+  const changedRoom=bb.items[+row.dataset.rindex]
+  if(key==='type'&&changedRoom.type!==value)delete changedRoom.exitId78
+  changedRoom[key]=value
   if(key==='type'){
    row.querySelector('.rmRead').textContent=roomRules[value][0]
    row.querySelector('[data-room="width"]').parentElement.firstChild.textContent=value==='hall'?'Genişlik (m)':'Dar kenar (m)'
@@ -25057,7 +25130,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.77'
+const mimVersion='1.9.78'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){

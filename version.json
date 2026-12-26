@@ -1,1 +1,1 @@
-{"version": "1.9.77", "sha256": "4c528d8b3aff30f1a0878909d7fb174ed20d5893cb540031409377e32b2df5c6", "notes": "A07 · Tip katı birden fazla boş kata aktarın. A08 · Aynı mahal düzenindeki dairelerin boş kapılarına ölçüleri taşıyın."}
+{"version": "1.9.78", "sha256": "d0146c8baad7f5f20874ff2701f7ff45840ad5197d11ad8bccb67b815ad45197", "notes": "A10 · Kaçış kapılarında A08 ölçülerini kullanın. Tek giriş önerisini paftadan doğrulayın."}
