@@ -2108,8 +2108,32 @@ main.land:has(.workBack){padding-bottom:90px}
 #building62 .field,#building62 select{min-width:0;max-width:100%}
 #count62{display:block;color:#945319;font-size:14px;margin-top:6px}
 #review62 summary{color:#076963}
-</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.67</button></div>
-<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.67 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
+#parking68{overflow-wrap:anywhere;scroll-margin-top:90px}
+#parking68 summary{font-size:15px;cursor:pointer;font-weight:700;padding:12px 0}
+#parking68>summary{font-size:18px}
+#parking68 summary small{margin-left:10px;color:#526979;font-weight:500}
+#parking68 details{border-top:1px solid #dce5ee;margin-top:12px;scroll-margin-top:90px}
+#parking68 details[open]{padding-bottom:12px}
+#parking68 .grid68{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:12px 0}
+#parking68 .field,#parking68 select,#parking68 input{width:100%;min-width:0;max-width:100%}
+#parking68 .use68{background:#f3f7fb;padding:4px 14px 14px;border-radius:12px;margin:10px 0}
+#parking68 .lines68{display:grid;gap:5px;margin:12px 0;font-size:14px}
+#parking68 .lines68 div:not(.bad,.ok,.wait),.pill68{padding:7px 10px;border-radius:8px;background:#eff4fa;color:#355577}
+#parking68 .pill68{display:inline-block;font-size:12px;margin-right:10px}
+#parking68 .bad{color:#a02724;background:#ffefec}
+#parking68 .ok{color:#06614e;background:#e6f6f1}
+#parking68 .wait{color:#905300;background:#fff4da}
+#parking68 .bar68{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#153f55;color:white;border-radius:12px;padding:14px;margin-bottom:10px}
+#parking68 .bar68 button{margin-left:auto;background:#fff;color:#153f55}
+#parking68 .lines68>div{padding:9px 12px;border-radius:8px;line-height:1.45}
+#parking68 button{padding:9px 14px;min-height:40px;background:#e5f4f2;color:#006760;border-radius:9px;cursor:pointer}
+#parking68 button:hover{background:#d7efeb}
+#parking68 .bar68 button{background:#ffffff18;border:1px solid #ffffff66;color:white}
+#parking68 .bar68 button:hover{background:#ffffff30}
+#parking68 .use68 button{color:#922c25;background:#ffebe6}
+#parking68 details>summary small{display:block;margin-top:4px}
+</style><dialog id="projectDialog" aria-labelledby="projectHeading"></dialog><div id="mimBar"><b>YGDS Mimari Tasarım</b><button id="mimOpen">Sürüm 1.9.68</button></div>
+<dialog id="mimDialog" aria-labelledby="mimTitle"><h2 id="mimTitle">Mimari Tasarım güncellemeleri</h2><p>Yüklü sürüm 1.9.68 · A01–A12</p><p role="status" id="mimStatus"></p><p>Güncelleme sırasında açık proje bu sekmede korunur. Kütüphanede açık düzenlemeleri önce kaydedin. Taslaklar sekme kapandığında silinir.</p><button class="primary" id="mimApply" hidden>Güncellemeyi uygula</button><button class="btn" id="mimCheck">Yeniden denetle</button><button class="link" id="mimClose">Kapat</button></dialog><div id="content"></div><dialog id="dlg"></dialog><script>/* polygon-clipping 0.15.7
 The MIT License (MIT)
 
 Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
@@ -9184,7 +9208,7 @@ const sources=()=>[
  {title:lawFields[0][2][1],area:'Türkiye · Plansız alan',version:'17.10.2024 · Sürüm 8',article:'m. 2–5, 19, 46–47, 51–52 ve 63',detail:'Plansız alanlarda konum, kullanım, taban alanı ve yükseklik ön kontrolü. Üst ölçekli planı A02’de doğrulayın.',law:lawFields[0][2][1]},
  ...references]
 const technicalLaws=[
- {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 5 ve 8',detail:'Bina ve parsel otoparklarının düzeni, kullanım türüne göre otopark ihtiyacı.',slug:'otopark-yonetmeligi-7'},
+ {id:'parking',name:'Otopark',title:'Otopark Yönetmeliği',rg:'22.02.2018 / 30340',version:'27.12.2025',article:'m. 1–17 · Ek-1',detail:'Kullanım, kapasite, ölçüler, şarj, ruhsat, tahsis ve bedel ön kontrolleri.',slug:'otopark-yonetmeligi-7'},
  {id:'fire',name:'Yangın',title:'Binaların Yangından Korunması Hakkında Yönetmelik',rg:'19.12.2007 / 26735',version:'01.07.2025 – 31.12.2027',article:'m. 1–171 ve ekler',detail:'A10 blok ve kat ön kontrolleri, tesisat, işletme ve belge incelemeleri.',slug:'binalarin-yangindan-korunmasi-hakkinda-yonetmelik-2007-12937'},
  {id:'shelter',name:'Sığınak',title:'Sığınak Yönetmeliği',rg:'25.10.1988 / 19910',version:'07.11.2025',article:'m. 7 ve 8',detail:'Serpinti sığınağı gereken yerler, sığınak özellikleri ve yapım koşulları.',slug:'siginak-yonetmeligi'}
 ]
@@ -9361,6 +9385,7 @@ function needChecks(ctx,needs){
   const actual=gapNumber(raw),prefix='Gereken '+required+' '+unit+' · '
   if(!(actual>=0)||unit==='araç'&&!Number.isSafeInteger(actual))return check('wait',prefix+missing)
   const detail=prefix+'Bildirilen '+lawNumber(actual)+' '+unit+' · '
+  if(unit==='araç'&&actual<required&&v.parking68?.active&&['next','block','remote','sit','paid'].includes(v.parking68.way))return check('review',detail+'Parsel dışı tahsis ve belgeleri A09’da inceleyin.')
   return actual<required?check('bad',detail+lawNumber(required-actual)+' '+unit+' eksik.'):
    check('ok',detail+(actual===required?'Tam sınırda.':lawNumber(actual-required)+' '+unit+' fazla.'))
  }
@@ -14012,6 +14037,408 @@ function technicalAction(r){
  const action=linked?'Bağlantıyı kaldır':version?'Sürümü güncelle':'Yönetmeliği bağla'
  return state+' · '+r.version+' · '+techLink(r)+' '+act('tech-'+r.id,action,'link')
 }
+// Ek-1 · Ölçü, bir araç için payda, varsa bağımsız bölüm tabanı.
+const uses68={
+ shop:['2 · Dükkân, mağaza, banka',50,'bb'],market:['2 · Market, süpermarket',40],mall:['2 · AVM',35],office:['2 · Büro',50,'bb'],bath:['2 · Sauna, hamam',35],
+ star:['3 · Otel (4–5 yıldız)',3,'oda'],hotel:['3 · Diğer otel',5,'oda'],motel:['3 · Motel',1.25,'oda'],hostel:['3 · Hostel',5,'oda'],holiday:['3 · Tatil köyü',4,'oda'],apart:['3 · Apart otel',2,'ünite'],pension:['3 · Pansiyon',4,'oda'],thermal:['3 · Termal tesis',4,'oda'],camp:['3 · Kamping',1,'ünite'],rural:['3 · Kırsal turizm',4,'ünite'],
+ club:['4 · Gece kulübü, gazino, diskotek, birahane',20],wedding:['4 · Düğün salonu',20],cafe:['4 · Bilardo, internet kafe, kahvehane',30],food:['4 · Lokanta, pastane, fırın, diğer yeme ve eğlence',30],
+ hall:['5 · Konferans',10,'koltuk'],cinema:['5 · Tiyatro, sinema',10,'koltuk'],library:['5 · Kütüphane',30,'koltuk'],pool:['5 · Kapalı havuz (alan)',100],poolSeat:['5 · Kapalı havuz (koltuk)',20,'koltuk'],sport:['5 · Spor salonu',20,'koltuk'],stand:['5 · Tribünlü spor tesisi',20,'koltuk'],expo:['6 · Fuar, kongre ve sergi',10,'kapasite'],
+ college:['7 · Üniversite, yüksekokul',200],school:['7 · İlk ve orta öğretim',300],private:['7 · Özel okul, Kur’an kursu',300],nursery:['7 · Yurt, kreş',400],education:['7 · Yaygın eğitim ve öğretim',300],care:['7 · Huzurevi, bakım ve rehabilitasyon',300],bed:['7 · Diğer yataklı kuruluşlar',250],
+ hospital:['8 · Hastane',85],health:['8 · Birinci basamak sağlık',125],worship:['9 · İbadet',100],public:['10 · Kamu ve kamuya yararlı kuruluş',75],industry:['11 · Sanayi, depo, toptan ticaret',200,'bb'],zone:['11 · Endüstri bölgesi',500],small:['12 · Küçük sanayi',125],auto:['13 · Oto sanayi sitesi',40],wholesale:['14 · Toptancı hali',75],fuel:['15 · Akaryakıt ve LPG',150,'istasyon'],
+ park:['16 · Lunapark ve benzeri',50,'açık'],recreation:['16 · Rekreasyon',300,'açık'],tea:['16 · Çay bahçesi',50,'açık'],openSport:['16 · Açık spor alanı',75,'açık'],swim:['16 · Açık havuz',30,'açık'],bazaar:['16 · Semt pazarı',75,'açık'],other:['Tablo dışı · İdare kararı',1,'araç']
+}
+const display68=x=>Number.isFinite(x)?x.toLocaleString('tr-TR',{maximumFractionDigits:6}):'—'
+const count68=x=>Number.isSafeInteger(x)&&x>=0
+const linked68=()=>technicalLaws.some(r=>r.id==='parking'&&d.technical?.parking===r.version)
+const ceil68=x=>Math.ceil(x-Number.EPSILON*Math.abs(x)*4)
+function demand68(c,base){
+ const v=c.m.variant,p=v.parking68
+ if(!p?.active)return base
+ const parts=[],missing=[],extras=[],list=p.rows||[]
+ let home=0,other=0,loading=0,buses=0,strict=false
+ const homes=c.all.flatMap(b=>b.units.filter(({u})=>u.kind==='home'))
+ if(p.housing==='auto'){
+  if(!homes.length||c.all.some(b=>!(b.n>0&&b.z!==null&&b.a.countKnown==='yes')))missing.push('A06–A08 · Blok ve bölüm listesi')
+  home=homes.reduce((s,{u})=>s+base.weight(u),0)/6
+  if(!Number.isFinite(home))missing.push('A09 · Konut brüt alanları')
+  parts.push(homes.length+' konut → '+display68(home))
+ }else if(p.housing!=='none'||homes.length)missing.push('Kayıtlı konutları hesaba katın')
+ if(!list.length&&(p.housing==='none'||c.all.some(b=>!b.home)))missing.push('Konut dışı kullanımları ekleyin')
+ for(const [i,row] of list.entries()){
+  const {type}=row,[label,rate,unit]=Object.hasOwn(uses68,type)?uses68[type]:[]
+  const n=gapNumber(row.amount),k=gapNumber(row.extra)
+  let value=n/rate,method=display68(n)+' ÷ '+display68(rate)
+  if(!(n>0)||unit&&!['bb','açık'].includes(unit)&&!count68(n))value=NaN
+  if(unit==='bb'){
+   if(type==='shop'&&row.sit==='yes'){
+    method=display68(n)+' ÷ 60 (sit kararı)'
+    value=n>0&&row.decision?.trim()?n/60:NaN
+   }
+   value=count68(k)&&k>0?Math.max(value,k):NaN
+   method+=' · en az '+display68(k)+' BB'
+  }
+  if(type==='hospital'){
+   value=count68(k)?Math.max(value,2*k):NaN
+   method+=' veya '+display68(k)+' yatak × 2'
+  }
+  if(type==='star'){
+   if(!(k>0))value=NaN
+   if(k>10000)loading++
+  }
+  if(type==='expo')loading++
+  if(type==='stand')buses+=ceil68(n/500)
+  if(type==='fuel'){
+   // Ek-1 burada araç yerine alan tanımlıyor.
+   extras.push('İstasyon · '+display68((n+k)*150)+' m² (pompaj + lift/kanal) × 150. Yer sayısını idareyle teyit edin.')
+   value=count68(n)&&n>0&&count68(k)&&row.decision?.trim()?gapNumber(row.places):NaN
+   if(!count68(value))value=NaN
+   method='idare kararı'
+  }
+  if(type==='other'&&!row.decision?.trim())value=NaN
+  if(['mall','wedding','star','hotel','apart','cinema','college','public','industry','hospital'].includes(type))strict=true
+  if(!(value>0&&Number.isFinite(value)))missing.push((i+1)+'. kullanım · miktar veya karar')
+  parts.push((label||'Kullanım seçin')+' ('+method+') → '+display68(value))
+  other+=value
+ }
+ const gross=ceil68(home+other),cut=gapNumber(p.cut),spaces=gapNumber(v.parkingSpaces)
+ if(p.local==='cut'){
+  if(!(home>0&&cut>0&&cut<=50&&p.decision?.trim()&&count68(spaces)&&spaces>=gross/2&&
+   (gapNumber(p.front)>0&&gapNumber(p.front)<9||gapNumber(p.area)>0&&gapNumber(p.area)<250||p.barrier==='yes')))missing.push('m. 8/2 · İndirim koşulları veya karar')
+  else {home*=1-cut/100;parts.push('Konutta %'+display68(cut)+' indirim')}
+ }
+ let required=ceil68(home+other)
+ if(p.local==='raise'){
+  const total=gapNumber(p.raised)
+  if(!p.decision?.trim()||!count68(total)||total<required)missing.push('Artırılmış toplam ve karar')
+  else {required=total;parts.push('Yerel asgari '+total)}
+ }
+ if(!['base','cut','raise'].includes(p.local))missing.push('Yerel uygulamayı seçin')
+ if(p.confirm!=='yes')missing.push('Parsel kullanım listesini teyit edin')
+ if(p.period!=='new'&&p.period!=='current')missing.push('Uygulanacak ruhsat rejimi')
+ if(!count68(required)||!required)missing.push('Hesap girdilerini kontrol edin')
+ return {...base,parts,missing,required:missing.length?NaN:required,gross,strict,loading,buses,extras,mall:list.some(r=>r.type==='mall')}
+}
+function parking68Rules(c,q=demand68(c,parkingDemand(c.all))){
+ const v=c.m.variant,p=v.parking68,rows=[]
+ if(!p?.active)return rows
+ const enabled=linked68()
+ const cap=gapNumber(v.parkingSpaces),valid=count68(cap),num=k=>gapNumber(p[k]),f=display68
+ const yn={yes:'Evet',no:'Hayır'}
+ const external=['next','block','remote','paid','sit'].includes(p.way)
+ let r
+ function group(key,title,ref,guide){
+  r={key,title,ref,guide,fields:[],messages:[],state:'ok'}
+  rows.push(r)
+ }
+ function field(key,label,opts){
+  r.fields.push({key,label,opts})
+  return opts?p[key]:num(key)
+ }
+ function check(test,note){
+  if(!test&&r.state!=='bad')r.state=test==null?'wait':'bad'
+  r.messages.push([test==null?'wait':test?'ok':'bad',note])
+ }
+ function review(text){
+  if(r.state==='ok')r.state='review'
+  r.messages.push(['review',text])
+ }
+ function pick(key,label,opts=yn){
+  const val=field(key,label,opts)
+  if(!Object.hasOwn(opts,val))check(null,label+' · seçin')
+  return val
+ }
+ function yes(key,label){
+  const val=pick(key,label)
+  if(val)check(val==='yes',label)
+ }
+ function limit(key,label,min,integer=false,max=Infinity){
+  const n=field(key,label)
+  check(n>=0&&(!integer||count68(n))&&Number.isFinite(min)&&!Number.isNaN(max)?n>=min&&n<=max:null,
+   label+' · '+f(n)+' · '+(max===Infinity?'en az '+f(min):min===0?'en çok '+f(max):'en az '+f(min)+', en çok '+f(max))+(integer&&!count68(n)?' · tam sayı girin':''))
+  return n
+ }
+ group('uses','Kullanım ve araç ihtiyacı','8|Ek-1','Tüm bloklar için bir kez girin. Asıl kullanımı tamamlayan hacmi tekrar eklemeyin. Otel ve kongre merkezini ayrı satırlarda gösterin. Konaklamada özel mevzuatı, farklı bağımsız bölümleri ve açık tesislerin parsel alanlarını teyit edin.')
+ field('housing','1 · Meskenler',{auto:'A07–A09 konut brütleri',none:'Konut yok'})
+ field('period','Ruhsat ve geçiş',{new:'Yeni yapı',current:'Mevcut · güncel hükümler',legacy:'Önceki mevzuat / geçiş'})
+ field('local','Yerel uygulama',{base:'Ek-1 asgarisi',raise:'Yerel artış',cut:'Konut indirimi'})
+ if(p.local==='cut'){
+  field('cut','Konut indirimi (%)')
+  field('front','Parsel cephesi (m)')
+  field('area','Parsel alanı (m²)')
+  field('barrier','m. 4/1-e tespiti',yn)
+  review('Cephe < 9 m, alan < 250 m veya m. 4/1-e tespiti, parselde en az yarısı ve konutta en çok %50 indirim. Paftayı doğrulayın.')
+ }
+ if(p.local==='raise')field('raised','İdarenin istediği toplam yer')
+ if(['raise','cut'].includes(p.local))field('decision','İdare kararı ve tarih','text')
+ field('confirm','Tüm kullanımlar eksiksiz mi?',yn)
+ if(external&&valid&&cap<q.required)review('Gereken '+f(q.required)+' · parselde '+cap+' araç. Tahsis belgelerini ayrıca inceleyin.')
+ else check(q.missing.length?null:valid?cap>=q.required:null,'Gereken '+f(q.required)+' · projede '+f(cap)+' araç')
+ for(const msg of q.missing)check(null,msg)
+ for(const text of q.extras)review(text)
+ if(q.loading)limit('loading','Yükleme ve boşaltma alanı adedi',q.loading,true)
+ if(q.buses)limit('buses','İlave otobüs yeri',q.buses,true)
+ group('power','Elektrikli araç ve hızlı şarj','5/1-j|6|Geçici 4','Şarj ünitesi bulunan yerleri sayın. Yeni yapıda 20 zorunlu yerden itibaren %5, yeni bölge, genel ve AVM otoparkında kapasitenin %10’u. Aynı yer iki eşiği de sağlayabilir.')
+ const kind=pick('kind','Otopark türü',{private:'Bina / parsel',mall:'AVM',region:'Bölge / genel',street:'Yol üstü',ride:'Park et–devam et'})
+ const region=kind==='region',street=kind==='street',mall=q.mall||kind==='mall'
+ if(p.period==='new'){
+  const a=q.required>=20?ceil68(q.required/20):0
+  const b=mall||region?valid&&cap>0?ceil68(cap/10):NaN:0
+  let fast=0
+  if(mall){
+   const area=field('mallArea','AVM büyüklüğü (m²)')
+   if(!(area>0))check(null,'AVM büyüklüğünü girin.')
+   fast=area>70000?2:area>30000?1:0
+  }
+  const n=Math.max(a,b,fast)
+  if(!Number.isFinite(q.required))check(null,'m. 5/1-j için önce zorunlu yer sayısını tamamlayın.')
+  if(n!==0){
+   const equipped=limit('ev','Şarj üniteli yer',n,true,valid?cap:NaN)
+   if(fast)limit('fast','Bunlardan hızlı şarj',fast,true,count68(equipped)?equipped:NaN)
+  }else if(Number.isFinite(q.required))check(true,'Bu sayıda ulusal şarj alt sınırı yok.')
+  review('İdarenin ek şarj kararı ve tesisat standartlarını kontrol edin.')
+ }else review('Başvuru tarihini ve geçiş hükümlerini inceleyin. 2023 öncesi geçici oranlar kullanılmadı.')
+ group('access','Erişilebilir yer ve ek alan','4|5','Umumi bina, bölge ve genel otoparkta her 20 yere, yol üstünde her 30 yere bir erişilebilir yer. Giriş ve asansöre yakınlığı, işareti ve engelsiz güzergâhı doğrulayın.')
+ const accessible=region||mall||street||pick('publicBuilding','Umumi bina mı?')==='yes'
+ if(accessible){
+  limit('disabled','Erişilebilir yer',valid?Math.max(1,ceil68(cap/(street?30:20))):NaN,true,valid?cap:NaN)
+  if(!street){limit('dw','Erişilebilir en (m)',3.5);limit('dl','Erişilebilir boy (m)',4.9)}
+  yes('near','Konum, işaretleme ve erişim uygun mu?')
+ }
+ const area=field('parkArea','Toplam otopark alanı (m²)')
+ limit('bike','Ek bisiklet ve motosiklet alanı (m²)',area>0?area/100:NaN)
+ group('size','Park yeri ve manevra','4|5','En dar ölçüleri kullanın. Binek birim alanına manevra dâhil, kamyon ve otobüste hariçtir. Sığınak yalnız ilave yer olabilir.')
+ const mech=pick('mech','Park sistemi',{no:'Standart',lift:'Taşıt asansörü / mekanik',special:'Onaylı farklı ölçü'})
+ if(mech==='special')review('İdare onayı ve özel ölçüleri projeden karşılaştırın. Standart ölçü sonucu verilmedi.')
+ if(mech&&mech!=='no')yes('backup','Onay, yangın, asansörde jeneratör ve işletme testi var mı?')
+ let heavy=false
+ if(street){limit('sw','Yol üstü en (m)',2.5);limit('sl','Yol üstü boy (m)',5.5)}
+ else if(mech!=='special'){
+  const car=pick('car','Araçlar',{car:'Binek',van:'Kamyonet / panelvan',heavy:'Kamyon / otobüs',all:'Tüm türler'})
+  heavy=['heavy','all'].includes(car)||q.buses>0
+  if(['car','all'].includes(car)){limit('cw','Binek en (m)',2.4);limit('cl','Binek boy (m)',4.9);limit('ca','Birim alan (m²)',20)}
+  if(['van','all'].includes(car)){limit('vw','Kamyonet en (m)',3);limit('vl','Kamyonet boy (m)',6)}
+  if(heavy){limit('hw','Ağır vasıta en (m)',4);limit('hl','Ağır vasıta boy (m)',12);limit('ha','Birim ağır vasıta alanı (m²)',50)}
+  if(car==='car'&&valid&&cap>0)check(area>0?area>=cap*20:null,'Binek kapasitesi için en az '+f(cap*20)+' m²')
+ }
+ yes('layout','Manevra paftada, sığınak zorunlu sayı dışında mı?')
+ if(!street&&mech!=='special'){
+  group('ramp','Kapı, rampa ve dönüş','5','Kapı ve iç yükseklikleri net ölçün. 90° dönüşte küçük araçların gidiş ve dönüş toplamını girin. 15 yerin altında tek yön istisnası için yeterli dönüş alanı gerekir.')
+  const publicLot=region||pick('publicLot','Umumi otopark mı?')==='yes'
+  if(pick('covered','Kapı ve kapalı alan var mı?')==='yes'){
+   limit('gate','Kapı eni (m)',2.75);limit('gateH','Kapı yüksekliği (m)',2);limit('clear','Kiriş altı dâhil net yükseklik (m)',2.1)
+  }
+  const ramp=pick('ramp','Rampa',{no:'Yok',straight:'Düz',turn:'Dönüşlü'})
+  if(ramp&&ramp!=='no'){
+   limit('slope','Eğim (%)',0,false,publicLot||heavy?15:20)
+   limit('rw','Net rampa eni (m)',2.75)
+   if(ramp==='turn')limit('radius','İç yarıçap (m)',2.75)
+   yes('inside','Rampa parsel içinde başlıyor mu?')
+  }
+  limit('lane','Tefriş sonrası kalan yol (m)',2.75)
+  const bend=pick('bend','Küçük araçta 90° dönüş',{no:'Yok',yes:'Var',one:'Tek yön ve yeterli dönüş alanı'})
+  if(bend&&bend!=='no')limit('turn','Yol genişlikleri toplamı (m)',valid&&cap>0&&cap<15&&bend==='one'?4.9:publicLot?6.5:6)
+ }
+ group('garden','Bahçe ve giriş cephesi','4|5','Yükseltilmiş yol, araçsız merdivenli sokak, yayalaştırılmış yol ve yasak güzergâhları dışlayın. Dönel ve katlı kavşak kolları için komisyon kararı gerekir.')
+ const road=pick('road','Giriş cephesi',{normal:'Serbest cephe',blocked:'Yasak kesim',rail:'Hemzemin geçit',signal:'Sinyalize kavşak',junction:'Kavşak kolu'})
+ if(road==='blocked')check(false,'Bu cepheden giriş düzenlenemez.')
+ if(road==='rail'||road==='signal'){
+  const dist=field('dist',road==='rail'?'Platform mesafesi (m)':'Uzak köşe mesafesi (m)')
+  if(road==='signal'&&dist>=0&&dist<=20)yes('override','Aksine komisyon kararı var mı?')
+  else check(dist>=0?dist>(road==='rail'?40:20):null,'Yasak kesim dışında · > '+(road==='rail'?40:20)+' m')
+ }
+ if(road==='junction')yes('override','Komisyon kararı var mı?')
+ const garden=pick('garden','Bahçe kullanımı',{none:'Yok',front:'Ön · açık',side:'Yan · açık',back:'Arka · açık',under:'Yan / arka · zemin altı',underFront:'Ön · zemin altı',villa:'Tek konut istisnası',machine:'Arka · mekanik'})
+ if(garden==='front'){
+  const n=field('depth','Ön bahçe (m)')
+  check(n>=0?n>5:null,'Ön bahçe > 5 m')
+  limit('offset','Binaya mesafe (m)',2)
+  yes('frontOK','Diğer yerler yetersiz ve idare onayladı mı?')
+ }
+ if(garden==='villa')yes('villa','Tek bağımsız bölümlü müstakil konut ve idare onayı var mı?')
+ if(garden==='side')limit('side','Park dışında kalan yan bahçe (m)',3)
+ if(garden==='back'){
+  const side=field('backSide','Yan bahçe (m)'),pass=field('pass','Bina içinden geçiş (m)')
+  check(side>=3||pass>=2.75?true:side>=0&&pass>=0?false:null,'Yan bahçe ≥ 3 m veya iç geçiş ≥ 2,75 m. Olmayana 0 girin.')
+ }
+ if(['under','underFront'].includes(garden)){
+  limit('soil','Yeşil toprak örtüsü (cm)',30)
+  yes('green','Tamamen zemin altında ve yeşillendirilmiş mi?')
+  if(garden==='underFront'){limit('setback','Parsel sınırına mesafe (m)',3);yes('underOK','İdare uygun gördü mü?')}
+ }
+ if(garden==='machine'){
+  limit('machineOffset','Binalara mesafe (m)',2)
+  yes('machineOK','İdare tespiti, muvafakat ve statik uygun mu?')
+  review('Ticari olamaz. Bahçe mesafesi içinde zemin kat, dışında bina yüksekliğini aşmayın.')
+ }
+ yes('walk','Yaya ve bisiklet sürekliliği, açıkta drenaj ve geçirgenlik uygun mu?')
+ group('allocation','Parsel dışı çözüm ve tahsis','4|5|8|10','Projede araç yeri alanına parseldeki sayıyı yazın. Dış tahsisleri ayrıca belgeleyin. Önce komşu veya ada içi, sonra irtifak, bunlar mümkün değilse bedelli tahsis incelenir. İptal edilen m. 4/2 ile sıra atlanamaz.')
+ const way=pick('way','Çözüm',{site:'Bina / parsel',next:'Komşu parsel',block:'Ada içi',remote:'Başka parsel',paid:'Bedelli tahsis',sit:'Sit alanı özel çözümü'})
+ const outside=way&&way!=='site',short=valid?Math.max(0,q.required-cap):NaN
+ if(outside){
+  const restricted=q.strict||pick('strict','m. 5/1-ğ özel kullanım var mı?')==='yes'
+  if(restricted&&way!=='next')check(false,'m. 5/1-ğ · Yalnız bünyede, parselde veya zorunlulukta komşu parselde.')
+  limit('outside','Tahsisli yer',short,true)
+  if(way==='next')limit('shared','Ortak geçiş (m)',3)
+  if(way==='remote'){
+   const radius=field('remoteR','Yarıçap (m)'),walk=field('remoteW','Yaya yolu (m)')
+   check(radius>0&&radius<=1500||walk>0&&walk<=2000?true:radius>0&&walk>0?false:null,'Yarıçap ≤ 1.500 m veya yürüme ≤ 2.000 m')
+   yes('servitude','Kamulaştırma yok ve karşılıklı süresiz irtifak kuruldu mu?')
+  }
+  if(way==='sit')yes('sitOK','Sit sınırı ve mesafe engeli tespitli, yol düzeni işaretli mi?')
+  if(!(way==='paid'&&p.route==='small'))yes('order','m. 4/1-e tespiti ve çözüm sırası belgeli mi?')
+  yes('records','Tapu, ruhsat, iskân ve yönetim planı kayıtları tam mı?')
+  review('m. 4/1-e teknik, jeolojik, statik, koruma veya yol engeli ile çözüm sırasını doğrulayın. Toplu konut, sanayi, kamu, sağlık, otel ve toplu kullanım kısıtlarını inceleyin. Parseldeki açık ayrı gösterilir.')
+ }else if(way)check(Number.isFinite(short)?!short:null,'Parsel açığı · '+f(short)+' araç')
+ if(way==='paid'){
+  group('fee','Bedel ve ödeme takvimi','4|8|10|12|13','Birim bedel = (arsa payı + yapı payı) × alan × oran. Arsa için güncel değeri emsal alanına bölün. Yapı payında ruhsat yılı tebliğini kullanın. Meclis grup oranlarını artırabilir.')
+  const route=pick('route','Başvuru',{normal:'Olağan',risk:'Riskli yapı · m. 10',small:'Küçük mevcut parsel · m. 8'})
+  if(route==='risk'||route==='small'){
+   const size=field('parcel','Parsel alanı (m²)')
+   check(size>0?route==='risk'?size<=500:size<120:null,route==='risk'?'En çok 500 m²':'120 m² altında')
+   if(route==='small'){limit('levels','Kat adedi',3,true);yes('request','Mevcut parsel ve malik talebi var mı?')}
+   else{
+    check(p.period==='new','Yeni yapı başvurusu')
+    yes('riskOK','Riskli yapı yıkımı ve m. 4/1-e, f/1–2 engeli tespitli mi?')
+   }
+  }
+  const a=field('land','A · Arsa payı (₺/m²)'),b=field('cost','B · Yapı payı (₺/m²)')
+  const tier=pick('tier','Grup ve oran',{'100':'1 · %100','90':'2 · %90','80':'3 · %80','70':'4 · %70','60':'5 · %60',custom:'Meclis artışı'})
+  const pct=tier==='custom'?field('pct','Karar oranı (%)'):num('tier')
+  const basis=mech==='special'||['heavy','all','van'].includes(p.car)?field('basis','İdarece onaylı birim alan (m²)'):20
+  if(heavy)review('m. 12/2 · Ağır vasıtada 50 m² birim alanı ve araç dağılımını idareyle doğrulayın.')
+  const fee=(a+b)*basis*pct/100,total=fee*short
+  if(a>=0&&b>0&&basis>0&&tier&&pct>=60&&pct<=100&&short>0&&Number.isFinite(total)){
+   check(true,'Birim '+f(fee)+' ₺ · '+short+' yer için '+f(total)+' ₺ · %25 peşin '+f(total/4)+' ₺ · bakiye '+f(total*0.75)+' ₺')
+   limit('paid','Peşin ödeme (₺)',total/4)
+  }else check(null,'Parsel açığı, paylar, alan ve oranı doğrulayın.')
+  limit('days','İdare bildirimi (gün)',0,true,30)
+  review(route==='risk'?'Başvuruda %25, kalan %75 bölge otoparkı sağlandıktan sonraki 30 gün içinde. Tapu belirtmesi ve geçici park düzenini teyit edin.':'Ruhsatta %25, taahhüt ve kalan için iskândan önce en çok 36 ayda 6 eşit taksit. Yıllık yeniden değerlemeyi uygulayın.')
+  review('Makbuz, parsel ve adet, 5 yıllık tesis süresi, yeniden tahsis veya iade ile hesabın sadece bölge ve genel otopark için kullanımını doğrulayın.')
+ }
+ group('permit','Ruhsat, iskân ve geçiş','1|2|3|10|11|14|15|16|17|Geçici 2|Geçici 3|Geçici 4','3194 m. 37 ve 44 · Büyükşehir, nüfus ≥ 10.000, onaylı plan veya idare kararını inceleyin. Yürürlük 15.09.2018. Eski ruhsat, sözleşme, tadilat ve kullanım değişikliğinde Geçici 3 kapsamını belirleyin.')
+ yes('scope','Yerleşim, yetkili idare ve ruhsat tarihi teyitli mi?')
+ yes('drawing','Engelli dâhil sayı, tefriş, rampa, akış ve kapasite projede mi?')
+ if(pick('phase','Aşama',{permit:'Ruhsat',built:'Kullanma izni',use:'İşletme'})!=='permit'&&p.phase){
+  if(!d.law3194)field('built','Fiilen yapılan yer')
+  const built=gapNumber(v.parkingBuilt)
+  check(count68(built)&&Number.isFinite(q.required)?built>=q.required:null,'Fiilen yapılan '+f(built)+' · gereken '+f(q.required))
+  yes('purpose','Yerler hazır ve amacına uygun mu?')
+  if(outside)review('Parsel dışı çözümün iskân belgesini ayrıca inceleyin.')
+ }
+ review('Belediye veya valilik, yerel esaslar ve diğer teknik mevzuat teyidi gerekir. Amaç dışı kullanımı bildirin. İskândan itibaren 5 yıl içinde idare denetimi gerekir. Geçici indirim süreleri doldu.')
+ group('admin','Plan, işletme ve belgeler','4|5|6|7|9|13|Geçici 1|Geçici 2','Ortak alan, eklenti ve yönetim planı, UKOME veya komisyon kararı, erişim, deprem ve yangın hükümlerini paftadan doğrulayın.')
+ if(region||street||kind==='ride'){
+  yes('plan','Plan, komisyon, işletme ve veri kaydı uygun mu?')
+  if(region)yes('program','Beş yıllık imar programına alındı mı?')
+  if(kind==='ride'){
+   yes('transfer','Aktarma noktasına yürüme sınırı ve ulaşım planı uygun mu?')
+   yes('vehicles','Yalnız binek, hafif ticari, motosiklet ve bisiklet mi?')
+  }
+  review('Bölge ve genel otoparkta yer seçimi, yer altı izinleri, bakım, ücret, mekanik standart ve hesap denetimini idareyle doğrulayın.')
+ }
+ if(pick('trade','Ticari işletme var mı?')==='yes')yes('tradeOK','Bina ihtiyacı içeride, onay, ayrı giriş, muvafakat ve yalıtım tam mı?')
+ review('Yerel kararlar ve plan revizyonu için yetkili idare belgesi gerekir.')
+ for(const item of rows){
+  if(!enabled){item.state='wait';item.messages=[['wait','Güncel Otopark Yönetmeliğini bağlayın.']]}
+  else if(p.period==='legacy'){item.state='review';item.messages=[['review','Önceki hükümler ve varsa artan ihtiyaç için idare incelemesi gerekli.']]}
+  const note=p['note_'+item.key]?.trim()
+  if(item.key==='uses'&&enabled&&p.period!=='legacy'){
+   const decisions=p.rows.flatMap(row=>row.decision&&(['fuel','other'].includes(row.type)||row.type==='shop'&&row.sit==='yes')?[row.decision]:[])
+   if(p.decision&&['cut','raise'].includes(p.local))decisions.push(p.decision)
+   if(decisions.length)item.messages.push(['review','Karar · '+decisions.join(' · ')])
+  }
+  item.detail=item.messages.map(x=>x[1]+(x[0]==='bad'?' (ihlal)':'')).concat(note?['Belge · '+note]:[]).join(' · ')
+ }
+ return rows
+}
+function open68(key){
+ const box=$('parking68'),row=$('p68-'+key)
+ if(!box)return
+ box.open=true
+ if(row)row.open=true
+ ;(row||box).scrollIntoView({block:'start'})
+}
+function render68(c,q){
+ const box=$('parking68')
+ if(!box)return
+ const v=c.m.variant,p=v.parking68,active=p?.active,rows=parking68Rules(c,q)
+ const open=new Set([...box.querySelectorAll('details[open]')].map(x=>x.id))
+ const focused=document.activeElement,token=focused.dataset.p68,start=focused.selectionStart
+ const button=(action,label)=>'<button type="button" data-do68="'+action+'">'+label+'</button>'
+ const status={ok:'Ön kontrol',wait:'Veri eksik',review:'İnceleme',bad:'İhlal'}
+ function field(key,label,opts,obj=p,prefix=''){
+  const attr=' data-p68="'+prefix+key+'"'
+  const value=(key==='built'?v.parkingBuilt:obj[key])??''
+  return '<label class="field">'+esc(label)+(opts&&opts!=='text'?'<select'+attr+'>'+'<option value="">Seçin</option>'+options67(opts,value)+'</select>':
+   '<input'+attr+(opts==='text'?' maxlength="240" placeholder="Belge no, tarih veya pafta"':' maxlength="12" inputmode="decimal" placeholder="—"')+' value="'+esc(value)+'">')+'</label>'
+ }
+ function usage(row,i){
+  const f=(key,title,opts)=>field(key,title,opts,row,i+'-')
+  const t=row.type,u=Object.hasOwn(uses68,t)?uses68[t][2]:null
+  const units={bb:'Emsal alanı (m²)',açık:t==='bazaar'?'Pazar alanı (m²)':'Parsel alanı (m²)',istasyon:'Pompaj sayısı'}
+  return '<div class="use68"><div class="grid68">'+f('type',(i+1)+'. kullanım',Object.fromEntries(Object.entries(uses68).map(([k,a])=>[k,a[0]])))+
+   f('amount',Object.hasOwn(units,u)?units[u]:u?'Adet · '+u:'Emsal alanı (m²)')+
+   (u==='bb'?f('extra','Bağımsız bölüm adedi'):t==='hospital'?f('extra','Hasta yatağı'):t==='star'?f('extra','Emsal alanı (m²)'):t==='fuel'?f('extra','Lift / kanal adedi')+f('places','İdarenin araç sayısı'):'')+
+   (t==='shop'?f('sit','Sit alanında 60 m² kararı',{no:'Yok',yes:'Var'}):'')+
+   (t==='other'||t==='fuel'||t==='shop'&&row.sit==='yes'?f('decision','Kullanım ve karar','text'):'')+'</div>'+button('remove'+i,'Satırı kaldır')+'</div>'
+ }
+ function card(r){
+  const id='p68-'+r.key
+  return '<details id="'+id+'"'+(open.has(id)?' open':'')+'><summary><span class="pill68 '+r.state+'">'+status[r.state]+'</span>'+r.title+'<small>m. '+r.ref.replaceAll('|',' · ')+'</small></summary>'+
+   '<p>'+r.guide+'</p><div class="grid68">'+r.fields.map(x=>field(x.key,x.label,x.opts)).join('')+'</div>'+
+   (r.key==='uses'?p.rows.map(usage).join('')+button('add','+ Kullanım ekle')+'<p>'+esc(linked68()&&p.period!=='legacy'?q.parts.join('  +  '):'')+'</p>':'')+
+   '<div class="lines68">'+r.messages.map(([s,text])=>'<div class="'+s+'">'+esc(text)+'</div>').join('')+'</div>'+
+   field('note_'+r.key,'Pafta veya belge notu','text')+'</details>'
+ }
+ const bad=rows.filter(r=>r.state==='bad').length
+ box.innerHTML='<summary>Otopark Yönetmeliği <small>Ek-1 · Parsel</small></summary>'+
+  (active?'<div class="bar68"><b>'+(!linked68()||!Number.isFinite(q.required)?'Hesap bekliyor':display68(q.required)+' araç gerekli')+'</b><span>'+bad+' ihlal · '+rows.filter(r=>r.state==='wait').length+' eksik başlık · '+rows.filter(r=>r.state==='review').length+' inceleme</span>'+button('stop','Ayrıntılı hesabı kapat')+'</div>'+
+  '<small>Parselin tüm blokları birlikte değerlendirilir. İhlal sayısı başlık bazındadır. Sonuçlar ön kontroldür.</small>'+rows.map(card).join(''):
+  '<p>Karma kullanım, şarj, erişilebilirlik, yerleşim, ruhsat ve bedel kontrollerini bu alternatif için açın. Kapalıyken yalnız konut hesabı kullanılır.</p>'+button('start','Ayrıntılı hesabı aç'))
+ if(token){
+  const next=[...box.querySelectorAll('[data-p68]')].find(x=>x.dataset.p68===token)
+  next?.focus({preventScroll:true})
+  if(start!=null)next?.setSelectionRange(start,start)
+ }
+}
+function edit68(e){
+ const el=e.target,action=el.dataset.do68,token=el.dataset.p68
+ if(step!==11||!(e.type==='click'?action:token))return
+ const v=needsContext().m.variant
+ const p=v.parking68??={housing:'auto',period:'',local:'base',rows:[]}
+ if(action==='start')p.active=true
+ else if(action==='stop')p.active=false
+ else if(action==='add'){p.rows.push({});p.confirm=''}
+ else if(action?.startsWith('remove')){p.rows.splice(+action.slice(6),1);p.confirm=''}
+ else if(token.includes('-')){
+  const [i,k]=token.split('-')
+  if(k==='type')p.rows[i]={}
+  p.rows[i][k]=el.value
+  p.confirm=''
+ }else if(token==='built')v.parkingBuilt=el.value
+ else p[token]=el.value
+ auditNeeds()
+ if(action==='start')open68('uses')
+ if(action==='add')$('parking68').querySelector('[data-p68="'+(p.rows.length-1)+'-type"]').focus()
+ if(!sampleMode){saveStatus();$('notice').textContent='Kaydedilmemiş değişiklikler'}
+}
+document.addEventListener('input',edit68)
+document.addEventListener('click',edit68)
+const sample68=new WeakSet()
+function example68(){
+ openFourHomes('#a09-a-4-daire-ornek')
+ const c=needsContext(),v=c.m.variant
+ sample68.add(d)
+ fourHomeBlocks.delete(v.blocks[0])
+ for(const {u} of c.units)u.gross='100'
+ v.parkingSpaces='20'
+ v.parking68={active:true,period:'new',local:'base',housing:'auto',confirm:'yes',rows:[{type:'office',amount:'900',extra:'1'}],
+  kind:'private',ev:'0',publicBuilding:'yes',disabled:'1',dw:'3,5',dl:'4,9',near:'yes',parkArea:'400',bike:'4',
+  mech:'no',car:'car',cw:'2,4',cl:'4,9',ca:'20',layout:'yes',publicLot:'no',covered:'yes',gate:'2,75',gateH:'2',clear:'2,10',ramp:'turn',slope:'21',rw:'2,75',radius:'2,75',inside:'yes',lane:'3',bend:'yes',turn:'6',
+  road:'normal',garden:'none',walk:'yes',way:'site',scope:'yes',drawing:'yes',phase:'permit',trade:'no'}
+ drawLand()
+ requestAnimationFrame(()=>{open68('power');document.getElementById("parking68").scrollIntoView({block:'start'})})
+}
 function needsPage(){
  const ctx=needsContext()
  if(!ctx)return '<h1>Teknik İhtiyaçlar</h1><p>Önce alternatif ve blokları belirleyin.</p>'+act('stage6','A04’e git','primary')
@@ -14056,6 +14483,7 @@ function needsPage(){
    '<small>Brüt alan için A08’e, oda sayısı için A07’ye dönmek isterseniz elle girdiğiniz değeri silin.</small>',!(grossSource(u).area>0)||!(u.roomCount?.trim()?gapNumber(u.roomCount)>0:rooms))+
   '<span id="unitNeed'+i+'"></span></div>').join(''):act('stage9','A07’de bağımsız bölüm ekle','link'))+'</section>'+
  panel('parking','Otopark','Otopark Yönetmeliği m. 8/3–5 · Ek-1',f('spaces','Projede araç yeri',null,m.variant.parkingSpaces),'80 m² altı her 3 daireye 1, 80 m²’den 120 m²’ye kadar her 2 daireye 1, 120 m²’den 180 m²’ye kadar daire başına 1, 180 m² ve üstüne 2 yer. Üst sınırlar hariçtir. Yerel artış ve istisnaları teyit edin.')+
+ '<details class="box aCard" id="parking68"></details>'+
  panel('shelter','Serpinti sığınağı','Sığınak Yönetmeliği m. 7/a ve 8/a',sharedData('needShelter',f('shelter','Projede net alan (m²)'),!ctx.ready||units.length>=10||d.technical?.shelter!==technicalLaws.find(r=>r.id==='shelter').version),'Her bina ayrı incelenir. 1, 2 ve 3+ odalı konutta sırasıyla 2, 3 ve 4 kişi sayılır. Tuvalet, duş ve mutfak nişi net alana girmez.')+
  panel('water','Kullanma suyu deposu','Planlı Alanlar İmar Yönetmeliği m. 4 ve 36',f('water','Projede kullanma suyu (m³)')+f('gravity','Cazibeli akım var mı?',yn),'Günlük tüketim, yangın sistemi ve standartlar ayrıca değerlendirilir. Yangın rezervi kullanım suyuna eklenerek otomatik toplam alınmaz.')+
  panel('fire','Yangın dolabı ve yangın suyu','Binaların Yangından Korunması Hakkında Yönetmelik · m. 4, 19, 92, 94, 96',
@@ -14176,8 +14604,8 @@ function needReading(key,enabled,need,symbol,actual,detail,warning,review=''){
  const measure=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:12})+' '+symbol
  const noFireTank=key==='fire'&&need===0
  const label=noFireTank?'Zorunlu değil':known?(need===0?'Muaf':measure(need)):'Bekliyor'
- const verdict=warning?'Sistemi düzeltin':!known?'İnceleme gerekli':noFireTank?'Ön kontrol':!need?'m. 7/a':!provided?'Proje değeri girin':delta<0?measure(-delta)+' eksik':review?'Teyit gerekli':delta===0?'Tam sınırda':measure(delta)+' fazla'
- const status=warning||known&&provided&&delta<0?'zBad':!known||review||need&&!provided?'zPending':''
+ const verdict=warning?'Sistemi düzeltin':!known?'İnceleme gerekli':noFireTank?'Ön kontrol':!need?'m. 7/a':!provided?'Proje değeri girin':key==='parking'&&review?'Tahsis teyidi gerekli':delta<0?measure(-delta)+' eksik':review?'Teyit gerekli':delta===0?'Tam sınırda':measure(delta)+' fazla'
+ const status=warning||known&&provided&&delta<0&&!(key==='parking'&&review)?'zBad':!known||review||need&&!provided?'zPending':''
  return {need,detail,warning,known,provided,measure,v,label,verdict,status}
 }
 // Ek-1 oranları hem parsel toplamında hem de örnek karşılaştırmada altıda bir araç cinsinden.
@@ -14362,7 +14790,7 @@ function showAccessPlan(site){
  if(!generalPlanApplies()||ctx.m.variant.blocks[0].elevation.method!=='road'){
   box.textContent='Bu inceleme yoldan kot alan konutun genel PAİY hükümleri içindir. A02 kapsamını ve A06 kot yöntemini kontrol edin.';return
  }
- const need=parkingDemand(ctx.all).required
+ const need=demand68(ctx,parkingDemand(ctx.all)).required
  if(!technicalLaws.some(r=>r.id==='parking'&&d.technical?.parking===r.version)||need!==2||ctx.units.length!==4){
   box.textContent='Bu düzen dört konut ve iki araç için çizildi. A09’da yönetmeliği, konut listesini ve otopark ihtiyacını kontrol edin.';return
  }
@@ -14570,7 +14998,7 @@ function fourHomeReview(ctx,enabled,pop,weight,sources){
  const panel=$('fourHomeReview')
  if(!panel)return
  const {units,ready,all}=ctx
- if(!ready||all.length!==1||units.length!==4){panel.replaceChildren();return}
+ if(ctx.m.variant.parking68?.active||!ready||all.length!==1||units.length!==4){panel.replaceChildren();return}
  const net=roomNetTotal(units.map(row=>row.u))
  const shelter=enabled('shelter')?'<p><b>Sığınak · Muaf</b> — Binanın tamamı konut ve 4 bağımsız bölüm var. Bu sayı 10’un altında olduğu için sığınak zorunlu değil (m. 7/a).'+
   (Number.isFinite(pop)?' Oda sayısına göre '+pop+' kişi hesaplanır. Bu sayı muafiyeti değiştirmez.':'')+'</p>':''
@@ -14618,7 +15046,7 @@ function auditNeeds(collect){
   if(collect)return collect(key,status,name,'Gereken '+label+' · Projede '+(provided?measure(v):'—')+' · '+verdict+' · '+detail+' '+warning)
   const reason=!enabled(key)?(key==='water'?'A02 · PAİY kapsamı':d.technical?.[key]?'Sürümü güncelleyin':'Yönetmeliği bağlayın'):
    key==='fire'?(!t.system?'Sistem seçin':t.system==='none'?'Koşulları teyit edin':!t.hazard?'Tehlike sınıfı seçin':'Debiyi kontrol edin'):
-   key==='parking'&&all.some(b=>!b.ready&&b.id!==id)?'Diğer blokları kontrol edin':
+   key==='parking'&&m.variant.parking68?.active?'Ayrıntılı hesabı inceleyin':key==='parking'&&all.some(b=>!b.ready&&b.id!==id)?'Diğer blokları kontrol edin':
    !ctx.n||ctx.z===null?'A06 · Kat bilgileri':!home?'A08 · Yapı türü':!units.length?'A07 · Bölüm listesi':!ready?'A08 · Liste teyidi':
    key==='parking'?'Brüt alanları kontrol edin':key==='shelter'?'Oda sayılarını kontrol edin':'Yükseklikleri kontrol edin'
   const hint=warning?'Sistemi kontrol edin':!known?reason:key==='fire'&&need===0?'Yangın dolabı da zorunlu değil':!need?'m. 7/a':!provided?'Proje değeri eksik':review&&status==='zPending'?'Teyit gerekli':'Projede '+measure(v)
@@ -14628,14 +15056,15 @@ function auditNeeds(collect){
  }
  // Compare against known room areas only. A sleeping niche is already in the living area.
  const knownNet=u=>roomNet([u]).total
- const {sources,bandFor,weight,required,missing,parts}=parkingDemand(all)
+ const parking=demand68(ctx,parkingDemand(all)),{sources,bandFor,weight,required,missing,parts}=parking
+ if(!collect)render68(ctx,parking)
  const people=({u,rooms})=>{
   const n=u.roomCount?.trim()?gapNumber(u.roomCount):rooms
   return Number.isInteger(n)&&n>0?Math.min(n+1,4):NaN
  }
  units.forEach((row,i)=>{
   const {calc,manual,conflict}=sources.get(row.u)
-  const error=home&&conflict
+  const error=(home||m.variant.parking68?.active&&row.u.kind==='home')&&conflict
   if(collect){
    if(error)collect('gross','zBad','Bölüm #'+row.u.id,'Brüt alan kayıtlı net mahal toplamından küçük · '+unit(knownNet(row.u)))
    return
@@ -14649,9 +15078,10 @@ function auditNeeds(collect){
   $('unitNeed'+i).classList.toggle('needWarn',error)
   $('unitNeed'+i).textContent=error?'Brüt alan, A07 net mahal toplamından küçük. Kayıtlı net alan '+unit(knownNet(row.u))+'.':home?[(enabled('parking')?(bandFor(row.u)?.ratio||'—')+' araç':''),(enabled('shelter')?fmt(people(row))+' kişi':'')].filter(Boolean).join(' · '):'İnceleme gerekli'
  })
- const note=!ctx.n||ctx.z===null?'A06’da kat ve bodrum adetlerini tamamlayın. Bodrum yoksa 0 girin.':!home?'Yalnız konut kullanımı için hesaplanır. Karma veya diğer kullanımları ayrıca inceleyin.':!units.length?'A07’de bağımsız bölümleri girin.':!ready?'A07 listesini tamamlayıp A08’de teyit edin. Otopark, sığınak ve su deposu için tam liste gerekir.':'Oda sayılarını ve onaylı proje bilgilerini teyit edin.'
+ const note=!ctx.n||ctx.z===null?'A06’da kat ve bodrum adetlerini tamamlayın. Bodrum yoksa 0 girin.':!home?'Sığınak ve kullanım suyu için konut koşullarını inceleyin. Karma kullanımda ayrıntılı otopark hesabını açın.':!units.length?'A07’de bağımsız bölümleri girin.':!ready?'A07 listesini tamamlayıp A08’de teyit edin. Otopark, sığınak ve su deposu için tam liste gerekir.':'Oda sayılarını ve onaylı proje bilgilerini teyit edin.'
  if(!collect)$('needScope').textContent=(verified?'':'Plan notu teyitsiz. ')+note
- result('parking','Otopark',required,'araç',m.variant.parkingSpaces,missing.length?'Eksik bilgi veya kapsam kontrolü gerekiyor. '+missing.join(', '):parts.join(' + ')+' → '+required+' araç. Kesirler parsel toplamında yukarı yuvarlandı.')
+ const outside68=m.variant.parking68?.active&&['next','block','remote','paid','sit'].includes(m.variant.parking68.way)
+ result('parking','Otopark',required,'araç',m.variant.parkingSpaces,missing.length?'Eksik bilgi veya kapsam kontrolü gerekiyor. '+missing.join(', '):parts.join(' + ')+' → '+required+' araç. Kesirler parsel toplamında yukarı yuvarlandı.'+(outside68?' Parsel dışı tahsisi ayrıca inceleyin.':''),'',outside68?'Tahsis belgeleri':'')
  const count=units.length,pop=units.reduce((s,row)=>s+people(row),0)
  result('shelter','Sığınak',!ready?NaN:count<10?0:pop,'m²',t.shelter,!ready?note:count<10?count+' konut · 10 bağımsız bölümün altında.':Number.isFinite(pop)?count+' konut · '+pop+' kişi × 1 m² net alan.':'Eksik oda sayılarını tamamlayın.')
  const height=gapNumber(t.height),very=h>51.5||height>60.5,high=h>21.5||height>30.5
@@ -18161,6 +18591,12 @@ function collectReview(pairs,cross=crossMode,summary){
       items.at(-1).paGroup=r.group
      }
     }
+    if(!j&&needsContext().m.variant.parking68?.active){
+     for(const item of parking68Rules(needsContext())){
+      source(9)(item.state,'Otopark · '+item.title,esc(item.detail))
+      Object.assign(items.at(-1),{park68:item.key,refs67:item.ref.split('|').map(ref=>({id:'parking',ref}))})
+     }
+    }
     const checks=auditNeeds((key,s,name,detail)=>{
      if(key==='karaman')needs(s,name,detail)
      else if(key!=='parking'||!j)(key==='parking'?source(9):needs)(status(s),name,detail)
@@ -18269,6 +18705,7 @@ function openFinding(r){
   if(target.i>=0)view[target.page]=target.i
  }
  drawLand()
+ if(step===11&&r.park68)open68(r.park68)
  if(step===12&&focusRow.auditKey67)open67(focusRow.auditKey67)
  if(step===12&&focusRow.buildingGroup!=null&&$('building62')){
   $('building62').open=true
@@ -19634,7 +20071,6 @@ function scopeCatalog(){
    47:'A08 ve A10 kapı eni, yüksekliği, eşik, açılma yönü ve donanım. Yeni konut kapsamı. Mekân yükünü ve kapı beyanlarını doğrulayın.',
    48:'A10 konut koşulları. Karma kullanım ve mevcut binalar ayrıca incelenir.'
   },
-  parking:{5:'A03 yerleşim ve park yeri ölçüleri. A09 erişim ve kapasite. Manevrayı paftada doğrulayın.',8:'A09 konut brüt alanından ihtiyaç hesabı. Karma kullanım ve yerel kararlar ayrıca incelenir.'},
   shelter:{7:'A09 yalnız konutta bağımsız bölüm sayısına göre ihtiyaç. Karma kullanımlar ayrıca incelenir.',8:'A09 kişi sayısı ve ayrılan net alan. Sığınağın net yüksekliği, havalandırması ve donanımı ayrıca incelenir.'},
   rural:{19:'A02 yerleşik alan oturum kontrolü. Parsel ve derinlik koşulları idareyle incelenir.',51:'Köy yerleşik alanında kullanım ve taban alanı ön kontrolü.'}
  }
@@ -19657,6 +20093,9 @@ function scopeCatalog(){
   topics.forEach((title,i)=>{
    const n=i+1,info=checks[doc]?.[n]
    if(doc==='fire')fireEntry(n,title,n===18?'Karma kullanım için bölüm, kat ve bina düzeyinde ayrım ve kaçış ön kontrolü.':info)
+   else if(doc==='parking')add(doc,n,title,[4,5,6,8,10,12].includes(n)?'partial':'expert','A09 · '+[
+    'Yerleşim, plan ve ruhsat kapsamını teyit edin.','3194 m. 37 ve 44 dayanağını inceleyin.','Otopark türü ve kullanım sınıfını teyit edin.','Engelli, bisiklet, giriş ve dış tahsis.','Park ölçüleri, bahçe, rampa ve şarj.','Kapasite, elektrikli araç ve işletme.','Aktarma mesafesi ve araç türü beyanı.','Ek-1 karma kullanım ve yerel karar.','Beş yıllık imar programı.','Ruhsat, iskân ve riskli parsel.','Amaç dışı kullanım denetimi.','Birim bedel ve peşinat.','Hesabın harcama amacı ve denetimi.','Önceki mevzuat ve geçiş.','Yetkili idare teyidi.','Yürürlük ve ruhsat tarihi.','Bakanlık ve uygulama yetkisini inceleyin.'
+   ][i])
    else if(doc==='plan'&&n===32)add(doc,n,title,'missing','Oda ile ışıklık bağlantısı, ortak ışıklık ölçüleri, doğrudan ışık ve hava alma koşullarını paftadan inceleyin.')
    else if(doc==='plan'&&[40,41,42].includes(n))add(doc,n,title,'expert','A08’deki Karaman yerel kontrolü bu ulusal maddenin bütün koşullarını kapsamaz.')
    else if(doc==='plan'&&n>=10&&n<=14)add(doc,n,title,'expert','A06 kot referansını gösterir. Yol, tabii zemin ve seçilen kotun paftayla uyumunu inceleyin.')
@@ -19667,14 +20106,15 @@ function scopeCatalog(){
  for(const [doc,no,title,note] of [
   ['rural',52,'Köy yerleşik alanı','Kat ve yükseklik ön kontrolü.'],
   ['rural',63,'İskân dışı alan','Seçilen kullanım için alan ve kat sınırları.'],
-  ['parking','Ek-1','Otopark miktarları','A09 konut birimlerinin brüt alanından araç ihtiyacı.'],
+  ['parking','5/1-j','Elektrikli araç şarj yerleri','Ruhsat kapsamı, zorunlu yer sayısı ve donanımlı yerleri karşılaştırın.'],
+  ['parking','Ek-1','Otopark miktarları','A09 · Konut ve konut dışı kullanım, ilave otobüs ve yükleme alanı.'],
  ])add(doc,no,title,'partial',note)
  for(const [no,title] of Object.entries({'167/A':'Tarihi yapı','167/B':'Koruma ilkeleri','167/C':'Tarihi yapılarda uygulama','Geçici 1':'Geçiş süresi','Geçici 2':'Geçiş hükümleri','Geçici 3':'Geçiş yükümlülükleri','Geçici 4':'Mevcut bina eksiklikleri',...annex67}))fireEntry(no,title)
+ ;['İmar planları','Yerel esaslar','Devam eden yapılar','Geçiş dönemi'].forEach((title,i)=>add('parking','Geçici '+(i+1),title,'expert','A09 · '+title+' için başvuru tarihini ve idare belgelerini inceleyin.'))
  // Ayrı gösterilen alt koşullar ana başlığın sonucunu devralmaz.
  for(const [doc,no,title,note] of [
   ['shelter','8/a','Sığınağın net yüksekliği','A06 kat yüksekliği yerine sığınağın bitmiş net yüksekliğini ölçün.'],
   ['shelter','7/b–c','Konut dışı ve karma kullanım','Kullanım türüne göre zorunluluğu ayrıca inceleyin.'],
-  ['parking','5/1-j','Elektrikli araç şarj yerleri','Ruhsat kapsamı, zorunlu yer sayısı ve donanımlı yerleri karşılaştırın.'],
  ])add(doc,no,title,'missing',note)
  add('access','TS 9111','Bina içinde erişilebilir güzergâh','expert','A08 rampa ölçülerinin yanında sahanlık, koruma ve kesintisiz erişimi paftadan doğrulayın.')
  add('access','TS 12576','Bina dışından girişe erişim','expert','A03 ve A09 park yeri, transfer alanı ve giriş bağlantısını inceleyin. Standartların tam metin taraması bekliyor.')
@@ -19698,6 +20138,8 @@ function scopeCatalog(){
 }
 // A11 temel sonuçları kaynaklaştırılır. A12 pafta ve çapraz satırları ikinci kez sayılmaz.
 function scopeMatch(ref){
+ if(ref.id==='parking'&&ref.ref==='5/1-j')return ['5','5/1-j']
+ if(ref.id==='parking'&&ref.ref.startsWith('Geçici '))return [ref.ref]
  if(ref.id==='fire'&&/^(167\/[ABC]|Geçici [1-4])$/.test(ref.ref))return [ref.ref]
  if(ref.id==='plan'&&ref.ref.startsWith('57/A'))return ['57/A']
  if(ref.id==='karaman'){
@@ -21434,7 +21876,7 @@ else if(step===8){if(d.building)auditLevels(true)}
 else if(step===7){if(d.building)auditBlocks()}
 else if(step===6)compareSetup()
 else if(step>1)update()
-if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?(sampleMode&&buildingSamples.has(d)?'#a10-bina-ornek':sampleMode&&exitExamples.has(d)?'#a10-kapi-ornek':'#a10'):step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
+if(location.protocol.startsWith('http') && (step>=4||levelSampleRoutes.test(location.hash)||roomSampleRoutes.test(location.hash)||archSampleRoutes.test(location.hash)||needSampleRoutes.test(location.hash)||fourHomeRoutes.test(location.hash)||['#a02','#a03','#a04','#a05','#a05-a','#a05-c','#a06','#a07','#a08','#a09','#a10','#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapor','#rapor-ornek','#duzeltme','#duzeltme-ornek','#karsilastir','#karsilastir-ornek','#revizyon','#revizyon-ornek','#ruhsat','#ruhsat3194','#ozel3194','#koy3194','#plansiz3194','#altyapi3194','#kutuphane'].includes(location.hash))) history.replaceState(null,'',location.pathname+location.search+(step===14?(deltaMode==='history'?'#revizyon':deltaMode?'#karsilastir':fixMode?'#duzeltme':reportMode?'#rapor':sheetMode?'#pafta':crossMode?'#capraz':'#a11')+(sampleMode?'-ornek':''):step===13?'#ruhsat':step===12?(sampleMode&&buildingSamples.has(d)?'#a10-bina-ornek':sampleMode&&exitExamples.has(d)?'#a10-kapi-ornek':'#a10'):step>=5&&step<=11&&fourHomeActive()?fourHomeHash(step-2):step===11&&sampleMode&&sample68.has(d)?'#a09-otopark-ornek':step===11?archRoute().replace('#a08','#a09'):step===10?archRoute():step===9?(sampleMode&&roomDemos.get(d)&&d.building?.selected===(roomDemos.get(d)==='#a07-daire-ornek'?0:1)?roomDemos.get(d):roomRoute()):step===8?(sampleMode&&levelBlockExamples.has(d)&&d.building?.selected===1?'#a06-blok-ornek':sampleMode&&kmTickSamples.get(d)||levelRoute()):step===7?blockRoute():step===6?'#a04':step===5?'#a03':step===4?(sampleMode&&['#a02-ornek','#a02-karaman-ornek','#a02-karaman-hukum-ornek'].includes(location.hash)?location.hash:'#a02'):''))
 document.querySelectorAll(step===8?'.zPage .sharedData':'main.land .sharedData').forEach(updateShared)
 saveStatus()
 if(scroll)window.scrollTo(0,0)
@@ -22033,7 +22475,7 @@ if(['#a11','#a11-ornek','#capraz','#capraz-ornek','#pafta','#pafta-ornek','#rapo
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -22489,7 +22931,7 @@ window.addEventListener('hashchange',()=>{if(overviewHash())return openOverviewR
 if(kmTickRoutes.test(location.hash))return kmTickDemo(location.hash)
 if(location.hash==='#a08-paiy-ornek')return paExample()
 if(fourHomeRoutes.test(location.hash))return openFourHomes(location.hash)
-if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
+if(location.hash==='#a09-otopark-ornek')return example68();if(location.hash==='#a10-yonetmelik-ornek')return example67();if(location.hash==='#a10-bolum-ornek')return example64(false,true);if(location.hash==='#a10-karma-ornek')return example64(true);if(location.hash==='#a10-yeni-ornek')return example64();if(location.hash==='#a10-mevcut-ornek')return existingExample();if(location.hash==='#a10-bina-ornek')return buildingExample();if(location.hash==='#a10-kapi-ornek')return exitDemo()
 if(location.hash==='#a10'&&d.title.trim()){openFire();return}
 if((location.hash==='#a09'||needSampleRoutes.test(location.hash))&&d.title.trim())return openNeeds(location.hash)
 if((location.hash==='#a08'||archSampleRoutes.test(location.hash))&&d.title.trim())return openArchitecture(location.hash)
@@ -22508,7 +22950,7 @@ if(location.hash==='#ruhsat'){step=13;permitArticle=20;drawLand();return}
 if(location.hash==='#kontrol3194'){lawDemo();return}
 if(location.hash==='#3194'){openLibrary();$('statuteList').scrollIntoView();return}
 if(location.hash==='#teknik'){openLibrary();$('techList').scrollIntoView();return}if(location.hash==='#kutuphane'){openLibrary();return}if(['#cekme','#mevzuat'].includes(location.hash)&&d.title.trim()){const law=location.hash==='#mevzuat';step=4;drawLand();focusSetbacks(law);return}if(location.hash==='#a02'&&d.title.trim()){step=4;drawLand()}})
-const mimVersion='1.9.67'
+const mimVersion='1.9.68'
 const updateState=$('mimStatus'),applyUpdate=$('mimApply'),updateOpen=$('mimOpen')
 let nextBuild=null,checking=false
 async function checkVersion(){
